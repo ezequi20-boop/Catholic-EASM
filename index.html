@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Santo Rosario" />
+  <meta name="theme-color" content="#132a52" />
+  <title>Santo Rosario Digital</title>
+
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<main class="app-shell" id="appShell">
+
+  <!-- ==================== 1. PANTALLA DE INICIO ==================== -->
+  <section id="screenHome" class="screen active" aria-labelledby="homeTitle">
+    <header class="top-bar">
+      <div class="today-badge">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+        </svg>
+        <span id="homeTodayBadge">Hoy: Miércoles</span>
+      </div>
+
+      <div class="top-right-controls">
+        <!-- Control de tamaño de letra para personas mayores -->
+        <div class="font-size-group" role="group" id="fontSizeGroup" aria-label="Tamaño de letra">
+          <button type="button" class="font-btn" id="btnFontDown" onclick="changeFontScale(-1)" aria-label="Reducir tamaño de letra">A−</button>
+          <button type="button" class="font-btn" id="btnFontUp" onclick="changeFontScale(1)" aria-label="Aumentar tamaño de letra">A+</button>
+        </div>
+
+        <!-- Selector de idioma -->
+        <div class="lang-toggle" role="group" id="langGroup" aria-label="Seleccionar idioma">
+          <button type="button" class="lang-btn active" id="btnLangES" aria-pressed="true" onclick="setLanguage('ES')">ES</button>
+          <button type="button" class="lang-btn" id="btnLangEN" aria-pressed="false" onclick="setLanguage('EN')">EN</button>
+        </div>
+
+        <!-- Selector de color / tema -->
+        <button type="button" class="icon-pill-btn" id="btnColorHome" onclick="openColorModal()" aria-label="Cambiar color litúrgico">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67-.08-.1-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 8 6.5 8 8 8.67 8 9.5 7.33 11 6.5 11zm3-4C8.67 7 8 6.33 8 5.5S8.67 4 9.5 4s1.5.67 1.5 1.5S10.33 7 9.5 7zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 4 14.5 4s1.5.67 1.5 1.5S15.33 7 14.5 7zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 8 17.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="welcome-hero">
+      <div class="emblem-wrapper" aria-hidden="true">
+        <div class="emblem-ring"></div>
+        <svg class="emblem-cross" width="46" height="46" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10.5 2h3v6h5.5v3h-5.5v11h-3V11H5V8h5.5V2z"/>
+        </svg>
+      </div>
+
+      <h1 class="welcome-title serif" id="homeTitle">Santo Rosario Digital</h1>
+      <p class="welcome-mystery-today" id="homeTodayMystery"></p>
+      <p class="welcome-subtitle" id="homeSubtitle"></p>
+    </div>
+
+    <nav class="menu-cards" id="homeMenuNav" aria-label="Opciones principales">
+      <button type="button" class="menu-card" onclick="openRosary(false)">
+        <div class="menu-card-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 16a6 6 0 1 1 6-6 6 6 0 0 1-6 6zm0-9a3 3 0 1 0 3 3 3 3 0 0 0-3-3z"/>
+          </svg>
+        </div>
+        <div class="menu-card-text">
+          <div class="menu-card-title serif" id="cardStandardTitle">Rosario Completo</div>
+          <div class="menu-card-desc" id="cardStandardDesc">Los 5 misterios con lectura bíblica y todas las oraciones</div>
+        </div>
+        <span class="chevron-accent" aria-hidden="true">›</span>
+      </button>
+
+      <button type="button" class="menu-card" onclick="openRosary(true)">
+        <div class="menu-card-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/>
+          </svg>
+        </div>
+        <div class="menu-card-text">
+          <div class="menu-card-title serif" id="cardShortTitle">Rosario Corto (1 Misterio)</div>
+          <div class="menu-card-desc" id="cardShortDesc">Una decena (10 Avemarías) ideal para una pausa breve</div>
+        </div>
+        <span class="chevron-accent" aria-hidden="true">›</span>
+      </button>
+
+      <button type="button" class="menu-card" onclick="openConfession()">
+        <div class="menu-card-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <div class="menu-card-text">
+          <div class="menu-card-title serif" id="cardConfessionTitle">Guía de Confesión</div>
+          <div class="menu-card-desc" id="cardConfessionDesc">Examen de conciencia, Salmo 51 y guía paso a paso</div>
+        </div>
+        <span class="chevron-accent" aria-hidden="true">›</span>
+      </button>
+
+      <button type="button" class="menu-card" onclick="openTutorial()">
+        <div class="menu-card-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
+          </svg>
+        </div>
+        <div class="menu-card-text">
+          <div class="menu-card-title serif" id="cardTutorialTitle">Ayuda y Tutorial</div>
+          <div class="menu-card-desc" id="cardTutorialDesc">Instrucciones claras para usar el rosario paso a paso</div>
+        </div>
+        <span class="chevron-accent" aria-hidden="true">›</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ==================== 2. PANTALLA DEL ROSARIO ==================== -->
+  <section id="screenRosary" class="screen" aria-labelledby="rosaryNavTitle">
+    <header class="nav-header">
+      <button type="button" class="back-btn" onclick="goHome()">
+        <span aria-hidden="true">‹</span>
+        <span id="rosaryBackLabel">Inicio</span>
+      </button>
+
+      <h1 class="nav-title" id="rosaryNavTitle">Rosario Completo</h1>
+
+      <div class="nav-right-actions">
+        <div class="font-size-group" role="group" aria-label="Tamaño de letra">
+          <button type="button" class="font-btn" onclick="changeFontScale(-1)" aria-label="Reducir tamaño de letra">A−</button>
+          <button type="button" class="font-btn" onclick="changeFontScale(1)" aria-label="Aumentar tamaño de letra">A+</button>
+        </div>
+        <button type="button" class="icon-pill-btn" id="btnColorRosary" onclick="openColorModal()" aria-label="Cambiar color litúrgico">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67-.08-.1-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 8 6.5 8 8 8.67 8 9.5 7.33 11 6.5 11zm3-4C8.67 7 8 6.33 8 5.5S8.67 4 9.5 4s1.5.67 1.5 1.5S10.33 7 9.5 7zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 4 14.5 4s1.5.67 1.5 1.5S15.33 7 14.5 7zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 8 17.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Selectores de Día y Misterio -->
+    <div class="rosary-selectors-bar">
+      <div class="select-field-group">
+        <label for="daySelect" class="select-field-label" id="daySelectLabel">Día y Misterios:</label>
+        <div class="select-wrapper">
+          <select id="daySelect" class="styled-select" onchange="onDayChange(this.value)"></select>
+          <span class="select-arrow" aria-hidden="true">▼</span>
+        </div>
+      </div>
+
+      <div class="select-field-group" id="shortMysteryWrapper" style="display: none;">
+        <label for="shortMysterySelect" class="select-field-label" id="shortMysteryLabel">Elegir Misterio:</label>
+        <div class="select-wrapper">
+          <select id="shortMysterySelect" class="styled-select mystery-select" onchange="onShortMysteryChange(this.value)"></select>
+          <span class="select-arrow" aria-hidden="true">▼</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rosary-main-layout">
+      <!-- Columna 1: Lectura del Misterio y Texto Completo de la Oración Actual -->
+      <div class="rosary-reading-panel">
+        <!-- Tarjeta del Misterio y su Lectura -->
+        <article class="mystery-card" aria-live="polite" aria-atomic="true">
+          <div class="mystery-header-row">
+            <span class="mystery-category" id="cardTopCategory">ORACIONES INICIALES</span>
+            <span class="progress-chip" id="progressChip">Inicio 1/6</span>
+          </div>
+          <h2 class="mystery-title serif" id="cardMainTitle">Señal de la Cruz y Credo</h2>
+          <p class="mystery-scripture" id="cardMysteryScripture"></p>
+          <p class="mystery-meditation" id="cardMysteryMeditation"></p>
+        </article>
+
+        <!-- Caja de Lectura de la Oración de esta Cuenta -->
+        <article class="prayer-reading-card" aria-live="polite">
+          <div class="prayer-card-header">
+            <div>
+              <div class="prayer-badge" id="cardPrayerBadge">ORACIÓN EN ESTA CUENTA</div>
+              <h3 class="prayer-name serif" id="cardPrayerLabel">Señal de la Cruz y Credo</h3>
+            </div>
+            <button type="button" class="speak-btn" id="btnSpeakPrayer" onclick="toggleSpeakPrayer()" aria-label="Escuchar oración en voz alta">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+              </svg>
+              <span id="speakBtnText">Escuchar</span>
+            </button>
+          </div>
+          <div class="prayer-full-text serif" id="cardPrayerFullText"></div>
+        </article>
+      </div>
+
+      <!-- Columna 2: Rosario Visual + Botones Grandes de Navegación -->
+      <div class="rosary-visual-panel">
+        <div class="rosary-stage">
+          <div class="rosary-svg-container">
+            <svg id="rosarySvg" class="rosary-svg" viewBox="0 0 360 440" aria-hidden="true"></svg>
+
+            <button type="button" class="center-medal-btn" id="centerMedalBtn" onclick="avanzarCuenta()">
+              <div class="medal-outer-glow" aria-hidden="true"></div>
+              <div class="medal-body">
+                <div class="medal-inner-ring" aria-hidden="true"></div>
+                <div id="medalIcon" aria-hidden="true"></div>
+                <div class="medal-main-text" id="medalMainText">Siguiente</div>
+                <div class="medal-sub-text" id="medalSubText">Inicio 1/6</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Botón Principal Amplio para Personas Mayores -->
+        <button type="button" class="big-advance-btn" id="bigAdvanceBtn" onclick="avanzarCuenta()">
+          <span id="bigAdvanceText">Siguiente Oración</span>
+          <span aria-hidden="true" style="font-size: 22px;">→</span>
+        </button>
+
+        <!-- Controles Secundarios Claros -->
+        <div class="bottom-controls">
+          <button type="button" class="control-btn undo-btn" id="btnUndo" onclick="retrocederCuenta()" disabled>
+            <span aria-hidden="true">←</span>
+            <span id="undoText">Cuenta Anterior</span>
+          </button>
+
+          <button type="button" class="control-btn reset-btn" onclick="reiniciarRosario()">
+            <span aria-hidden="true">↺</span>
+            <span id="resetText">Reiniciar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. PANTALLA GUÍA DE CONFESIÓN ==================== -->
+  <section id="screenConfession" class="screen" aria-labelledby="confessionNavTitle">
+    <header class="nav-header">
+      <button type="button" class="back-btn" onclick="goHome()">
+        <span aria-hidden="true">‹</span>
+        <span id="confessionBackLabel">Inicio</span>
+      </button>
+      <h1 class="nav-title" id="confessionNavTitle">Guía de Confesión</h1>
+      <div class="nav-right-actions">
+        <div class="font-size-group" role="group" aria-label="Tamaño de letra">
+          <button type="button" class="font-btn" onclick="changeFontScale(-1)" aria-label="Reducir tamaño de letra">A−</button>
+          <button type="button" class="font-btn" onclick="changeFontScale(1)" aria-label="Aumentar tamaño de letra">A+</button>
+        </div>
+        <button type="button" class="icon-pill-btn" id="btnColorConfession" onclick="openColorModal()" aria-label="Cambiar color litúrgico">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67-.08-.1-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 8 6.5 8 8 8.67 8 9.5 7.33 11 6.5 11zm3-4C8.67 7 8 6.33 8 5.5S8.67 4 9.5 4s1.5.67 1.5 1.5S10.33 7 9.5 7zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 4 14.5 4s1.5.67 1.5 1.5S15.33 7 14.5 7zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 8 17.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="confession-container">
+      <div class="profile-pills-row" id="confessionProfilePills" role="group" aria-label="Perfil de examen de conciencia"></div>
+
+      <div class="confession-subtabs" role="tablist" id="confessionTablist" aria-label="Secciones de confesión">
+        <button type="button" role="tab" aria-selected="true" aria-controls="confessionContent" class="subtab-btn active" id="subtabExam" onclick="setConfessionTab('exam')">1. Examen</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="confessionContent" class="subtab-btn" id="subtabRite" onclick="setConfessionTab('rite')">2. Rito y Guía</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="confessionContent" class="subtab-btn" id="subtabPsalm" onclick="setConfessionTab('psalm')">3. Salmo 51</button>
+      </div>
+
+      <div class="confession-scroll" id="confessionContent" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. PANTALLA TUTORIAL ==================== -->
+  <section id="screenTutorial" class="screen" aria-labelledby="tutorialNavTitle">
+    <header class="nav-header">
+      <button type="button" class="back-btn" onclick="goHome()">
+        <span aria-hidden="true">‹</span>
+        <span id="tutorialBackLabel">Inicio</span>
+      </button>
+      <h1 class="nav-title" id="tutorialNavTitle">Ayuda y Tutorial</h1>
+      <div class="nav-right-actions">
+        <div class="font-size-group" role="group" aria-label="Tamaño de letra">
+          <button type="button" class="font-btn" onclick="changeFontScale(-1)" aria-label="Reducir tamaño de letra">A−</button>
+          <button type="button" class="font-btn" onclick="changeFontScale(1)" aria-label="Aumentar tamaño de letra">A+</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="tutorial-scroll" id="tutorialContent"></div>
+  </section>
+
+</main>
+
+<!-- ==================== MODAL SELECTOR DE COLOR ==================== -->
+<div class="modal-backdrop" id="colorModal" role="dialog" aria-modal="true" aria-labelledby="colorSheetTitle" onclick="closeColorModal(event)">
+  <div class="bottom-sheet" onclick="event.stopPropagation()">
+    <h2 class="sheet-title" id="colorSheetTitle">Color y Contraste</h2>
+    <div id="themeOptionsList" class="theme-options-list"></div>
+    <button type="button" class="close-modal-btn" id="closeColorBtn" onclick="closeColorModal()">Cerrar</button>
+  </div>
+</div>
+
+<!-- ==================== MODAL ALERTA COMPLETADO ==================== -->
+<div class="modal-backdrop center-modal" id="completedModal" role="dialog" aria-modal="true" aria-labelledby="alertTitle" aria-describedby="alertMsg">
+  <div class="alert-box">
+    <div class="alert-content">
+      <h2 class="alert-title serif" id="alertTitle">¡Rosario Completado!</h2>
+      <p class="alert-msg" id="alertMsg">Has finalizado tu oración. Puedes concluir con La Salve y la Señal de la Cruz.</p>
+      <div class="salve-box serif" id="salveFinalBox"></div>
+    </div>
+    <button type="button" class="alert-btn" id="alertBtn" onclick="closeCompletedModal()">Volver a empezar</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

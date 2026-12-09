@@ -1,0 +1,16 @@
+{
+  "name": "Santo Rosario Digital",
+  "short_name": "Santo Rosario",
+  "description": "Aplicación accesible del Santo Rosario y Guía de Confesión diseñada para personas mayores.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#132a52",
+  "theme_color": "#132a52",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
