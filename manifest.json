@@ -1,16 +1,31 @@
 {
-  "name": "Santo Rosario Digital",
+  "name": "Santo Rosario y Guía de Confesión",
   "short_name": "Santo Rosario",
-  "description": "Aplicación accesible del Santo Rosario y Guía de Confesión diseñada para personas mayores.",
+  "description": "Aplicación católica para rezar el Santo Rosario completo y preparar el Sacramento de la Confesión.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#132a52",
-  "theme_color": "#132a52",
+  "orientation": "portrait",
+  "background_color": "#0d1526",
+  "theme_color": "#0d1526",
   "icons": [
     {
-      "src": "icon.png",
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

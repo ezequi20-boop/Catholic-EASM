@@ -2,312 +2,2792 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>Santo Rosario y Guía de Confesión</title>
+
+  <!-- Web App / PWA Meta Tags & Logos (iOS Safari + Android Chrome) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Santo Rosario" />
-  <meta name="theme-color" content="#132a52" />
-  <title>Santo Rosario Digital</title>
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0d1526" id="metaThemeColor" />
 
-  <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    :root {
+      --bg-primary: #1a0f2e;
+      --bg-secondary: #120a21;
+      --card-bg: rgba(18, 12, 34, 0.88);
+      --card-border: rgba(233, 196, 106, 0.32);
+      --accent: #eab308;
+      --accent-soft: rgba(234, 179, 8, 0.16);
+      --accent-text: #14110a;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --priest-bg: rgba(56, 78, 145, 0.28);
+      --priest-border: #7dd3fc;
+      --priest-badge: #bae6fd;
+      --penitent-bg: rgba(234, 179, 8, 0.14);
+      --penitent-border: #facc15;
+      --penitent-badge: #fef08a;
+      --sin-bg: rgba(225, 29, 72, 0.22);
+      --sin-border: #fb7185;
+      --ok-bg: rgba(16, 185, 129, 0.22);
+      --ok-border: #34d399;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Evita zoom por doble toque rápido, pero mantiene pellizco con dos dedos */
+    html, body, button, a, input, select, textarea, label, [role="button"], .yn-btn, .pill-btn, .tab-btn, .wheel-item, .bead-dot {
+      touch-action: manipulation;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      background-color: var(--bg-secondary);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, var(--bg-primary) 0%, var(--bg-secondary) 78%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top App Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 29, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: calc(env(safe-area-inset-top, 0px) + 0.55rem) 0.75rem 0.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-width: 72px;
+    }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .header-title-wrap {
+      text-align: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .header-title {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0;
+      color: #fff;
+    }
+
+    .season-mini-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      border-radius: 999px;
+      height: 34px;
+      min-width: 34px;
+      padding: 0 0.55rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:active, .btn-back:active {
+      transform: scale(0.96);
+    }
+
+    /* Main container */
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0.75rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 0.9rem;
+      margin-bottom: 0.7rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.2), 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Home Screen */
+    .hero-box {
+      text-align: center;
+      padding: 1.2rem 1rem 1rem;
+    }
+
+    .hero-logo {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 0.65rem;
+      border-radius: 20px;
+      background: #0d1526;
+      border: 1.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 0 0 0.3rem;
+    }
+
+    .hero-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 0.85rem;
+      line-height: 1.4;
+    }
+
+    .liturgical-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .liturgical-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .menu-card {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 1.05rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      text-align: left;
+      width: 100%;
+      color: var(--text-main);
+    }
+
+    .menu-card:active {
+      transform: scale(0.985);
+    }
+
+    .menu-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+    }
+
+    .menu-info h3 {
+      margin: 0 0 0.2rem;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .menu-info p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .menu-tag {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Rosary View — Mobile Ergonomic Layout (No repetitive scroll) */
+    .rosary-layout {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .rosary-top-area {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .compact-select-card {
+      padding: 0.65rem 0.8rem;
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .styled-select {
+      width: 100%;
+      background: rgba(10, 14, 28, 0.9);
+      color: #fff;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    /* Collapsible Mystery Card so prayer & buttons stay visible without scrolling */
+    .mystery-card {
+      padding: 0.75rem 0.85rem;
+      margin-bottom: 0;
+    }
+
+    .mystery-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .mystery-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .mystery-group-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .mystery-pill {
+      background: var(--accent-soft);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .btn-toggle-med {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mystery-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0.35rem 0 0.2rem;
+      line-height: 1.25;
+    }
+
+    .mystery-scripture {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .mystery-body {
+      font-size: 0.9rem;
+      line-height: 1.48;
+      color: var(--text-muted);
+      margin: 0.35rem 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 0.45rem;
+    }
+
+    .mystery-body.collapsed {
+      display: none;
+    }
+
+    /* Current Prayer Card */
+    .prayer-card {
+      padding: 0.85rem 0.9rem;
+      margin-bottom: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .prayer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .prayer-step-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .prayer-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0.1rem 0 0;
+    }
+
+    .btn-listen {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+    }
+
+    .btn-listen.speaking {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .prayer-text {
+      font-size: 1.02rem;
+      line-height: 1.58;
+      color: #f8fafc;
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    /* Sticky Bottom Dock for Rosary (Thumb-friendly, zero scrolling) */
+    .rosary-dock {
+      position: sticky;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(11, 15, 29, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 0.65rem 0.75rem calc(env(safe-area-inset-bottom, 0px) + 0.65rem);
+      box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .beads-progress-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .decade-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .bead-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: all 0.18s ease;
+    }
+
+    .bead-dot.done {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .bead-dot.current {
+      background: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 10px var(--accent), 0 0 4px #fff;
+      transform: scale(1.28);
+    }
+
+    .btn-ring-toggle {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary-gold {
+      width: 100%;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-primary-gold:active {
+      transform: scale(0.985);
+    }
+
+    .dock-secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.45rem;
+    }
+
+    .btn-secondary-dark {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 0.55rem 0.65rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .btn-secondary-dark:active {
+      transform: scale(0.98);
+    }
+
+    /* Visual Circular Rosary Ring Panel */
+    .rosary-ring-panel {
+      display: none;
+      text-align: center;
+      padding: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .rosary-ring-panel.open {
+      display: block;
+    }
+
+    .rosary-svg {
+      width: 100%;
+      max-width: 270px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Confession Guide Styles */
+    .cat-scroll {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.55rem;
+      scrollbar-width: none;
+    }
+
+    .cat-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      background: rgba(15, 20, 38, 0.85);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 0.48rem 0.9rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .steps-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.35rem;
+      background: rgba(10, 14, 28, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 0.3rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 0.55rem 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* Wheel Picker for Last Confession (No typing required) */
+    .wheel-card {
+      background: rgba(12, 16, 30, 0.92);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .wheel-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .wheel-mode-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 0.42rem 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wheel-mode-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .wheel-picker-box {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.35rem;
+      height: 156px;
+      background: #0b0e17;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      padding: 0 0.35rem;
+    }
+
+    .wheel-highlight-bar {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 50%;
+      height: 38px;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.09);
+      border-top: 1px solid var(--accent);
+      border-bottom: 1px solid var(--accent);
+      border-radius: 9px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .wheel-col {
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+      padding: 59px 0;
+      position: relative;
+      z-index: 3;
+    }
+
+    .wheel-col::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wheel-item {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      scroll-snap-align: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.42);
+      cursor: pointer;
+      user-select: none;
+      text-align: center;
+      padding: 0 2px;
+      transition: color 0.12s, transform 0.12s;
+    }
+
+    .wheel-item.selected {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .wheel-preview {
+      margin-top: 0.6rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--card-border);
+      font-size: 0.84rem;
+      color: var(--text-main);
+      text-align: center;
+    }
+
+    /* Yes / No Question Cards */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .mini-filter {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-filter.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .section-heading {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 1rem 0 0.5rem;
+    }
+
+    .q-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 0.85rem;
+      margin-bottom: 0.6rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .q-card.is-sin {
+      border-color: var(--sin-border);
+      background: linear-gradient(135deg, rgba(18, 12, 34, 0.92), rgba(136, 19, 55, 0.24));
+    }
+
+    .q-card.is-ok {
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .q-text {
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.42;
+      margin: 0 0 0.65rem;
+    }
+
+    .yn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .yn-btn {
+      border-radius: 10px;
+      padding: 0.55rem 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .yn-btn.selected-sin {
+      background: var(--sin-bg);
+      border-color: var(--sin-border);
+      color: #ffe4e6;
+      box-shadow: 0 0 0 1px var(--sin-border);
+    }
+
+    .yn-btn.selected-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: #d1fae5;
+      box-shadow: 0 0 0 1px var(--ok-border);
+    }
+
+    .q-status-note {
+      margin-top: 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .q-status-note.sin {
+      color: #fda4af;
+    }
+
+    .q-status-note.ok {
+      color: #6ee7b7;
+    }
+
+    /* Rite & Dialogue Distinction (Priest vs Penitent) */
+    .rite-step-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin: 0.75rem 0 0.45rem;
+    }
+
+    .rubric-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin: 0.35rem 0 0.6rem;
+      padding-left: 0.65rem;
+      border-left: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .speaker-box {
+      border-radius: 14px;
+      padding: 0.9rem;
+      margin-bottom: 0.65rem;
+      border: 1px solid transparent;
+    }
+
+    .speaker-priest {
+      background: var(--priest-bg);
+      border-color: rgba(125, 211, 252, 0.45);
+      border-left: 4px solid var(--priest-border);
+    }
+
+    .speaker-penitent {
+      background: var(--penitent-bg);
+      border-color: rgba(250, 204, 21, 0.48);
+      border-left: 4px solid var(--penitent-border);
+    }
+
+    .speaker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .speaker-priest .speaker-tag {
+      background: rgba(125, 211, 252, 0.2);
+      color: var(--priest-badge);
+    }
+
+    .speaker-penitent .speaker-tag {
+      background: rgba(250, 204, 21, 0.22);
+      color: var(--penitent-badge);
+    }
+
+    .speaker-text {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .sins-confession-list {
+      margin: 0.65rem 0;
+      padding-left: 1.2rem;
+    }
+
+    .sins-confession-list li {
+      margin-bottom: 0.42rem;
+      line-height: 1.45;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* Liturgical Theme Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0.75rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      background: #101629;
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 1rem;
+      max-height: 86dvh;
+      overflow-y: auto;
+    }
+
+    .theme-option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-radius: 12px;
+      padding: 0.7rem 0.8rem;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .theme-option.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .theme-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+    }
+  </style>
 </head>
 <body>
 
-<main class="app-shell" id="appShell">
+  <!-- Top Navigation Bar -->
+  <header class="app-header">
+    <div class="header-left">
+      <button type="button" class="btn-back" id="btnHome" style="display:none;" onclick="navigateTo('home')">
+        ‹ Inicio
+      </button>
+    </div>
+    <div class="header-title-wrap">
+      <h1 class="header-title" id="headerTitle">Santo Rosario</h1>
+      <div class="season-mini-badge" id="headerSeasonBadge">Tiempo Litúrgico</div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" onclick="changeFontScale(-0.08)" aria-label="Reducir letra">A−</button>
+      <button type="button" class="icon-btn" onclick="changeFontScale(0.08)" aria-label="Aumentar letra">A+</button>
+      <button type="button" class="icon-btn" onclick="openThemeModal()" aria-label="Colores litúrgicos">🎨</button>
+    </div>
+  </header>
 
-  <!-- ==================== 1. PANTALLA DE INICIO ==================== -->
-  <section id="screenHome" class="screen active" aria-labelledby="homeTitle">
-    <header class="top-bar">
-      <div class="today-badge">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
-        </svg>
-        <span id="homeTodayBadge">Hoy: Miércoles</span>
-      </div>
+  <main class="container">
 
-      <div class="top-right-controls">
-        <!-- Control de tamaño de letra para personas mayores -->
-        <div class="font-size-group" role="group" id="fontSizeGroup" aria-label="Tamaño de letra">
-          <button type="button" class="font-btn" id="btnFontDown" onclick="changeFontScale(-1)" aria-label="Reducir tamaño de letra">A−</button>
-          <button type="button" class="font-btn" id="btnFontUp" onclick="changeFontScale(1)" aria-label="Aumentar tamaño de letra">A+</button>
-        </div>
-
-        <!-- Selector de idioma -->
-        <div class="lang-toggle" role="group" id="langGroup" aria-label="Seleccionar idioma">
-          <button type="button" class="lang-btn active" id="btnLangES" aria-pressed="true" onclick="setLanguage('ES')">ES</button>
-          <button type="button" class="lang-btn" id="btnLangEN" aria-pressed="false" onclick="setLanguage('EN')">EN</button>
-        </div>
-
-        <!-- Selector de color / tema -->
-        <button type="button" class="icon-pill-btn" id="btnColorHome" onclick="openColorModal()" aria-label="Cambiar color litúrgico">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67-.08-.1-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 8 6.5 8 8 8.67 8 9.5 7.33 11 6.5 11zm3-4C8.67 7 8 6.33 8 5.5S8.67 4 9.5 4s1.5.67 1.5 1.5S10.33 7 9.5 7zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 4 14.5 4s1.5.67 1.5 1.5S15.33 7 14.5 7zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 8 17.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+    <!-- ==================== VIEW 1: INICIO ==================== -->
+    <section id="view-home" class="view active">
+      <div class="card hero-box">
+        <div class="hero-logo">
+          <!-- Custom Golden Rosary & Cross Logo SVG -->
+          <svg width="56" height="56" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 28 80 A 36 36 0 1 1 72 80" stroke="#e8c05c" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="28" cy="80" r="4.2" fill="#e8c05c"/>
+            <circle cx="19" cy="68" r="4.2" fill="#e8c05c"/>
+            <circle cx="14" cy="53" r="4.2" fill="#e8c05c"/>
+            <circle cx="17" cy="37" r="4.2" fill="#e8c05c"/>
+            <circle cx="26" cy="24" r="4.2" fill="#e8c05c"/>
+            <circle cx="38" cy="16" r="4.2" fill="#e8c05c"/>
+            <circle cx="50" cy="14" r="4.2" fill="#e8c05c"/>
+            <circle cx="62" cy="16" r="4.2" fill="#e8c05c"/>
+            <circle cx="74" cy="24" r="4.2" fill="#e8c05c"/>
+            <circle cx="83" cy="37" r="4.2" fill="#e8c05c"/>
+            <circle cx="86" cy="53" r="4.2" fill="#e8c05c"/>
+            <circle cx="81" cy="68" r="4.2" fill="#e8c05c"/>
+            <circle cx="72" cy="80" r="4.2" fill="#e8c05c"/>
+            <path d="M 15 56 C 34 50, 48 48, 48 30" stroke="#e8c05c" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M 85 45 C 64 51, 51 54, 51 86" stroke="#e8c05c" stroke-width="7.5" stroke-linecap="round"/>
           </svg>
+        </div>
+        <h2 class="hero-title">Santo Rosario y Confesión</h2>
+        <p class="hero-sub">Guía católica completa para rezar el Santo Rosario y preparar el Sacramento de la Reconciliación.</p>
+        <button type="button" class="liturgical-banner" onclick="openThemeModal()">
+          <span class="liturgical-dot"></span>
+          <span id="homeLiturgicalText">Detectando tiempo litúrgico...</span>
         </button>
       </div>
-    </header>
 
-    <div class="welcome-hero">
-      <div class="emblem-wrapper" aria-hidden="true">
-        <div class="emblem-ring"></div>
-        <svg class="emblem-cross" width="46" height="46" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M10.5 2h3v6h5.5v3h-5.5v11h-3V11H5V8h5.5V2z"/>
-        </svg>
-      </div>
-
-      <h1 class="welcome-title serif" id="homeTitle">Santo Rosario Digital</h1>
-      <p class="welcome-mystery-today" id="homeTodayMystery"></p>
-      <p class="welcome-subtitle" id="homeSubtitle"></p>
-    </div>
-
-    <nav class="menu-cards" id="homeMenuNav" aria-label="Opciones principales">
-      <button type="button" class="menu-card" onclick="openRosary(false)">
-        <div class="menu-card-icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 16a6 6 0 1 1 6-6 6 6 0 0 1-6 6zm0-9a3 3 0 1 0 3 3 3 3 0 0 0-3-3z"/>
-          </svg>
+      <button type="button" class="card menu-card" onclick="navigateTo('rosary')">
+        <div class="menu-icon">📿</div>
+        <div class="menu-info">
+          <h3>Santo Rosario Completo</h3>
+          <p>Misterios del día, meditaciones bíblicas, cuentas interactivas sin desplazamiento incómodo, Salve y Letanías.</p>
+          <span class="menu-tag" id="homeTodayMysteryTag">Hoy: Misterios del día →</span>
         </div>
-        <div class="menu-card-text">
-          <div class="menu-card-title serif" id="cardStandardTitle">Rosario Completo</div>
-          <div class="menu-card-desc" id="cardStandardDesc">Los 5 misterios con lectura bíblica y todas las oraciones</div>
-        </div>
-        <span class="chevron-accent" aria-hidden="true">›</span>
       </button>
 
-      <button type="button" class="menu-card" onclick="openRosary(true)">
-        <div class="menu-card-icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/>
-          </svg>
+      <button type="button" class="card menu-card" onclick="navigateTo('confession')">
+        <div class="menu-icon">🕊️</div>
+        <div class="menu-info">
+          <h3>Guía de Confesión</h3>
+          <p>Examen de conciencia completo con respuestas Sí/No, selector de última confesión y rito guiado Sacerdote / Yo.</p>
+          <span class="menu-tag" id="homeConfessionCountTag">Preparar mi confesión →</span>
         </div>
-        <div class="menu-card-text">
-          <div class="menu-card-title serif" id="cardShortTitle">Rosario Corto (1 Misterio)</div>
-          <div class="menu-card-desc" id="cardShortDesc">Una decena (10 Avemarías) ideal para una pausa breve</div>
-        </div>
-        <span class="chevron-accent" aria-hidden="true">›</span>
       </button>
+    </section>
 
-      <button type="button" class="menu-card" onclick="openConfession()">
-        <div class="menu-card-icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-        </div>
-        <div class="menu-card-text">
-          <div class="menu-card-title serif" id="cardConfessionTitle">Guía de Confesión</div>
-          <div class="menu-card-desc" id="cardConfessionDesc">Examen de conciencia, Salmo 51 y guía paso a paso</div>
-        </div>
-        <span class="chevron-accent" aria-hidden="true">›</span>
-      </button>
-
-      <button type="button" class="menu-card" onclick="openTutorial()">
-        <div class="menu-card-icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
-          </svg>
-        </div>
-        <div class="menu-card-text">
-          <div class="menu-card-title serif" id="cardTutorialTitle">Ayuda y Tutorial</div>
-          <div class="menu-card-desc" id="cardTutorialDesc">Instrucciones claras para usar el rosario paso a paso</div>
-        </div>
-        <span class="chevron-accent" aria-hidden="true">›</span>
-      </button>
-    </nav>
-  </section>
-
-  <!-- ==================== 2. PANTALLA DEL ROSARIO ==================== -->
-  <section id="screenRosary" class="screen" aria-labelledby="rosaryNavTitle">
-    <header class="nav-header">
-      <button type="button" class="back-btn" onclick="goHome()">
-        <span aria-hidden="true">‹</span>
-        <span id="rosaryBackLabel">Inicio</span>
-      </button>
-
-      <h1 class="nav-title" id="rosaryNavTitle">Rosario Completo</h1>
-
-      <div class="nav-right-actions">
-        <div class="font-size-group" role="group" aria-label="Tamaño de letra">
-          <button type="button" class="font-btn" onclick="changeFontScale(-1)" aria-label="Reducir tamaño de letra">A−</button>
-          <button type="button" class="font-btn" onclick="changeFontScale(1)" aria-label="Aumentar tamaño de letra">A+</button>
-        </div>
-        <button type="button" class="icon-pill-btn" id="btnColorRosary" onclick="openColorModal()" aria-label="Cambiar color litúrgico">
-          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67-.08-.1-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 8 6.5 8 8 8.67 8 9.5 7.33 11 6.5 11zm3-4C8.67 7 8 6.33 8 5.5S8.67 4 9.5 4s1.5.67 1.5 1.5S10.33 7 9.5 7zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 4 14.5 4s1.5.67 1.5 1.5S15.33 7 14.5 7zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 8 17.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Selectores de Día y Misterio -->
-    <div class="rosary-selectors-bar">
-      <div class="select-field-group">
-        <label for="daySelect" class="select-field-label" id="daySelectLabel">Día y Misterios:</label>
-        <div class="select-wrapper">
-          <select id="daySelect" class="styled-select" onchange="onDayChange(this.value)"></select>
-          <span class="select-arrow" aria-hidden="true">▼</span>
-        </div>
-      </div>
-
-      <div class="select-field-group" id="shortMysteryWrapper" style="display: none;">
-        <label for="shortMysterySelect" class="select-field-label" id="shortMysteryLabel">Elegir Misterio:</label>
-        <div class="select-wrapper">
-          <select id="shortMysterySelect" class="styled-select mystery-select" onchange="onShortMysteryChange(this.value)"></select>
-          <span class="select-arrow" aria-hidden="true">▼</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="rosary-main-layout">
-      <!-- Columna 1: Lectura del Misterio y Texto Completo de la Oración Actual -->
-      <div class="rosary-reading-panel">
-        <!-- Tarjeta del Misterio y su Lectura -->
-        <article class="mystery-card" aria-live="polite" aria-atomic="true">
-          <div class="mystery-header-row">
-            <span class="mystery-category" id="cardTopCategory">ORACIONES INICIALES</span>
-            <span class="progress-chip" id="progressChip">Inicio 1/6</span>
+    <!-- ==================== VIEW 2: ROSARIO COMPLETO ==================== -->
+    <section id="view-rosary" class="view">
+      <div class="rosary-layout">
+        <div class="rosary-top-area">
+          <!-- Day & Mystery Selector -->
+          <div class="card compact-select-card">
+            <label class="field-label" for="mysteryDaySelect">Día y Misterios:</label>
+            <select id="mysteryDaySelect" class="styled-select" onchange="onChangeMysteryGroup(this.value)">
+              <option value="gozosos_lun">Lunes — Misterios Gozosos</option>
+              <option value="dolorosos_mar">Martes — Misterios Dolorosos</option>
+              <option value="gloriosos_mie">Miércoles — Misterios Gloriosos</option>
+              <option value="luminosos_jue">Jueves — Misterios Luminosos</option>
+              <option value="dolorosos_vie">Viernes — Misterios Dolorosos</option>
+              <option value="gozosos_sab">Sábado — Misterios Gozosos</option>
+              <option value="gloriosos_dom">Domingo — Misterios Gloriosos</option>
+            </select>
           </div>
-          <h2 class="mystery-title serif" id="cardMainTitle">Señal de la Cruz y Credo</h2>
-          <p class="mystery-scripture" id="cardMysteryScripture"></p>
-          <p class="mystery-meditation" id="cardMysteryMeditation"></p>
-        </article>
 
-        <!-- Caja de Lectura de la Oración de esta Cuenta -->
-        <article class="prayer-reading-card" aria-live="polite">
-          <div class="prayer-card-header">
-            <div>
-              <div class="prayer-badge" id="cardPrayerBadge">ORACIÓN EN ESTA CUENTA</div>
-              <h3 class="prayer-name serif" id="cardPrayerLabel">Señal de la Cruz y Credo</h3>
-            </div>
-            <button type="button" class="speak-btn" id="btnSpeakPrayer" onclick="toggleSpeakPrayer()" aria-label="Escuchar oración en voz alta">
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-              </svg>
-              <span id="speakBtnText">Escuchar</span>
-            </button>
-          </div>
-          <div class="prayer-full-text serif" id="cardPrayerFullText"></div>
-        </article>
-      </div>
-
-      <!-- Columna 2: Rosario Visual + Botones Grandes de Navegación -->
-      <div class="rosary-visual-panel">
-        <div class="rosary-stage">
-          <div class="rosary-svg-container">
-            <svg id="rosarySvg" class="rosary-svg" viewBox="0 0 360 440" aria-hidden="true"></svg>
-
-            <button type="button" class="center-medal-btn" id="centerMedalBtn" onclick="avanzarCuenta()">
-              <div class="medal-outer-glow" aria-hidden="true"></div>
-              <div class="medal-body">
-                <div class="medal-inner-ring" aria-hidden="true"></div>
-                <div id="medalIcon" aria-hidden="true"></div>
-                <div class="medal-main-text" id="medalMainText">Siguiente</div>
-                <div class="medal-sub-text" id="medalSubText">Inicio 1/6</div>
+          <!-- Mystery Banner & Collapsible Meditation -->
+          <div class="card mystery-card" id="mysteryInfoCard">
+            <div class="mystery-header-row">
+              <div class="mystery-meta">
+                <span class="mystery-group-label" id="rosaryGroupLabel">MISTERIOS DOLOROSOS</span>
+                <span class="mystery-pill" id="rosaryMysteryPill">Misterio 1 de 5</span>
               </div>
+              <button type="button" class="btn-toggle-med" id="btnToggleMeditation" onclick="toggleMeditation()">
+                Ocultar meditación ▴
+              </button>
+            </div>
+            <h2 class="mystery-title" id="rosaryMysteryTitle">1. La Oración en el Huerto</h2>
+            <div class="mystery-scripture" id="rosaryMysteryScripture">📖 San Mateo 26, 36-46</div>
+            <p class="mystery-body" id="rosaryMysteryText"></p>
+          </div>
+
+          <!-- Current Prayer Card -->
+          <div class="card card-highlight prayer-card">
+            <div class="prayer-top">
+              <div>
+                <div class="prayer-step-label" id="prayerStepLabel">ORACIÓN INICIAL</div>
+                <h3 class="prayer-title" id="prayerTitle">Señal de la Cruz</h3>
+              </div>
+              <button type="button" class="btn-listen" id="btnSpeakPrayer" onclick="toggleSpeakPrayer()">
+                🔊 Escuchar
+              </button>
+            </div>
+            <p class="prayer-text" id="prayerText"></p>
+          </div>
+
+          <!-- Optional Full Circular Rosary Visual -->
+          <div class="card rosary-ring-panel" id="rosaryRingPanel">
+            <div class="field-label" style="margin-bottom:0.4rem;">Corona del Santo Rosario (59 Cuentas)</div>
+            <svg class="rosary-svg" id="rosaryCircleSvg" viewBox="0 0 300 320"></svg>
+          </div>
+        </div>
+
+        <!-- Sticky Thumb-Friendly Bottom Dock (Eliminates repetitive scrolling) -->
+        <div class="rosary-dock">
+          <div class="beads-progress-bar">
+            <div class="decade-dots" id="decadeDotsContainer" title="Progreso de la decena actual"></div>
+            <button type="button" class="btn-ring-toggle" id="btnToggleRing" onclick="toggleRosaryRing()">
+              📿 Ver Corona
+            </button>
+          </div>
+
+          <button type="button" class="btn-primary-gold" id="btnNextBead" onclick="nextRosaryStep()">
+            Siguiente →
+          </button>
+
+          <div class="dock-secondary-row">
+            <button type="button" class="btn-secondary-dark" onclick="prevRosaryStep()">
+              ← Cuenta Anterior
+            </button>
+            <button type="button" class="btn-secondary-dark" onclick="resetRosary()">
+              ↻ Reiniciar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: GUÍA DE CONFESIÓN ==================== -->
+    <section id="view-confession" class="view">
+      <!-- Category Selector Pills -->
+      <div class="cat-scroll" id="confessionCatBar">
+        <button type="button" class="pill-btn active" data-cat="todos" onclick="selectConfessionCat('todos')">Todos / General</button>
+        <button type="button" class="pill-btn" data-cat="casados" onclick="selectConfessionCat('casados')">Casados / Familia</button>
+        <button type="button" class="pill-btn" data-cat="solteros" onclick="selectConfessionCat('solteros')">Solteros</button>
+        <button type="button" class="pill-btn" data-cat="jovenes" onclick="selectConfessionCat('jovenes')">Jóvenes</button>
+        <button type="button" class="pill-btn" data-cat="ninos" onclick="selectConfessionCat('ninos')">Niños</button>
+      </div>
+
+      <!-- 3 Main Step Tabs -->
+      <div class="steps-bar">
+        <button type="button" class="tab-btn active" id="tab-examen" onclick="selectConfessionTab('examen')">1. Examen</button>
+        <button type="button" class="tab-btn" id="tab-rito" onclick="selectConfessionTab('rito')">2. Rito y Guía</button>
+        <button type="button" class="tab-btn" id="tab-salmo" onclick="selectConfessionTab('salmo')">3. Salmo 51</button>
+      </div>
+
+      <!-- TAB 1: EXAMEN DE CONCIENCIA -->
+      <div id="conf-panel-examen">
+        <!-- Last Confession Wheel Picker (No typing needed) -->
+        <div class="wheel-card">
+          <div class="field-label">¿Cuándo fue tu última confesión? (Desliza o toca las opciones)</div>
+          <div class="wheel-mode-tabs">
+            <button type="button" class="wheel-mode-btn active" id="modeRelBtn" onclick="setLastConfMode('relative')">
+              Por tiempo transcurrido
+            </button>
+            <button type="button" class="wheel-mode-btn" id="modeDateBtn" onclick="setLastConfMode('date')">
+              Por fecha exacta
+            </button>
+          </div>
+
+          <div class="wheel-picker-box" id="wheelPickerBox">
+            <div class="wheel-highlight-bar"></div>
+            <div class="wheel-col" id="wheelCol1"></div>
+            <div class="wheel-col" id="wheelCol2"></div>
+            <div class="wheel-col" id="wheelCol3"></div>
+          </div>
+
+          <div class="wheel-preview" id="lastConfPreview">
+            Frase en tu confesión: <strong>"Mi última confesión fue hace 1 mes"</strong>
+          </div>
+        </div>
+
+        <!-- Privacy & Counters Info -->
+        <div class="card" style="padding:0.75rem 0.85rem;">
+          <p style="margin:0 0 0.55rem; font-size:0.84rem; color:var(--text-muted); line-height:1.4;">
+            Responde <strong>Sí</strong> o <strong>No</strong> en cada pregunta. Solo las respuestas que representan una falta o pecado se añadirán automáticamente a tu lista de confesión. Todo se guarda de forma privada en este dispositivo.
+          </p>
+          <div class="filter-row" style="margin-bottom:0;">
+            <div class="filter-pills">
+              <button type="button" class="mini-filter active" data-flt="all" onclick="setQuestionFilter('all')">Todas</button>
+              <button type="button" class="mini-filter" data-flt="sins" onclick="setQuestionFilter('sins')">Pecados (<span id="sinCountBadge">0</span>)</button>
+              <button type="button" class="mini-filter" data-flt="unanswered" onclick="setQuestionFilter('unanswered')">Sin responder</button>
+            </div>
+            <button type="button" class="mini-filter" onclick="clearAllConfessionAnswers()" style="color:#fda4af;">
+              Limpiar
             </button>
           </div>
         </div>
 
-        <!-- Botón Principal Amplio para Personas Mayores -->
-        <button type="button" class="big-advance-btn" id="bigAdvanceBtn" onclick="avanzarCuenta()">
-          <span id="bigAdvanceText">Siguiente Oración</span>
-          <span aria-hidden="true" style="font-size: 22px;">→</span>
-        </button>
+        <div id="questionsContainer"></div>
 
-        <!-- Controles Secundarios Claros -->
-        <div class="bottom-controls">
-          <button type="button" class="control-btn undo-btn" id="btnUndo" onclick="retrocederCuenta()" disabled>
-            <span aria-hidden="true">←</span>
-            <span id="undoText">Cuenta Anterior</span>
-          </button>
-
-          <button type="button" class="control-btn reset-btn" onclick="reiniciarRosario()">
-            <span aria-hidden="true">↺</span>
-            <span id="resetText">Reiniciar</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 3. PANTALLA GUÍA DE CONFESIÓN ==================== -->
-  <section id="screenConfession" class="screen" aria-labelledby="confessionNavTitle">
-    <header class="nav-header">
-      <button type="button" class="back-btn" onclick="goHome()">
-        <span aria-hidden="true">‹</span>
-        <span id="confessionBackLabel">Inicio</span>
-      </button>
-      <h1 class="nav-title" id="confessionNavTitle">Guía de Confesión</h1>
-      <div class="nav-right-actions">
-        <div class="font-size-group" role="group" aria-label="Tamaño de letra">
-          <button type="button" class="font-btn" onclick="changeFontScale(-1)" aria-label="Reducir tamaño de letra">A−</button>
-          <button type="button" class="font-btn" onclick="changeFontScale(1)" aria-label="Aumentar tamaño de letra">A+</button>
-        </div>
-        <button type="button" class="icon-pill-btn" id="btnColorConfession" onclick="openColorModal()" aria-label="Cambiar color litúrgico">
-          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67-.08-.1-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 8 6.5 8 8 8.67 8 9.5 7.33 11 6.5 11zm3-4C8.67 7 8 6.33 8 5.5S8.67 4 9.5 4s1.5.67 1.5 1.5S10.33 7 9.5 7zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 4 14.5 4s1.5.67 1.5 1.5S15.33 7 14.5 7zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 8 17.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
-          </svg>
+        <button type="button" class="btn-primary-gold" style="margin:0.8rem 0 1.5rem;" onclick="selectConfessionTab('rito')">
+          Continuar a la Guía de Confesión →
         </button>
       </div>
-    </header>
 
-    <div class="confession-container">
-      <div class="profile-pills-row" id="confessionProfilePills" role="group" aria-label="Perfil de examen de conciencia"></div>
+      <!-- TAB 2: RITO Y GUÍA (DIFERENCIANDO SACERDOTE Y YO) -->
+      <div id="conf-panel-rito" style="display:none;">
+        <div class="card" style="padding:0.75rem 0.85rem;">
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+            <span class="speaker-tag" style="background:rgba(125,211,252,0.2); color:#bae6fd; margin:0;">✝ Sacerdote (Azul/Celeste)</span>
+            <span class="speaker-tag" style="background:rgba(250,204,21,0.22); color:#fef08a; margin:0;">🙏 Yo — Penitente (Dorado)</span>
+          </div>
+        </div>
 
-      <div class="confession-subtabs" role="tablist" id="confessionTablist" aria-label="Secciones de confesión">
-        <button type="button" role="tab" aria-selected="true" aria-controls="confessionContent" class="subtab-btn active" id="subtabExam" onclick="setConfessionTab('exam')">1. Examen</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="confessionContent" class="subtab-btn" id="subtabRite" onclick="setConfessionTab('rite')">2. Rito y Guía</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="confessionContent" class="subtab-btn" id="subtabPsalm" onclick="setConfessionTab('psalm')">3. Salmo 51</button>
+        <div class="rite-step-badge">Paso 1 · Saludo e Inicio</div>
+        <p class="rubric-note">Al entrar al confesionario o acercarte al sacerdote, haz la Señal de la Cruz.</p>
+
+        <div class="speaker-box speaker-priest">
+          <div class="speaker-tag">✝ Sacerdote</div>
+          <p class="speaker-text">«En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.<br/>Que Dios, que ha iluminado nuestros corazones, te conceda conocer tus pecados y su misericordia.»</p>
+        </div>
+
+        <div class="speaker-box speaker-penitent">
+          <div class="speaker-tag">🙏 Yo (Penitente)</div>
+          <p class="speaker-text">
+            «Amén.<br/>
+            <strong>Bendígame Padre, porque he pecado.</strong><br/>
+            <span id="riteLastConfSentence">Mi última confesión fue hace 1 mes.</span><br/>
+            Quiero decirle a Dios que me arrepiento de lo que he hecho mal y pedirle perdón.»
+          </p>
+        </div>
+
+        <div class="rite-step-badge">Paso 2 · Confesión de los Pecados</div>
+        <div class="speaker-box speaker-penitent">
+          <div class="speaker-tag">🙏 Yo (Penitente) — Lista automática de tu examen</div>
+          <p class="speaker-text" style="font-weight:700;">«Mis pecados son:»</p>
+          <ul class="sins-confession-list" id="riteSinsList"></ul>
+          <p class="speaker-text" style="margin-top:0.65rem;">
+            «Trataré de no volver a hacer estas cosas que están mal.<br/>
+            Por estos y todos mis pecados, especialmente los que no recuerdo, me arrepiento de todo corazón y pido perdón a Dios, y a usted, Padre, la penitencia y la absolución.»
+          </p>
+        </div>
+
+        <div class="rite-step-badge">Paso 3 · Consejo, Penitencia y Acto de Contrición</div>
+        <p class="rubric-note">Escucha con atención el consejo y la penitencia que te indique el sacerdote.</p>
+
+        <div class="speaker-box speaker-priest">
+          <div class="speaker-tag">✝ Sacerdote</div>
+          <p class="speaker-text">«Te doy como penitencia... Ahora expresa tu arrepentimiento rezando el Acto de Contrición.»</p>
+        </div>
+
+        <div class="speaker-box speaker-penitent">
+          <div class="speaker-tag">🙏 Yo (Penitente) — Oración de Arrepentimiento</div>
+          <div style="margin-bottom:0.55rem;">
+            <select id="contritionSelect" class="styled-select" onchange="renderContritionPrayer()" style="font-size:0.84rem; padding:0.45rem 0.6rem;">
+              <option value="acto">Acto de Contrición (Tradicional)</option>
+              <option value="revisado">Oración del Rito Revisado de la Penitencia</option>
+              <option value="breve">Oración Breve de Arrepentimiento</option>
+            </select>
+          </div>
+          <p class="speaker-text" id="contritionText"></p>
+        </div>
+
+        <div class="rite-step-badge">Paso 4 · Absolución y Despedida</div>
+        <div class="speaker-box speaker-priest">
+          <div class="speaker-tag">✝ Sacerdote</div>
+          <p class="speaker-text">«Dios, Padre misericordioso, que reconcilió consigo al mundo por la muerte y la resurrección de su Hijo y derramó el Espíritu Santo para la remisión de los pecados, te conceda, por el ministerio de la Iglesia, el perdón y la paz.<br/><strong>Y yo te absuelvo de tus pecados en el nombre del Padre, y del Hijo, y del Espíritu Santo.</strong>»</p>
+        </div>
+
+        <div class="speaker-box speaker-penitent">
+          <div class="speaker-tag">🙏 Yo (Penitente)</div>
+          <p class="speaker-text">«Amén. ¡Muchas gracias, Padre!»</p>
+        </div>
+
+        <div class="speaker-box speaker-priest">
+          <div class="speaker-tag">✝ Sacerdote</div>
+          <p class="speaker-text">«El Señor ha perdonado tus pecados. Puedes ir en paz.»</p>
+        </div>
+
+        <div class="speaker-box speaker-penitent">
+          <div class="speaker-tag">🙏 Yo (Penitente)</div>
+          <p class="speaker-text">«Demos gracias a Dios.»</p>
+        </div>
+
+        <p class="rubric-note" style="margin-bottom:1.5rem;">Regresa a tu banca para dar gracias a Dios y cumplir la penitencia recibida.</p>
       </div>
 
-      <div class="confession-scroll" id="confessionContent" role="tabpanel"></div>
-    </div>
-  </section>
-
-  <!-- ==================== 4. PANTALLA TUTORIAL ==================== -->
-  <section id="screenTutorial" class="screen" aria-labelledby="tutorialNavTitle">
-    <header class="nav-header">
-      <button type="button" class="back-btn" onclick="goHome()">
-        <span aria-hidden="true">‹</span>
-        <span id="tutorialBackLabel">Inicio</span>
-      </button>
-      <h1 class="nav-title" id="tutorialNavTitle">Ayuda y Tutorial</h1>
-      <div class="nav-right-actions">
-        <div class="font-size-group" role="group" aria-label="Tamaño de letra">
-          <button type="button" class="font-btn" onclick="changeFontScale(-1)" aria-label="Reducir tamaño de letra">A−</button>
-          <button type="button" class="font-btn" onclick="changeFontScale(1)" aria-label="Aumentar tamaño de letra">A+</button>
+      <!-- TAB 3: SALMO 51 -->
+      <div id="conf-panel-salmo" style="display:none;">
+        <div class="card card-highlight">
+          <div class="prayer-top">
+            <div>
+              <div class="prayer-step-label">ORACIÓN PENITENCIAL</div>
+              <h3 class="prayer-title">Salmo 51 (Miserere)</h3>
+            </div>
+            <button type="button" class="btn-listen" id="btnSpeakPsalm" onclick="toggleSpeakPsalm()">
+              🔊 Escuchar
+            </button>
+          </div>
+          <p class="prayer-text" id="psalm51Text"></p>
         </div>
       </div>
-    </header>
+    </section>
+  </main>
 
-    <div class="tutorial-scroll" id="tutorialContent"></div>
-  </section>
-
-</main>
-
-<!-- ==================== MODAL SELECTOR DE COLOR ==================== -->
-<div class="modal-backdrop" id="colorModal" role="dialog" aria-modal="true" aria-labelledby="colorSheetTitle" onclick="closeColorModal(event)">
-  <div class="bottom-sheet" onclick="event.stopPropagation()">
-    <h2 class="sheet-title" id="colorSheetTitle">Color y Contraste</h2>
-    <div id="themeOptionsList" class="theme-options-list"></div>
-    <button type="button" class="close-modal-btn" id="closeColorBtn" onclick="closeColorModal()">Cerrar</button>
-  </div>
-</div>
-
-<!-- ==================== MODAL ALERTA COMPLETADO ==================== -->
-<div class="modal-backdrop center-modal" id="completedModal" role="dialog" aria-modal="true" aria-labelledby="alertTitle" aria-describedby="alertMsg">
-  <div class="alert-box">
-    <div class="alert-content">
-      <h2 class="alert-title serif" id="alertTitle">¡Rosario Completado!</h2>
-      <p class="alert-msg" id="alertMsg">Has finalizado tu oración. Puedes concluir con La Salve y la Señal de la Cruz.</p>
-      <div class="salve-box serif" id="salveFinalBox"></div>
+  <!-- Liturgical Colors Modal -->
+  <div class="modal-backdrop" id="themeModal" onclick="if(event.target===this) closeThemeModal()">
+    <div class="modal-sheet">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.65rem;">
+        <h3 style="margin:0; font-size:1.05rem;">Colores Litúrgicos de la Iglesia</h3>
+        <button type="button" class="icon-btn" onclick="closeThemeModal()">✕</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin:0 0 0.75rem; line-height:1.4;">
+        Al abrir la aplicación se activa automáticamente el color del tiempo litúrgico actual, pero puedes elegir el color que prefieras en cualquier momento.
+      </p>
+      <div id="themeOptionsList"></div>
     </div>
-    <button type="button" class="alert-btn" id="alertBtn" onclick="closeCompletedModal()">Volver a empezar</button>
   </div>
-</div>
 
-<script src="app.js"></script>
+  <script>
+    /* =========================================================================
+       1. PROTECCIÓN CONTRA ZOOM POR DOBLE TOQUE (PERMITE PELLIZCO CON DOS DEDOS)
+       ========================================================================= */
+    (function () {
+      let lastTouchEnd = 0;
+      document.addEventListener('touchend', function (e) {
+        if (e.touches && e.touches.length > 0) return;
+        const target = e.target.closest('button, .yn-btn, .pill-btn, .tab-btn, .icon-btn, .btn-primary-gold, .btn-secondary-dark');
+        if (!target) return;
+        const now = Date.now();
+        if (now - lastTouchEnd <= 320) {
+          e.preventDefault();
+          target.click();
+        }
+        lastTouchEnd = now;
+      }, { passive: false });
+    })();
+
+    /* =========================================================================
+       2. COLORES LITÚRGICOS REALES Y DETECCIÓN AUTOMÁTICA DEL CALENDARIO CATÓLICO
+       ========================================================================= */
+    const LITURGICAL_THEMES = {
+      morado: {
+        id: 'morado',
+        name: 'Morado Litúrgico',
+        seasons: 'Adviento y Cuaresma',
+        desc: 'Signo de penitencia, conversión, espera y preparación espiritual.',
+        bgPrimary: '#2a1247',
+        bgSecondary: '#140824',
+        cardBg: 'rgba(24, 12, 44, 0.90)',
+        cardBorder: 'rgba(216, 180, 254, 0.34)',
+        accent: '#e9c46a',
+        accentSoft: 'rgba(233, 196, 106, 0.16)',
+        accentText: '#14110a',
+        swatch: '#7e22ce',
+        themeColor: '#140824'
+      },
+      blanco: {
+        id: 'blanco',
+        name: 'Blanco / Dorado Litúrgico',
+        seasons: 'Navidad, Pascua y Solemnidades',
+        desc: 'Simboliza la luz de Cristo Resucitado, pureza, alegría y gloria.',
+        bgPrimary: '#1e293b',
+        bgSecondary: '#0f172a',
+        cardBg: 'rgba(22, 31, 52, 0.90)',
+        cardBorder: 'rgba(250, 204, 21, 0.38)',
+        accent: '#facc15',
+        accentSoft: 'rgba(250, 204, 21, 0.16)',
+        accentText: '#111827',
+        swatch: '#f8fafc',
+        themeColor: '#0f172a'
+      },
+      verde: {
+        id: 'verde',
+        name: 'Verde Litúrgico',
+        seasons: 'Tiempo Ordinario',
+        desc: 'Expresa la esperanza cristiana, la vida y el crecimiento en la fe.',
+        bgPrimary: '#0f3526',
+        bgSecondary: '#081c14',
+        cardBg: 'rgba(11, 34, 24, 0.90)',
+        cardBorder: 'rgba(110, 231, 183, 0.32)',
+        accent: '#eab308',
+        accentSoft: 'rgba(234, 179, 8, 0.16)',
+        accentText: '#0a140f',
+        swatch: '#15803d',
+        themeColor: '#081c14'
+      },
+      rojo: {
+        id: 'rojo',
+        name: 'Rojo Litúrgico',
+        seasons: 'Pentecostés, Domingo de Ramos, Viernes Santo y Mártires',
+        desc: 'Evoca el fuego del Espíritu Santo y la sangre derramada por amor.',
+        bgPrimary: '#45121b',
+        bgSecondary: '#21080d',
+        cardBg: 'rgba(38, 11, 17, 0.90)',
+        cardBorder: 'rgba(253, 164, 175, 0.35)',
+        accent: '#fbbf24',
+        accentSoft: 'rgba(251, 191, 36, 0.16)',
+        accentText: '#1c0a0d',
+        swatch: '#dc2626',
+        themeColor: '#21080d'
+      },
+      rosa: {
+        id: 'rosa',
+        name: 'Rosa Litúrgico',
+        seasons: 'Domingo Gaudete (3.º Adviento) y Domingo Laetare (4.º Cuaresma)',
+        desc: 'Gozo y alivio cercano en medio de la espera o penitencia.',
+        bgPrimary: '#451a33',
+        bgSecondary: '#220b18',
+        cardBg: 'rgba(38, 14, 28, 0.90)',
+        cardBorder: 'rgba(249, 168, 212, 0.36)',
+        accent: '#f9a8d4',
+        accentSoft: 'rgba(249, 168, 212, 0.16)',
+        accentText: '#220b18',
+        swatch: '#ec4899',
+        themeColor: '#220b18'
+      },
+      azul: {
+        id: 'azul',
+        name: 'Azul Mariano',
+        seasons: 'Inmaculada Concepción y Fiestas de la Virgen María',
+        desc: 'Privilegio litúrgico hispano en honor a la Santísima Virgen María.',
+        bgPrimary: '#10284b',
+        bgSecondary: '#081426',
+        cardBg: 'rgba(12, 27, 52, 0.90)',
+        cardBorder: 'rgba(147, 197, 253, 0.36)',
+        accent: '#eab308',
+        accentSoft: 'rgba(234, 179, 8, 0.16)',
+        accentText: '#0a1220',
+        swatch: '#2563eb',
+        themeColor: '#081426'
+      }
+    };
+
+    function computeEasterSunday(year) {
+      const a = year % 19;
+      const b = Math.floor(year / 100);
+      const c = year % 100;
+      const d = Math.floor(b / 4);
+      const e = b % 4;
+      const f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4);
+      const k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31);
+      const day = ((h + l - 7 * m + 114) % 31) + 1;
+      return new Date(year, month - 1, day);
+    }
+
+    function addDays(date, days) {
+      const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      d.setDate(d.getDate() + days);
+      return d;
+    }
+
+    function sameDay(d1, d2) {
+      return d1.getFullYear() === d2.getFullYear() &&
+             d1.getMonth() === d2.getMonth() &&
+             d1.getDate() === d2.getDate();
+    }
+
+    function detectCurrentLiturgicalSeason(now = new Date()) {
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const y = today.getFullYear();
+
+      const easter = computeEasterSunday(y);
+      const ashWednesday = addDays(easter, -46);
+      const laetareSunday = addDays(easter, -21);
+      const palmSunday = addDays(easter, -7);
+      const goodFriday = addDays(easter, -2);
+      const pentecost = addDays(easter, 49);
+
+      // Primer Domingo de Adviento: domingo más cercano al 30 de noviembre
+      const nov30 = new Date(y, 10, 30);
+      const offsetToSun = nov30.getDay() <= 3 ? -nov30.getDay() : 7 - nov30.getDay();
+      const advent1 = addDays(nov30, offsetToSun);
+      const gaudeteSunday = addDays(advent1, 14);
+      const christmas = new Date(y, 11, 25);
+
+      // Bautismo del Señor (domingo después del 6 de enero)
+      const jan6 = new Date(y, 0, 6);
+      const baptismDays = jan6.getDay() === 0 ? 7 : (7 - jan6.getDay());
+      const baptismOfLord = addDays(jan6, baptismDays);
+
+      // Tiempo de Navidad (1 ene hasta Bautismo del Señor, o 25-31 dic)
+      if (today <= baptismOfLord || today >= christmas) {
+        return { seasonName: 'Tiempo de Navidad', themeId: 'blanco' };
+      }
+      // Miércoles de Ceniza a Sábado Santo (Cuaresma y Semana Santa)
+      if (today >= ashWednesday && today < easter) {
+        if (sameDay(today, laetareSunday)) {
+          return { seasonName: 'Domingo Laetare (Cuaresma)', themeId: 'rosa' };
+        }
+        if (sameDay(today, palmSunday) || sameDay(today, goodFriday)) {
+          return { seasonName: 'Pasión del Señor (Semana Santa)', themeId: 'rojo' };
+        }
+        return { seasonName: 'Tiempo de Cuaresma', themeId: 'morado' };
+      }
+      // Tiempo Pascual (Domingo de Resurrección hasta Pentecostés)
+      if (today >= easter && today <= pentecost) {
+        if (sameDay(today, pentecost)) {
+          return { seasonName: 'Solemnidad de Pentecostés', themeId: 'rojo' };
+        }
+        return { seasonName: 'Tiempo Pascual', themeId: 'blanco' };
+      }
+      // Adviento
+      if (today >= advent1 && today < christmas) {
+        if (sameDay(today, gaudeteSunday)) {
+          return { seasonName: 'Domingo Gaudete (Adviento)', themeId: 'rosa' };
+        }
+        if (today.getMonth() === 11 && today.getDate() === 8) {
+          return { seasonName: 'Adviento · Inmaculada Concepción', themeId: 'morado' };
+        }
+        return { seasonName: 'Tiempo de Adviento', themeId: 'morado' };
+      }
+      // Resto del año: Tiempo Ordinario
+      return { seasonName: 'Tiempo Ordinario', themeId: 'verde' };
+    }
+
+    let autoSeasonInfo = detectCurrentLiturgicalSeason();
+    let activeThemeId = autoSeasonInfo.themeId;
+
+    function applyLiturgicalTheme(themeId, isManual = false) {
+      const t = LITURGICAL_THEMES[themeId] || LITURGICAL_THEMES[autoSeasonInfo.themeId];
+      activeThemeId = t.id;
+      const root = document.documentElement;
+      root.style.setProperty('--bg-primary', t.bgPrimary);
+      root.style.setProperty('--bg-secondary', t.bgSecondary);
+      root.style.setProperty('--card-bg', t.cardBg);
+      root.style.setProperty('--card-border', t.cardBorder);
+      root.style.setProperty('--accent', t.accent);
+      root.style.setProperty('--accent-soft', t.accentSoft);
+      root.style.setProperty('--accent-text', t.accentText);
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) metaTheme.setAttribute('content', t.themeColor);
+
+      const badgeText = `${autoSeasonInfo.seasonName} · ${t.name}`;
+      document.getElementById('headerSeasonBadge').textContent = badgeText;
+      document.getElementById('homeLiturgicalText').textContent =
+        isManual ? `${t.name} (Personalizado) · Hoy: ${autoSeasonInfo.seasonName}` : `Hoy: ${badgeText}`;
+    }
+
+    function openThemeModal() {
+      const list = document.getElementById('themeOptionsList');
+      let html = `
+        <button type="button" class="theme-option" onclick="applyLiturgicalTheme(autoSeasonInfo.themeId, false); closeThemeModal();">
+          <span class="theme-swatch" style="background:${LITURGICAL_THEMES[autoSeasonInfo.themeId].swatch};"></span>
+          <div>
+            <div style="font-weight:800; font-size:0.92rem;">✨ Automático (${autoSeasonInfo.seasonName})</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">Usa el color oficial del tiempo litúrgico actual (${LITURGICAL_THEMES[autoSeasonInfo.themeId].name}).</div>
+          </div>
+        </button>
+      `;
+      Object.values(LITURGICAL_THEMES).forEach(th => {
+        const isSel = activeThemeId === th.id ? 'active' : '';
+        html += `
+          <button type="button" class="theme-option ${isSel}" onclick="applyLiturgicalTheme('${th.id}', true); closeThemeModal();">
+            <span class="theme-swatch" style="background:${th.swatch};"></span>
+            <div>
+              <div style="font-weight:800; font-size:0.92rem;">${th.name}</div>
+              <div style="font-size:0.76rem; color:var(--accent); font-weight:700;">${th.seasons}</div>
+              <div style="font-size:0.76rem; color:var(--text-muted);">${th.desc}</div>
+            </div>
+          </button>
+        `;
+      });
+      list.innerHTML = html;
+      document.getElementById('themeModal').classList.add('open');
+    }
+
+    function closeThemeModal() {
+      document.getElementById('themeModal').classList.remove('open');
+    }
+
+    /* =========================================================================
+       3. NAVEGACIÓN Y TAMAÑO DE FUENTE
+       ========================================================================= */
+    let currentFontScale = parseFloat(localStorage.getItem('rosary_font_scale') || '1');
+    document.documentElement.style.setProperty('--font-scale', currentFontScale);
+
+    function changeFontScale(delta) {
+      currentFontScale = Math.min(1.36, Math.max(0.84, +(currentFontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty('--font-scale', currentFontScale);
+      localStorage.setItem('rosary_font_scale', String(currentFontScale));
+    }
+
+    function navigateTo(viewName) {
+      stopSpeech();
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + viewName).classList.add('active');
+      const btnHome = document.getElementById('btnHome');
+      const titleEl = document.getElementById('headerTitle');
+      if (viewName === 'home') {
+        btnHome.style.display = 'none';
+        titleEl.textContent = 'Santo Rosario';
+      } else if (viewName === 'rosary') {
+        btnHome.style.display = 'inline-flex';
+        titleEl.textContent = 'Rosario Completo';
+      } else if (viewName === 'confession') {
+        btnHome.style.display = 'inline-flex';
+        titleEl.textContent = 'Guía de Confesión';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       4. DATOS COMPLETOS DEL SANTO ROSARIO
+       ========================================================================= */
+    const PRAYERS = {
+      senal: {
+        label: 'ORACIÓN INICIAL',
+        title: 'Señal de la Cruz',
+        text: 'Por la señal de la Santa Cruz, de nuestros enemigos líbranos, Señor, Dios nuestro.\n\nEn el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.'
+      },
+      contricion: {
+        label: 'ACTO DE CONTRICIÓN',
+        title: 'Señor mío Jesucristo',
+        text: 'Señor mío Jesucristo, Dios y Hombre verdadero, Creador, Padre y Redentor mío; por ser Vos quien sois, Bondad infinita, y porque os amo sobre todas las cosas, me pesa de todo corazón de haberos ofendido; también me pesa porque podéis castigarme con las penas del infierno.\n\nAyudado de vuestra divina gracia, propongo firmemente nunca más pecar, confesarme y cumplir la penitencia que me fuere impuesta. Amén.'
+      },
+      credo: {
+        label: 'PROFESIÓN DE FE',
+        title: 'Credo de los Apóstoles',
+        text: 'Creo en Dios, Padre Todopoderoso, Creador del cielo y de la tierra.\n\nCreo en Jesucristo, su único Hijo, nuestro Señor, que fue concebido por obra y gracia del Espíritu Santo, nació de Santa María Virgen, padeció bajo el poder de Poncio Pilato, fue crucificado, muerto y sepultado, descendió a los infiernos, al tercer día resucitó de entre los muertos, subió a los cielos y está sentado a la derecha de Dios, Padre Todopoderoso. Desde allí ha de venir a juzgar a vivos y muertos.\n\nCreo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.'
+      },
+      padreNuestro: {
+        label: 'ORACIÓN DEL SEÑOR',
+        title: 'Padre Nuestro',
+        text: 'Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo.\n\nDanos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.'
+      },
+      aveMaria: {
+        label: 'SALUTACIÓN ANGÉLICA',
+        title: 'Dios te salve, María',
+        text: 'Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita Tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.\n\nSanta María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.'
+      },
+      gloria: {
+        label: 'DOXOLOGÍA',
+        title: 'Gloria al Padre',
+        text: 'Gloria al Padre, y al Hijo, y al Espíritu Santo.\n\nComo era en el principio, ahora y siempre, por los siglos de los siglos. Amén.'
+      },
+      jaculatoria: {
+        label: 'JACULATORIA DE FÁTIMA',
+        title: 'Oh Jesús mío',
+        text: 'Oh Jesús mío, perdona nuestros pecados, líbranos del fuego del infierno, lleva al cielo a todas las almas, especialmente a las más necesitadas de tu divina misericordia. Amén.\n\nMaría, Madre de gracia, Madre de misericordia, en la vida y en la muerte ampáranos, gran Señora.'
+      },
+      salve: {
+        label: 'ORACIÓN FINAL',
+        title: 'La Salve',
+        text: 'Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve. A Ti llamamos los desterrados hijos de Eva; a Ti suspiramos, gimiendo y llorando, en este valle de lágrimas.\n\nEa, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro muéstranos a Jesús, fruto bendito de tu vientre. ¡Oh clementísima, oh piadosa, oh dulce siempre Virgen María!\n\nV. Ruega por nosotros, Santa Madre de Dios.\nR. Para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo. Amén.'
+      },
+      letanias: {
+        label: 'SÚPLICAS A LA VIRGEN',
+        title: 'Letanías Lauretanas',
+        text: 'Señor, ten piedad.\nCristo, ten piedad.\nSeñor, ten piedad.\nCristo, óyenos.\nCristo, escúchanos.\n\nDios, Padre celestial — Ten piedad de nosotros.\nDios, Hijo, Redentor del mundo — Ten piedad de nosotros.\nDios, Espíritu Santo — Ten piedad de nosotros.\nSantísima Trinidad, un solo Dios — Ten piedad de nosotros.\n\nSanta María — Ruega por nosotros.\nSanta Madre de Dios — Ruega por nosotros.\nSanta Virgen de las Vírgenes — Ruega por nosotros.\nMadre de Cristo — Ruega por nosotros.\nMadre de la Iglesia — Ruega por nosotros.\nMadre de la misericordia — Ruega por nosotros.\nMadre de la divina gracia — Ruega por nosotros.\nMadre de la esperanza — Ruega por nosotros.\nMadre purísima — Ruega por nosotros.\nMadre castísima — Ruega por nosotros.\nMadre siempre virgen — Ruega por nosotros.\nMadre inmaculada — Ruega por nosotros.\nMadre amable — Ruega por nosotros.\nMadre admirable — Ruega por nosotros.\nMadre del buen consejo — Ruega por nosotros.\nMadre del Creador — Ruega por nosotros.\nMadre del Salvador — Ruega por nosotros.\nVirgen prudentísima — Ruega por nosotros.\nVirgen digna de veneración — Ruega por nosotros.\nVirgen digna de alabanza — Ruega por nosotros.\nVirgen poderosa — Ruega por nosotros.\nVirgen clemente — Ruega por nosotros.\nVirgen fiel — Ruega por nosotros.\nEspejo de justicia — Ruega por nosotros.\nTrono de la sabiduría — Ruega por nosotros.\nCausa de nuestra alegría — Ruega por nosotros.\nVaso espiritual — Ruega por nosotros.\nVaso digno de honor — Ruega por nosotros.\nVaso insigne de devoción — Ruega por nosotros.\nRosa mística — Ruega por nosotros.\nTorre de David — Ruega por nosotros.\nTorre de marfil — Ruega por nosotros.\nCasa de oro — Ruega por nosotros.\nArca de la Alianza — Ruega por nosotros.\nPuerta del cielo — Ruega por nosotros.\nEstrella de la mañana — Ruega por nosotros.\nSalud de los enfermos — Ruega por nosotros.\nRefugio de los pecadores — Ruega por nosotros.\nConsuelo de los migrantes — Ruega por nosotros.\nConsoladora de los afligidos — Ruega por nosotros.\nAuxilio de los cristianos — Ruega por nosotros.\nReina de los Ángeles — Ruega por nosotros.\nReina de los Patriarcas — Ruega por nosotros.\nReina de los Profetas — Ruega por nosotros.\nReina de los Apóstoles — Ruega por nosotros.\nReina de los Mártires — Ruega por nosotros.\nReina de los Confesores — Ruega por nosotros.\nReina de las Vírgenes — Ruega por nosotros.\nReina de todos los Santos — Ruega por nosotros.\nReina concebida sin pecado original — Ruega por nosotros.\nReina asunta a los Cielos — Ruega por nosotros.\nReina del Santísimo Rosario — Ruega por nosotros.\nReina de la familia — Ruega por nosotros.\nReina de la paz — Ruega por nosotros.\n\nCordero de Dios, que quitas el pecado del mundo — Perdónanos, Señor.\nCordero de Dios, que quitas el pecado del mundo — Escúchanos, Señor.\nCordero de Dios, que quitas el pecado del mundo — Ten misericordia de nosotros.'
+      },
+      oracionFinal: {
+        label: 'CONCLUSIÓN DEL ROSARIO',
+        title: 'Oración Final',
+        text: 'Te rogamos nos concedas, Señor Dios nuestro, gozar de continua salud de alma y cuerpo, y por la gloriosa intercesión de la bienaventurada siempre Virgen María, vernos libres de las tristezas de la vida presente y disfrutar de las alegrías eternas. Por Cristo nuestro Señor. Amén.\n\nEn el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.'
+      }
+    };
+
+    const MYSTERY_SETS = {
+      gozosos: {
+        groupTitle: 'MISTERIOS GOZOSOS',
+        shortName: 'Misterios Gozosos',
+        mysteries: [
+          {
+            num: 1,
+            title: '1. La Encarnación del Hijo de Dios',
+            scripture: 'San Lucas 1, 26-38',
+            meditation: 'El ángel Gabriel fue enviado por Dios a una virgen llamada María. Ella respondió con humildad y fe: «He aquí la esclava del Señor; hágase en mí según tu palabra».'
+          },
+          {
+            num: 2,
+            title: '2. La Visitación de Nuestra Señora a Santa Isabel',
+            scripture: 'San Lucas 1, 39-56',
+            meditation: 'María se puso en camino y fue deprisa a la montaña para servir a su prima Isabel. Al oír su saludo, el niño saltó de gozo en el seno de Isabel y proclamó: «¡Bendita tú entre las mujeres!».'
+          },
+          {
+            num: 3,
+            title: '3. El Nacimiento del Hijo de Dios en Belén',
+            scripture: 'San Lucas 2, 1-20',
+            meditation: 'María dio a luz a su Hijo primogénito, lo envolvió en pañales y lo acostó en un pesebre. Los ángeles anunciaron a los pastores una gran alegría: hoy ha nacido el Salvador.'
+          },
+          {
+            num: 4,
+            title: '4. La Presentación del Niño Jesús en el Templo',
+            scripture: 'San Lucas 2, 22-40',
+            meditation: 'José y María llevaron al Niño a Jerusalén para presentarlo al Señor. El anciano Simeón lo tomó en brazos y bendijo a Dios porque sus ojos habían visto la salvación.'
+          },
+          {
+            num: 5,
+            title: '5. El Niño Jesús perdido y hallado en el Templo',
+            scripture: 'San Lucas 2, 41-52',
+            meditation: 'Al cabo de tres días lo encontraron en el Templo sentado en medio de los maestros, escuchándolos y haciéndoles preguntas. Jesús volvió con ellos a Nazaret y crecía en sabiduría y gracia.'
+          }
+        ]
+      },
+      dolorosos: {
+        groupTitle: 'MISTERIOS DOLOROSOS',
+        shortName: 'Misterios Dolorosos',
+        mysteries: [
+          {
+            num: 1,
+            title: '1. La Oración de Jesús en el Huerto de Getsemaní',
+            scripture: 'San Mateo 26, 36-46',
+            meditation: 'Postrado rostro en tierra, Jesús oró al Padre en medio de una profunda angustia: «Padre mío, si es posible, que pase de mí este cáliz; pero no sea como yo quiero, sino como quieras tú».'
+          },
+          {
+            num: 2,
+            title: '2. La Flagelación del Señor',
+            scripture: 'San Juan 19, 1',
+            meditation: 'Entonces Pilato tomó a Jesús y mandó azotarlo. El Señor soportó en silencio los golpes y el dolor por amor a nosotros, cumpliendo la profecía: «Él soportó nuestros sufrimientos y aguantó nuestros dolores; sus heridas nos han curado».'
+          },
+          {
+            num: 3,
+            title: '3. La Coronación de Espinas',
+            scripture: 'San Mateo 27, 27-31',
+            meditation: 'Los soldados trenzaron una corona de espinas, se la pusieron sobre la cabeza y se burlaban de Él diciendo: «¡Salve, Rey de los judíos!». Jesús aceptó la humillación para sanar nuestra soberbia.'
+          },
+          {
+            num: 4,
+            title: '4. Jesús con la Cruz a cuestas camino del Calvario',
+            scripture: 'San Juan 19, 17',
+            meditation: 'Cargando con su propia cruz, Jesús subió hacia el lugar llamado Calvario. En el camino encontró a su Madre Santísima y aceptó la ayuda del Cirineo, enseñándonos a llevar nuestra cruz diaria.'
+          },
+          {
+            num: 5,
+            title: '5. La Crucifixión y Muerte de Nuestro Señor',
+            scripture: 'San Lucas 23, 33-46',
+            meditation: 'Clavado en la cruz, Jesús perdonó a quienes lo crucificaban, nos entregó a María como Madre y exclamó con gran voz: «Padre, en tus manos encomiendo mi espíritu», entregando su vida por nuestra redención.'
+          }
+        ]
+      },
+      gloriosos: {
+        groupTitle: 'MISTERIOS GLORIOSOS',
+        shortName: 'Misterios Gloriosos',
+        mysteries: [
+          {
+            num: 1,
+            title: '1. La Resurrección del Señor',
+            scripture: 'San Marcos 16, 1-8',
+            meditation: 'Al amanecer del primer día de la semana, el ángel anunció a las mujeres junto al sepulcro vacío: «No tengáis miedo; buscáis a Jesús Nazareno, el crucificado. ¡Ha resucitado!».'
+          },
+          {
+            num: 2,
+            title: '2. La Ascensión del Señor al Cielo',
+            scripture: 'Hechos 1, 6-11',
+            meditation: 'Después de bendecir a sus discípulos y enviarlos a anunciar el Evangelio hasta los confines de la tierra, Jesús fue elevado al cielo y se sentó a la derecha de Dios Padre.'
+          },
+          {
+            num: 3,
+            title: '3. La Venida del Espíritu Santo sobre los Apóstoles',
+            scripture: 'Hechos 2, 1-4',
+            meditation: 'Estando todos reunidos en oración junto a María, descendieron sobre ellos lenguas como de fuego y quedaron todos llenos del Espíritu Santo para dar testimonio valiente de Cristo.'
+          },
+          {
+            num: 4,
+            title: '4. La Asunción de Nuestra Señora al Cielo',
+            scripture: 'Apocalipsis 12, 1',
+            meditation: 'Terminado el curso de su vida terrena, la Inmaculada Madre de Dios fue llevada en cuerpo y alma a la gloria celestial como signo de esperanza segura para toda la Iglesia.'
+          },
+          {
+            num: 5,
+            title: '5. La Coronación de María Santísima como Reina',
+            scripture: 'Apocalipsis 12, 1; Judit 15, 9',
+            meditation: 'Una gran señal apareció en el cielo: una Mujer vestida del sol, con la luna bajo sus pies y una corona de doce estrellas sobre su cabeza. María intercede sin cesar por todos sus hijos.'
+          }
+        ]
+      },
+      luminosos: {
+        groupTitle: 'MISTERIOS LUMINOSOS',
+        shortName: 'Misterios Luminosos',
+        mysteries: [
+          {
+            num: 1,
+            title: '1. El Bautismo de Jesús en el Jordán',
+            scripture: 'San Mateo 3, 13-17',
+            meditation: 'Apenas bautizado Jesús, se abrieron los cielos, el Espíritu de Dios descendió como paloma sobre Él y se oyó una voz del cielo: «Este es mi Hijo amado, en quien me complazco».'
+          },
+          {
+            num: 2,
+            title: '2. La Autorrevelación de Jesús en las Bodas de Caná',
+            scripture: 'San Juan 2, 1-11',
+            meditation: 'Ante la falta de vino, María intercedió con confianza y dijo a los sirvientes: «Haced lo que Él os diga». Jesús transformó el agua en vino bueno, manifestando su gloria.'
+          },
+          {
+            num: 3,
+            title: '3. El Anuncio del Reino de Dios invitando a la conversión',
+            scripture: 'San Marcos 1, 14-15',
+            meditation: 'Jesús proclamaba la Buena Nueva de Dios diciendo: «El tiempo se ha cumplido y el Reino de Dios está cerca; convertíos y creed en el Evangelio».'
+          },
+          {
+            num: 4,
+            title: '4. La Transfiguración del Señor en el Monte Tabor',
+            scripture: 'San Lucas 9, 28-36',
+            meditation: 'Mientras oraba en lo alto del monte, el rostro de Jesús brilló como el sol y sus vestidos se volvieron blancos como la luz, fortaleciendo la fe de sus apóstoles antes de la Pasión.'
+          },
+          {
+            num: 5,
+            title: '5. La Institución de la Eucaristía',
+            scripture: 'San Mateo 26, 26-29',
+            meditation: 'Durante la Última Cena, Jesús tomó pan, dio gracias, lo partió y se lo dio diciendo: «Tomad y comed, esto es mi Cuerpo»; y del mismo modo el cáliz de su Sangre entregada por nosotros.'
+          }
+        ]
+      }
+    };
+
+    const DAY_TO_OPTION = [
+      'gloriosos_dom', // 0 Domingo
+      'gozosos_lun',   // 1 Lunes
+      'dolorosos_mar', // 2 Martes
+      'gloriosos_mie', // 3 Miércoles
+      'luminosos_jue', // 4 Jueves
+      'dolorosos_vie', // 5 Viernes
+      'gozosos_sab'    // 6 Sábado
+    ];
+
+    let currentSetKey = 'dolorosos';
+    let rosarySteps = [];
+    let currentStepIdx = 0;
+    let meditationExpanded = true;
+    let ringExpanded = false;
+
+    function buildRosarySteps(setKey) {
+      const set = MYSTERY_SETS[setKey];
+      const steps = [];
+
+      // Inicio del Rosario
+      steps.push({ type: 'intro', mysteryIdx: 0, beadCode: 'cross', decadePos: 0, label: 'INICIO DEL ROSARIO', title: PRAYERS.senal.title, text: PRAYERS.senal.text, nextBtn: 'Siguiente: Acto de Contrición →' });
+      steps.push({ type: 'intro', mysteryIdx: 0, beadCode: 'cross', decadePos: 0, label: 'INICIO DEL ROSARIO', title: PRAYERS.contricion.title, text: PRAYERS.contricion.text, nextBtn: 'Siguiente: Credo de los Apóstoles →' });
+      steps.push({ type: 'intro', mysteryIdx: 0, beadCode: 'cross', decadePos: 0, label: 'INICIO DEL ROSARIO', title: PRAYERS.credo.title, text: PRAYERS.credo.text, nextBtn: 'Siguiente: Padre Nuestro inicial →' });
+      steps.push({ type: 'intro', mysteryIdx: 0, beadCode: 'init_pn', decadePos: 0, label: 'POR LAS INTENCIONES DEL PAPA', title: PRAYERS.padreNuestro.title, text: PRAYERS.padreNuestro.text, nextBtn: 'Siguiente: 1.ª Avemaría (Fe) →' });
+
+      const virtudes = ['Por el aumento de la Fe', 'Por el aumento de la Esperanza', 'Por el aumento de la Caridad'];
+      for (let i = 0; i < 3; i++) {
+        steps.push({
+          type: 'intro',
+          mysteryIdx: 0,
+          beadCode: `init_am_${i + 1}`,
+          decadePos: i + 1,
+          label: `AVEMARÍA INICIAL (${i + 1}/3) · ${virtudes[i].toUpperCase()}`,
+          title: `Avemaría (${i + 1} de 3)`,
+          text: PRAYERS.aveMaria.text,
+          nextBtn: i < 2 ? `Siguiente Avemaría (${i + 2}/3) →` : 'Siguiente: Gloria al Padre →'
+        });
+      }
+      steps.push({ type: 'intro', mysteryIdx: 0, beadCode: 'init_gloria', decadePos: 0, label: 'INICIO DEL ROSARIO', title: PRAYERS.gloria.title, text: PRAYERS.gloria.text, nextBtn: 'Comenzar 1.er Misterio →' });
+
+      // Los 5 Misterios
+      set.mysteries.forEach((m, mIdx) => {
+        steps.push({
+          type: 'mystery_announce',
+          mysteryIdx: mIdx,
+          beadCode: `m${mIdx}_pn`,
+          decadePos: 0,
+          label: `ANUNCIO DEL MISTERIO ${mIdx + 1} DE 5`,
+          title: m.title,
+          text: `📖 ${m.scripture}\n\n${m.meditation}`,
+          nextBtn: 'Rezar Padre Nuestro →'
+        });
+        steps.push({
+          type: 'mystery_pn',
+          mysteryIdx: mIdx,
+          beadCode: `m${mIdx}_pn`,
+          decadePos: 0,
+          label: `CUENTA GRANDE DEL MISTERIO ${mIdx + 1}/5`,
+          title: PRAYERS.padreNuestro.title,
+          text: PRAYERS.padreNuestro.text,
+          nextBtn: 'Siguiente Avemaría (1/10) →'
+        });
+        for (let a = 1; a <= 10; a++) {
+          steps.push({
+            type: 'mystery_am',
+            mysteryIdx: mIdx,
+            beadCode: `m${mIdx}_am_${a}`,
+            decadePos: a,
+            label: `MISTERIO ${mIdx + 1}/5 · AVEMARÍA ${a} DE 10`,
+            title: `Dios te salve, María (${a}/10)`,
+            text: PRAYERS.aveMaria.text,
+            nextBtn: a < 10 ? `Siguiente Avemaría (${a + 1}/10) →` : 'Siguiente: Gloria al Padre →'
+          });
+        }
+        steps.push({
+          type: 'mystery_gloria',
+          mysteryIdx: mIdx,
+          beadCode: `m${mIdx}_gloria`,
+          decadePos: 10,
+          label: `FIN DEL MISTERIO ${mIdx + 1} DE 5`,
+          title: PRAYERS.gloria.title,
+          text: PRAYERS.gloria.text,
+          nextBtn: 'Siguiente: Jaculatoria de Fátima →'
+        });
+        steps.push({
+          type: 'mystery_jac',
+          mysteryIdx: mIdx,
+          beadCode: `m${mIdx}_gloria`,
+          decadePos: 10,
+          label: `FIN DEL MISTERIO ${mIdx + 1} DE 5`,
+          title: PRAYERS.jaculatoria.title,
+          text: PRAYERS.jaculatoria.text,
+          nextBtn: mIdx < 4 ? `Continuar al Misterio ${mIdx + 2}/5 →` : 'Siguiente: La Salve →'
+        });
+      });
+
+      // Oraciones finales
+      steps.push({ type: 'closing', mysteryIdx: 4, beadCode: 'medal', decadePos: 10, label: 'ORACIÓN FINAL DEL ROSARIO', title: PRAYERS.salve.title, text: PRAYERS.salve.text, nextBtn: 'Siguiente: Letanías Lauretanas →' });
+      steps.push({ type: 'closing', mysteryIdx: 4, beadCode: 'medal', decadePos: 10, label: 'SÚPLICAS A LA VIRGEN MARÍA', title: PRAYERS.letanias.title, text: PRAYERS.letanias.text, nextBtn: 'Siguiente: Oración Final →' });
+      steps.push({ type: 'closing', mysteryIdx: 4, beadCode: 'cross', decadePos: 10, label: 'ROSARIO COMPLETADO', title: PRAYERS.oracionFinal.title, text: PRAYERS.oracionFinal.text, nextBtn: '↻ Volver a empezar el Rosario' });
+
+      return steps;
+    }
+
+    function onChangeMysteryGroup(optionVal) {
+      stopSpeech();
+      const setKey = optionVal.split('_')[0];
+      currentSetKey = setKey;
+      rosarySteps = buildRosarySteps(setKey);
+      currentStepIdx = 0;
+      meditationExpanded = true;
+      renderRosaryStep();
+    }
+
+    function toggleMeditation() {
+      meditationExpanded = !meditationExpanded;
+      renderRosaryStep();
+    }
+
+    function toggleRosaryRing() {
+      ringExpanded = !ringExpanded;
+      const panel = document.getElementById('rosaryRingPanel');
+      const btn = document.getElementById('btnToggleRing');
+      panel.classList.toggle('open', ringExpanded);
+      btn.textContent = ringExpanded ? '📿 Ocultar Corona' : '📿 Ver Corona';
+      if (ringExpanded) renderCircularRosarySvg();
+    }
+
+    function nextRosaryStep() {
+      stopSpeech();
+      if (currentStepIdx >= rosarySteps.length - 1) {
+        currentStepIdx = 0;
+        meditationExpanded = true;
+      } else {
+        currentStepIdx++;
+        const st = rosarySteps[currentStepIdx];
+        // Expande automáticamente al anunciar misterio; compacta en las 10 Avemarías para evitar scroll en móvil
+        if (st.type === 'mystery_announce' || st.type === 'intro') {
+          meditationExpanded = true;
+        } else if (st.type === 'mystery_am') {
+          meditationExpanded = false;
+        }
+      }
+      renderRosaryStep();
+    }
+
+    function prevRosaryStep() {
+      stopSpeech();
+      if (currentStepIdx > 0) {
+        currentStepIdx--;
+        renderRosaryStep();
+      }
+    }
+
+    function resetRosary() {
+      stopSpeech();
+      currentStepIdx = 0;
+      meditationExpanded = true;
+      renderRosaryStep();
+    }
+
+    function renderRosaryStep() {
+      const st = rosarySteps[currentStepIdx];
+      const set = MYSTERY_SETS[currentSetKey];
+      const mystery = set.mysteries[st.mysteryIdx];
+
+      document.getElementById('rosaryGroupLabel').textContent = set.groupTitle;
+      document.getElementById('rosaryMysteryPill').textContent = `Misterio ${mystery.num} de 5`;
+      document.getElementById('rosaryMysteryTitle').textContent = mystery.title;
+      document.getElementById('rosaryMysteryScripture').textContent = `📖 ${mystery.scripture}`;
+      document.getElementById('rosaryMysteryText').textContent = mystery.meditation;
+
+      const medBody = document.getElementById('rosaryMysteryText');
+      const medBtn = document.getElementById('btnToggleMeditation');
+      if (meditationExpanded) {
+        medBody.classList.remove('collapsed');
+        medBtn.textContent = 'Ocultar meditación ▴';
+      } else {
+        medBody.classList.add('collapsed');
+        medBtn.textContent = 'Ver meditación ▾';
+      }
+
+      document.getElementById('prayerStepLabel').textContent = st.label;
+      document.getElementById('prayerTitle').textContent = st.title;
+      document.getElementById('prayerText').textContent = st.text;
+      document.getElementById('btnNextBead').textContent = st.nextBtn;
+
+      // Render 10-bead decade strip in sticky bottom dock
+      const dotsEl = document.getElementById('decadeDotsContainer');
+      let dotsHtml = '';
+      for (let i = 1; i <= 10; i++) {
+        let cls = 'bead-dot';
+        if (st.decadePos >= i) cls += ' done';
+        if (st.decadePos === i && (st.type === 'mystery_am' || st.type === 'intro')) cls += ' current';
+        dotsHtml += `<span class="${cls}"></span>`;
+      }
+      dotsHtml += `<span style="font-size:0.74rem; font-weight:800; color:var(--accent); margin-left:4px;">${mystery.num}/5</span>`;
+      dotsEl.innerHTML = dotsHtml;
+
+      if (ringExpanded) renderCircularRosarySvg();
+    }
+
+    function renderCircularRosarySvg() {
+      const svg = document.getElementById('rosaryCircleSvg');
+      const st = rosarySteps[currentStepIdx];
+      const cx = 150, cy = 122, r = 98;
+      let parts = [];
+
+      // Ring outline
+      parts.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>`);
+
+      // 55 beads around ring (5 decades x (1 large + 10 small))
+      const totalRingBeads = 55;
+      for (let b = 0; b < totalRingBeads; b++) {
+        // Start bottom (90 deg) and go clockwise
+        const angle = ((90 + (b / totalRingBeads) * 360) * Math.PI) / 180;
+        const bx = cx + r * Math.cos(angle);
+        const by = cy + r * Math.sin(angle);
+        const isLarge = b % 11 === 0;
+        const mIdx = Math.floor(b / 11);
+        const posInDecade = b % 11; // 0 = Padre Nuestro, 1..10 = Avemaría
+
+        let active = false;
+        let done = false;
+        if (st.mysteryIdx > mIdx || st.type === 'closing') {
+          done = true;
+        } else if (st.mysteryIdx === mIdx && st.type !== 'intro') {
+          if (posInDecade === 0) {
+            active = st.type === 'mystery_pn' || st.type === 'mystery_announce';
+            done = !active;
+          } else {
+            active = st.type === 'mystery_am' && st.decadePos === posInDecade;
+            done = st.decadePos > posInDecade || st.type === 'mystery_gloria' || st.type === 'mystery_jac';
+          }
+        }
+
+        const radius = isLarge ? 6.2 : 3.6;
+        const fill = active ? '#ffffff' : (done ? 'var(--accent)' : 'rgba(255,255,255,0.22)');
+        const stroke = active ? 'var(--accent)' : 'none';
+        parts.push(`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="${active ? 2.5 : 0}"/>`);
+      }
+
+      // Tail + Cross at bottom
+      parts.push(`<line x1="150" y1="220" x2="150" y2="292" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>`);
+      [236, 250, 262, 274].forEach((ty, idx) => {
+        const isLarge = idx === 0;
+        parts.push(`<circle cx="150" cy="${ty}" r="${isLarge ? 5.5 : 3.5}" fill="var(--accent)"/>`);
+      });
+      parts.push(`<path d="M150 286 V312 M140 296 H160" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>`);
+
+      // Center progress circle
+      parts.push(`<circle cx="${cx}" cy="${cy}" r="36" fill="rgba(15,23,42,0.9)" stroke="var(--accent)" stroke-width="2"/>`);
+      parts.push(`<text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Misterio</text>`);
+      parts.push(`<text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="var(--accent)" font-size="14" font-weight="800">${st.mysteryIdx + 1} / 5</text>`);
+
+      svg.innerHTML = parts.join('');
+    }
+
+    /* =========================================================================
+       5. LECTURA EN VOZ ALTA (WEB SPEECH API EN ESPAÑOL)
+       ========================================================================= */
+    let isSpeaking = false;
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      const b1 = document.getElementById('btnSpeakPrayer');
+      const b2 = document.getElementById('btnSpeakPsalm');
+      if (b1) { b1.classList.remove('speaking'); b1.textContent = '🔊 Escuchar'; }
+      if (b2) { b2.classList.remove('speaking'); b2.textContent = '🔊 Escuchar'; }
+    }
+
+    function speakText(text, btnId) {
+      if (!('speechSynthesis' in window)) {
+        alert('Tu navegador no admite lectura en voz alta.');
+        return;
+      }
+      if (isSpeaking) {
+        stopSpeech();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'es-ES';
+      utter.rate = 0.94;
+      const btn = document.getElementById(btnId);
+      utter.onstart = () => {
+        isSpeaking = true;
+        if (btn) { btn.classList.add('speaking'); btn.textContent = '⏹ Detener'; }
+      };
+      utter.onend = () => stopSpeech();
+      utter.onerror = () => stopSpeech();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleSpeakPrayer() {
+      const st = rosarySteps[currentStepIdx];
+      speakText(`${st.title}. ${st.text}`, 'btnSpeakPrayer');
+    }
+
+    function toggleSpeakPsalm() {
+      speakText(`Salmo 51. ${PSALM_51_TEXT}`, 'btnSpeakPsalm');
+    }
+
+    /* =========================================================================
+       6. GUÍA DE CONFESIÓN COMPLETA (TODAS LAS PREGUNTAS DEL PDF + SÍ/NO + RUEDA)
+       ========================================================================= */
+    const CONFESSION_DATA = {
+      todos: [
+        {
+          section: 'En mi relación con Dios',
+          items: [
+            { id: 't_d1', q: '¿He asistido fielmente a Misa los domingos y días de precepto?', sinOn: 'no', sinText: 'No he asistido fielmente a Misa los domingos y días de precepto' },
+            { id: 't_d2', q: '¿Me he esforzado por vivir el Día del Señor (domingo) con especial atención, descansando, alegrándome en Dios y evitando trabajos innecesarios?', sinOn: 'no', sinText: 'No me he esforzado por santificar y descansar el Día del Señor (domingo)' },
+            { id: 't_d3', q: '¿He usado el nombre de Dios con respeto y reverencia, evitando jurar en vano o blasfemar?', sinOn: 'no', sinText: 'No he usado el nombre de Dios con respeto y reverencia' },
+            { id: 't_d4', q: '¿Me he esforzado por rezar todos los días, dando gracias a Dios, buscando su voluntad y abriéndole mi corazón?', sinOn: 'no', sinText: 'No me he esforzado por rezar todos los días y buscar la voluntad de Dios' },
+            { id: 't_d5', q: '¿He buscado el amor y la presencia de Dios en la creación, en las circunstancias de mi vida y en lo profundo de mi alma?', sinOn: 'no', sinText: 'No he buscado la presencia y el amor de Dios en mi vida diaria' },
+            { id: 't_d6', q: '¿Le he pedido a Dios cada día la gracia necesaria para vivir mi vida plenamente según su voluntad?', sinOn: 'no', sinText: 'No he pedido cada día a Dios su gracia para vivir conforme a su voluntad' }
+          ]
+        },
+        {
+          section: 'En mi relación con los demás',
+          items: [
+            { id: 't_o1', q: '¿He mentido, chismeado, calumniado o difamado a otras personas?', sinOn: 'yes', sinText: 'He mentido, chismeado y difamado a otras personas' },
+            { id: 't_o2', q: '¿He juzgado a los demás o alimentado intencionalmente malos pensamientos sobre ellos?', sinOn: 'yes', sinText: 'He juzgado a los demás y tenido malos pensamientos hacia ellos' },
+            { id: 't_o3', q: '¿He hecho cosas que molesten, insulten o lastimen a otras personas, especialmente a las más cercanas a mí?', sinOn: 'yes', sinText: 'He molestado, insultado o lastimado a otras personas, especialmente a mis seres queridos' },
+            { id: 't_o4', q: '¿He causado escándalo con mi mal ejemplo?', sinOn: 'yes', sinText: 'He causado escándalo con mi mal ejemplo' },
+            { id: 't_o5', q: '¿He robado o tomado algo que no me pertenece?', sinOn: 'yes', sinText: 'He robado' },
+            { id: 't_o6', q: '¿He mostrado especial respeto hacia mis padres, mis mayores y quienes tienen legítima autoridad sobre mí?', sinOn: 'no', sinText: 'No he mostrado el debido respeto hacia mis padres, mayores y autoridades legítimas' },
+            { id: 't_o7', q: '¿Me he esforzado por ayudar a los necesitados, animar al desanimado y sacar lo mejor de los demás?', sinOn: 'no', sinText: 'No me he esforzado por ayudar a los necesitados ni animar a los demás' },
+            { id: 't_o8', q: '¿He perdonado de corazón a quienes me han ofendido o herido?', sinOn: 'no', sinText: 'No he perdonado a quienes me han ofendido o herido' },
+            { id: 't_o9', q: '¿Me he esforzado por ser justo y promover la justicia en mis relaciones, en mi comunidad y en la sociedad?', sinOn: 'no', sinText: 'No me he esforzado por actuar con justicia en mis relaciones y en mi comunidad' },
+            { id: 't_o10', q: '¿He sido atento para ayudar, apoyar y respetar a las personas más cercanas (cónyuge, familia, amigos, compañeros)?', sinOn: 'no', sinText: 'No he apoyado ni respetado suficientemente a mis seres más cercanos' },
+            { id: 't_o11', q: '¿He vivido mi sexualidad con dignidad y pureza, evitando relaciones íntimas fuera del matrimonio y la inmodestia al vestir o hablar?', sinOn: 'no', sinText: 'No he vivido mi sexualidad con dignidad y castidad, cayendo en intimidad fuera del matrimonio o inmodestia' },
+            { id: 't_o12', q: '¿He tratado a las personas del sexo opuesto con el respeto y la dignidad que merecen como hijos de Dios?', sinOn: 'no', sinText: 'No he tratado a las personas del sexo opuesto con el respeto y la dignidad debida' },
+            { id: 't_o13', q: '¿He defendido y compartido con valentía mi fe católica cuando sentí que Dios me lo pedía?', sinOn: 'no', sinText: 'No he defendido ni compartido con valentía mi fe católica cuando Dios me lo pedía' }
+          ]
+        },
+        {
+          section: 'En cómo me trato a mí mismo',
+          items: [
+            { id: 't_s1', q: '¿He sido responsable en todos mis deberes y obligaciones, evitando la pereza y dejar todo para después?', sinOn: 'no', sinText: 'No he sido responsable en mis deberes y obligaciones, cayendo en la pereza' },
+            { id: 't_s2', q: '¿He procurado hacer mis obras por amor a Dios y a los demás, y no solo por motivos egoístas?', sinOn: 'no', sinText: 'He actuado por egoísmo en lugar de hacerlo por amor a Dios y al prójimo' },
+            { id: 't_s3', q: '¿He respetado mi propia vida y persona, cuidando razonablemente mis necesidades físicas, emocionales y espirituales?', sinOn: 'no', sinText: 'No he cuidado adecuadamente mi vida ni mis necesidades físicas, emocionales y espirituales' },
+            { id: 't_s4', q: '¿He abusado del alcohol o consumido sustancias embriagantes o drogas?', sinOn: 'yes', sinText: 'He abusado del alcohol o consumido sustancias perjudiciales' },
+            { id: 't_s5', q: '¿Me he esforzado por desarrollar mis talentos naturales y ponerlos al servicio de Dios y de los demás?', sinOn: 'no', sinText: 'No he desarrollado ni puesto mis talentos al servicio de Dios y los demás' },
+            { id: 't_s6', q: '¿He vigilado mis pensamientos, aceptando los buenos y rechazando los malos?', sinOn: 'no', sinText: 'No he rechazado los malos pensamientos' },
+            { id: 't_s7', q: '¿Me he esforzado por gobernar mis emociones e imaginación en lugar de dejarme dominar por ellos?', sinOn: 'no', sinText: 'Me he dejado dominar por mis impulsos, emociones e imaginación desordenada' },
+            { id: 't_s8', q: '¿He hecho buen uso de mi tiempo y de mi dinero, evitando el derroche y la irresponsabilidad?', sinOn: 'no', sinText: 'He malgastado mi tiempo y mi dinero con irresponsabilidad' },
+            { id: 't_s9', q: '¿He respetado mi sexualidad, evitando la pornografía, la masturbación y aceptar fantasías impuras?', sinOn: 'no', sinText: 'He faltado a la pureza viendo pornografía, practicando la masturbación o aceptando fantasías impuras' },
+            { id: 't_s10', q: '¿He usado los medios de comunicación, redes y entretenimiento de manera sabia y responsable?', sinOn: 'no', sinText: 'No he usado los medios de comunicación y entretenimiento de manera responsable' },
+            { id: 't_s11', q: '¿Me he mantenido informado sobre asuntos importantes que afectan a mi familia, comunidad y sociedad?', sinOn: 'no', sinText: 'Me he desentendido por apatía de los asuntos importantes de mi familia y comunidad' }
+          ]
+        }
+      ],
+
+      ninos: [
+        {
+          section: 'Responsabilidades con Dios',
+          items: [
+            { id: 'n_d1', q: '¿He rezado todos los días?', sinOn: 'no', sinText: 'No he rezado todos los días' },
+            { id: 'n_d2', q: '¿He rezado mis oraciones de la mañana y de la noche?', sinOn: 'no', sinText: 'No he rezado mis oraciones de la mañana y de la noche' },
+            { id: 'n_d3', q: '¿He rezado con mis papás y mi familia?', sinOn: 'no', sinText: 'No he rezado con mis papás y mi familia' },
+            { id: 'n_d4', q: '¿Me he puesto de mal humor o rebelde cuando toca rezar o ir a Misa el domingo?', sinOn: 'yes', sinText: 'Me he puesto rebelde y de mal humor para rezar e ir a Misa los domingos' },
+            { id: 'n_d5', q: '¿Le he pedido ayuda al Espíritu Santo cuando he tenido tentación de hacer algo malo?', sinOn: 'no', sinText: 'No le he pedido ayuda al Espíritu Santo cuando fui tentado' },
+            { id: 'n_d6', q: '¿Le he pedido al Espíritu Santo que me ayude a hacer lo correcto?', sinOn: 'no', sinText: 'No le he pedido al Espíritu Santo que me ayude a hacer el bien' }
+          ]
+        },
+        {
+          section: 'Responsabilidades con los demás y conmigo mismo',
+          items: [
+            { id: 'n_o1', q: '¿He sido obediente y respetuoso con mis papás?', sinOn: 'no', sinText: 'No he sido obediente y respetuoso con mis papás' },
+            { id: 'n_o2', q: '¿He dicho mentiras o engañado a mis papás o a otras personas?', sinOn: 'yes', sinText: 'He dicho mentiras y engañado a mis papás o a otras personas' },
+            { id: 'n_o3', q: '¿He sido orgulloso, terco o rebelde?', sinOn: 'yes', sinText: 'He sido orgulloso, terco y rebelde' },
+            { id: 'n_o4', q: '¿Les he contestado de mala manera a mis papás, maestros u otros adultos?', sinOn: 'yes', sinText: 'Les he contestado mal a mis papás, maestros u otros adultos' },
+            { id: 'n_o5', q: '¿He hecho berrinches o estado malhumorado sin razón?', sinOn: 'yes', sinText: 'He hecho berrinches y estado malhumorado' },
+            { id: 'n_o6', q: '¿He sido egoísta con mis papás, hermanos, maestros o compañeros de escuela?', sinOn: 'yes', sinText: 'He sido egoísta con mi familia, maestros y compañeros' },
+            { id: 'n_o7', q: '¿Me he enojado con los demás?', sinOn: 'yes', sinText: 'Me he enojado con los demás' },
+            { id: 'n_o8', q: '¿Le he pegado o lastimado físicamente a alguien?', sinOn: 'yes', sinText: 'He golpeado o lastimado a otras personas' },
+            { id: 'n_o9', q: '¿He guardado rencor o me he negado a perdonar a otros?', sinOn: 'yes', sinText: 'He guardado rencor y no he perdonado a los demás' },
+            { id: 'n_o10', q: '¿He tratado con respeto a otros niños, evitando burlarme de ellos o ponerles apodos hirientes?', sinOn: 'no', sinText: 'He tratado sin respeto a otros niños, burlándome o poniéndoles apodos' },
+            { id: 'n_o11', q: '¿He dicho malas palabras o groserías?', sinOn: 'yes', sinText: 'He dicho malas palabras' },
+            { id: 'n_o12', q: '¿He robado o tomado algo que no era mío?', sinOn: 'yes', sinText: 'He robado' },
+            { id: 'n_o13', q: 'Si tomé algo ajeno, ¿lo he devuelto?', sinOn: 'no', sinText: 'No he devuelto lo que tomé sin permiso' },
+            { id: 'n_o14', q: '¿He cumplido con mis deberes, como las tareas de la escuela y los oficios de la casa?', sinOn: 'no', sinText: 'No he cumplido con mis tareas escolares ni mis deberes en casa' },
+            { id: 'n_o15', q: '¿He sido servicial y cariñoso con mi familia?', sinOn: 'no', sinText: 'No he sido servicial ni cariñoso con mi familia' },
+            { id: 'n_o16', q: '¿He sido amable y generoso con mis amigos?', sinOn: 'no', sinText: 'No he sido amable ni generoso con mis amigos' }
+          ]
+        }
+      ],
+
+      jovenes: [
+        {
+          section: 'Responsabilidades con Dios',
+          items: [
+            { id: 'j_d1', q: '¿He ido a Misa los domingos o me he rebelado y puesto excusas para no asistir?', sinOn: 'no', sinText: 'No he ido a Misa los domingos o me he rebelado contra ir a Misa' },
+            { id: 'j_d2', q: '¿He participado con atención en la Misa o me he quedado distraído soñando despierto?', sinOn: 'no', sinText: 'No he participado con atención en la Misa' },
+            { id: 'j_d3', q: '¿He rezado todos los días?', sinOn: 'no', sinText: 'No he rezado todos los días' },
+            { id: 'j_d4', q: '¿He leído la Biblia?', sinOn: 'no', sinText: 'No he leído la Biblia' },
+            { id: 'j_d5', q: '¿Me he rebelado contra Dios y sus mandamientos?', sinOn: 'yes', sinText: 'He sido rebelde contra Dios y sus mandamientos' },
+            { id: 'j_d6', q: '¿He usado mal el nombre de Dios jurando en vano o diciendo maldiciones?', sinOn: 'yes', sinText: 'He usado mal el nombre de Dios jurando o maldiciendo' },
+            { id: 'j_d7', q: '¿Le he dicho a Dios Padre que lo amo por haberme creado y hecho su hijo/a?', sinOn: 'no', sinText: 'No le he agradecido ni expresado mi amor a Dios Padre' },
+            { id: 'j_d8', q: '¿Le he dado gracias a Jesús por hacerse hombre, morir por mis pecados y resucitar para darme vida eterna?', sinOn: 'no', sinText: 'No le he agradecido a Jesús por su entrega y salvación' },
+            { id: 'j_d9', q: '¿Le he pedido al Espíritu Santo ayuda para vencer el pecado y la tentación y obedecer a Dios?', sinOn: 'no', sinText: 'No le he pedido ayuda al Espíritu Santo para vencer la tentación' }
+          ]
+        },
+        {
+          section: 'Responsabilidades con los demás y conmigo mismo',
+          items: [
+            { id: 'j_o1', q: '¿He sido rebelde, desobediente o irrespetuoso con mis padres, profesores y autoridades?', sinOn: 'yes', sinText: 'He sido rebelde, desobediente o irrespetuoso con mis padres, profesores y autoridades' },
+            { id: 'j_o2', q: '¿He mentido o engañado a mis padres o a otras personas?', sinOn: 'yes', sinText: 'He mentido o engañado a mis padres o a otras personas' },
+            { id: 'j_o3', q: '¿He sido arrogante y terco?', sinOn: 'yes', sinText: 'He sido arrogante y terco' },
+            { id: 'j_o4', q: '¿Les he contestado con insolencia a mis padres o autoridades?', sinOn: 'yes', sinText: 'Les he contestado mal a mis padres o autoridades' },
+            { id: 'j_o5', q: '¿Me he dejado llevar por la ira y guardado rencores y resentimientos?', sinOn: 'yes', sinText: 'He alimentado la ira, los rencores y los resentimientos' },
+            { id: 'j_o6', q: '¿Me he negado a perdonar a los demás?', sinOn: 'yes', sinText: 'No he perdonado a los demás' },
+            { id: 'j_o7', q: '¿He cultivado odio hacia alguien?', sinOn: 'yes', sinText: 'He cultivado odio en mi corazón' },
+            { id: 'j_o8', q: '¿He mirado a otras personas con lujuria o deseos impuros?', sinOn: 'yes', sinText: 'He mirado a otras personas con lujuria' },
+            { id: 'j_o9', q: '¿He alimentado fantasías sexuales impuras?', sinOn: 'yes', sinText: 'He alimentado fantasías sexuales impuras' },
+            { id: 'j_o10', q: '¿He leído literatura pornográfica o visto imágenes, series o películas pornográficas?', sinOn: 'yes', sinText: 'He consumido contenido pornográfico' },
+            { id: 'j_o11', q: '¿Me he masturbado?', sinOn: 'yes', sinText: 'He practicado la masturbación' },
+            { id: 'j_o12', q: '¿He besado con lujuria o tenido tocamientos impuros con alguien?', sinOn: 'yes', sinText: 'He tenido besos lujuriosos o tocamientos impuros' },
+            { id: 'j_o13', q: '¿He tenido relaciones sexuales fuera del matrimonio?', sinOn: 'yes', sinText: 'He tenido relaciones sexuales fuera del matrimonio' },
+            { id: 'j_o14', q: '¿He provocado un aborto o animado a otra persona a hacerlo?', sinOn: 'yes', sinText: 'He participado o animado a provocar un aborto' },
+            { id: 'j_o15', q: '¿He chismeado sobre los demás?', sinOn: 'yes', sinText: 'He chismeado sobre los demás' },
+            { id: 'j_o16', q: '¿He calumniado o difamado a alguien?', sinOn: 'yes', sinText: 'He calumniado a otros' },
+            { id: 'j_o17', q: '¿He dicho mentiras sobre otras personas?', sinOn: 'yes', sinText: 'He dicho mentiras sobre otras personas' },
+            { id: 'j_o18', q: '¿Me he burlado o ridiculizado a otros?', sinOn: 'yes', sinText: 'Me he burlado y ridiculizado a otros' },
+            { id: 'j_o19', q: '¿He mentido o hecho trampa (en estudios, juegos o trabajo)?', sinOn: 'yes', sinText: 'He mentido y hecho trampa' },
+            { id: 'j_o20', q: '¿He robado algo?', sinOn: 'yes', sinText: 'He robado' },
+            { id: 'j_o21', q: '¿He dejado de devolver o pagar por lo que robé o dañé?', sinOn: 'yes', sinText: 'No he restituido ni pagado por lo robado o dañado' },
+            { id: 'j_o22', q: '¿He sido egoísta o rencoroso hacia los demás?', sinOn: 'yes', sinText: 'He sido egoísta o rencoroso con los demás' },
+            { id: 'j_o23', q: '¿He sentido envidia o celos hacia otros?', sinOn: 'yes', sinText: 'He sentido envidia y celos' },
+            { id: 'j_o24', q: '¿Me he emborrachado o consumido drogas?', sinOn: 'yes', sinText: 'Me he emborrachado o consumido drogas' },
+            { id: 'j_o25', q: '¿He participado en prácticas de ocultismo: ouija, adivinos, espiritismo, canalización, horóscopos o astrología?', sinOn: 'yes', sinText: 'He participado en prácticas de ocultismo, adivinación o astrología' },
+            { id: 'j_o26', q: '¿He sido paciente, amable, manso y dueño de mí mismo?', sinOn: 'no', sinText: 'No he sido paciente, amable ni dueño de mí mismo' },
+            { id: 'j_o27', q: '¿He dejado de hacer un bien cuando mi conciencia me pedía hacerlo?', sinOn: 'yes', sinText: 'He omitido hacer el bien cuando mi conciencia me lo pedía' }
+          ]
+        }
+      ],
+
+      solteros: [
+        {
+          section: 'Responsabilidades con Dios',
+          items: [
+            { id: 's_d1', q: '¿He ido a Misa todos los domingos?', sinOn: 'no', sinText: 'No he ido a Misa todos los domingos' },
+            { id: 's_d2', q: '¿He participado activamente en la Misa?', sinOn: 'no', sinText: 'No he participado activamente en la Misa' },
+            { id: 's_d3', q: '¿He estado distraído o con la mente ausente durante la Misa?', sinOn: 'yes', sinText: 'He estado distraído y ausente durante la Misa' },
+            { id: 's_d4', q: '¿He rezado todos los días (15–20 minutos)?', sinOn: 'no', sinText: 'No he dedicado tiempo diario a la oración' },
+            { id: 's_d5', q: '¿He leído la Biblia?', sinOn: 'no', sinText: 'No he leído la Biblia' },
+            { id: 's_d6', q: '¿He estudiado las verdades de nuestra fe para que formen parte de mi manera de pensar y actuar?', sinOn: 'no', sinText: 'No me he formado en las verdades de la fe' },
+            { id: 's_d7', q: '¿He leído libros espirituales o formación religiosa?', sinOn: 'no', sinText: 'No he cultivado lecturas espirituales para crecer en la fe' },
+            { id: 's_d8', q: '¿Le he dicho a Dios que quiero amarlo con todo mi corazón, mente y fuerzas?', sinOn: 'no', sinText: 'No he renovado mi amor a Dios con todo mi corazón y fuerzas' },
+            { id: 's_d9', q: '¿He guardado resentimiento hacia Dios?', sinOn: 'yes', sinText: 'He guardado resentimiento hacia Dios' },
+            { id: 's_d10', q: '¿He reconocido mi necesidad de Jesús y de su salvación?', sinOn: 'no', sinText: 'No he reconocido con humildad mi necesidad de Jesús y su salvación' },
+            { id: 's_d11', q: '¿Le he pedido al Espíritu Santo fortaleza para vivir la vida cristiana?', sinOn: 'no', sinText: 'No he pedido la fuerza del Espíritu Santo para vivir cristianamente' },
+            { id: 's_d12', q: '¿He sido generoso económicamente con la Iglesia y sus obras?', sinOn: 'no', sinText: 'No he sido generoso económicamente con la Iglesia' },
+            { id: 's_d13', q: '¿He participado en la vida parroquial o actividades apostólicas?', sinOn: 'no', sinText: 'No he participado en la vida de mi parroquia o comunidad' },
+            { id: 's_d14', q: '¿He guardado resentimiento contra la Iglesia o sus autoridades?', sinOn: 'yes', sinText: 'He guardado resentimiento contra la Iglesia o sus autoridades' },
+            { id: 's_d15', q: '¿He perdonado a la Iglesia o a sus representantes cuando me sentí herido?', sinOn: 'no', sinText: 'No he perdonado a miembros o autoridades de la Iglesia' }
+          ]
+        },
+        {
+          section: 'Responsabilidades con los demás y conmigo mismo',
+          items: [
+            { id: 's_o1', q: '¿He sido rebelde, desobediente o irrespetuoso con quienes tienen autoridad?', sinOn: 'yes', sinText: 'He sido rebelde, desobediente o irrespetuoso con la autoridad' },
+            { id: 's_o2', q: '¿He mentido o engañado a amigos, jefes o compañeros de trabajo?', sinOn: 'yes', sinText: 'He mentido o engañado a amigos, jefes o compañeros' },
+            { id: 's_o3', q: '¿He sido arrogante y terco?', sinOn: 'yes', sinText: 'He sido arrogante y terco' },
+            { id: 's_o4', q: '¿Me he dejado llevar por la ira o alimentado rencores y resentimientos?', sinOn: 'yes', sinText: 'He alimentado la ira, los rencores y los resentimientos' },
+            { id: 's_o5', q: '¿Me he negado a perdonar a padres, familiares, jefes, antiguos amigos o exparejas?', sinOn: 'yes', sinText: 'Me he negado a perdonar a familiares, amigos, jefes o exparejas' },
+            { id: 's_o6', q: '¿He cultivado odio en mi corazón?', sinOn: 'yes', sinText: 'He cultivado odio hacia otros' },
+            { id: 's_o7', q: '¿Me he dejado llevar por la autocompasión y el victimismo?', sinOn: 'yes', sinText: 'Me he dejado dominar por la autocompasión y el victimismo' },
+            { id: 's_o8', q: '¿He alimentado fantasías sexuales impuras?', sinOn: 'yes', sinText: 'He alimentado fantasías sexuales impuras' },
+            { id: 's_o9', q: '¿He mirado a otras personas con lujuria?', sinOn: 'yes', sinText: 'He mirado a otras personas con lujuria' },
+            { id: 's_o10', q: '¿He leído literatura pornográfica o visto imágenes, series o películas pornográficas?', sinOn: 'yes', sinText: 'He consumido pornografía' },
+            { id: 's_o11', q: '¿Me he masturbado?', sinOn: 'yes', sinText: 'He practicado la masturbación' },
+            { id: 's_o12', q: '¿He besado con lujuria o tenido tocamientos sexuales fuera del matrimonio?', sinOn: 'yes', sinText: 'He tenido besos lujuriosos o tocamientos sexuales fuera del matrimonio' },
+            { id: 's_o13', q: '¿He tenido relaciones sexuales fuera del matrimonio?', sinOn: 'yes', sinText: 'He tenido relaciones sexuales fuera del matrimonio' },
+            { id: 's_o14', q: '¿He provocado un aborto o animado a otra persona a hacerlo?', sinOn: 'yes', sinText: 'He participado o animado a realizar un aborto' },
+            { id: 's_o15', q: '¿He chismeado sobre los demás?', sinOn: 'yes', sinText: 'He chismeado sobre los demás' },
+            { id: 's_o16', q: '¿He calumniado a alguien?', sinOn: 'yes', sinText: 'He calumniado a otros' },
+            { id: 's_o17', q: '¿He dicho mentiras sobre otras personas?', sinOn: 'yes', sinText: 'He dicho mentiras sobre otras personas' },
+            { id: 's_o18', q: '¿Me he burlado o ridiculizado a otros?', sinOn: 'yes', sinText: 'Me he burlado y ridiculizado a otros' },
+            { id: 's_o19', q: '¿He dado buen testimonio cristiano ante quienes trabajan o conviven conmigo?', sinOn: 'no', sinText: 'No he dado buen testimonio cristiano en mi ambiente laboral y social' }
+          ]
+        },
+        {
+          section: 'Responsabilidades con la sociedad',
+          items: [
+            { id: 's_soc1', q: '¿He hablado a alguien del Evangelio y de lo importante que es creer en Jesús?', sinOn: 'no', sinText: 'No he compartido el Evangelio ni la fe en Jesús con los demás' },
+            { id: 's_soc2', q: '¿He permitido que el Evangelio ilumine mis criterios sociales y políticos?', sinOn: 'no', sinText: 'No he dejado que el Evangelio guíe mis criterios sociales y cívicos' },
+            { id: 's_soc3', q: '¿He tenido una auténtica preocupación cristiana por los pobres y necesitados?', sinOn: 'no', sinText: 'No he tenido verdadera preocupación y caridad hacia los pobres y necesitados' },
+            { id: 's_soc4', q: '¿He cumplido con el pago justo de mis impuestos y obligaciones cívicas?', sinOn: 'no', sinText: 'No he cumplido justamente con mis impuestos y deberes cívicos' },
+            { id: 's_soc5', q: '¿He alimentado odio hacia quienes piensan distinto o adversarios políticos?', sinOn: 'yes', sinText: 'He alimentado odio hacia quienes piensan distinto en política o sociedad' },
+            { id: 's_soc6', q: '¿He tenido prejuicios o discriminado a otros por su raza, color, religión o condición social?', sinOn: 'yes', sinText: 'He tenido prejuicios y discriminado a otros por su raza, religión o condición social' }
+          ]
+        }
+      ],
+
+      casados: [
+        {
+          section: 'Responsabilidades con Dios',
+          items: [
+            { id: 'c_d1', q: '¿He asistido a Misa todos los domingos?', sinOn: 'no', sinText: 'No he asistido a Misa todos los domingos' },
+            { id: 'c_d2', q: '¿He participado atentamente en la Misa o estuve distraído durante la Eucaristía?', sinOn: 'no', sinText: 'No he participado con atención en la Eucaristía' },
+            { id: 'c_d3', q: '¿He rezado todos los días (15–20 minutos)?', sinOn: 'no', sinText: 'No he dedicado tiempo diario a la oración' },
+            { id: 'c_d4', q: '¿He leído la Biblia?', sinOn: 'no', sinText: 'No he leído la Biblia' },
+            { id: 'c_d5', q: '¿He estudiado las verdades de nuestra fe para vivirlas en mi familia?', sinOn: 'no', sinText: 'No he profundizado en las verdades de la fe' },
+            { id: 'c_d6', q: '¿He leído libros espirituales o formación religiosa?', sinOn: 'no', sinText: 'No he cultivado lecturas espirituales' },
+            { id: 'c_d7', q: '¿Le he dicho a Dios que quiero amarlo con todo mi corazón, mente y fuerzas?', sinOn: 'no', sinText: 'No he renovado mi amor a Dios con todo mi corazón y fuerzas' },
+            { id: 'c_d8', q: '¿He guardado resentimiento hacia Dios?', sinOn: 'yes', sinText: 'He guardado resentimiento hacia Dios' },
+            { id: 'c_d9', q: '¿He reconocido mi necesidad de Jesús y de su salvación?', sinOn: 'no', sinText: 'No he reconocido mi necesidad de Jesús y de su salvación' },
+            { id: 'c_d10', q: '¿Le he pedido al Espíritu Santo fuerza para ser un buen esposo/a y padre/madre cristiano?', sinOn: 'no', sinText: 'No he pedido la gracia del Espíritu Santo para cumplir mi vocación de esposo/a y padre/madre' },
+            { id: 'c_d11', q: '¿He sido generoso económicamente con la Iglesia?', sinOn: 'no', sinText: 'No he sido generoso económicamente con la Iglesia' },
+            { id: 'c_d12', q: '¿He participado en actividades parroquiales o religiosas?', sinOn: 'no', sinText: 'No he participado en la vida de mi parroquia' },
+            { id: 'c_d13', q: '¿He guardado resentimiento contra la Iglesia o sus autoridades?', sinOn: 'yes', sinText: 'He guardado resentimiento contra la Iglesia o sus autoridades' },
+            { id: 'c_d14', q: '¿He perdonado a la Iglesia o a sus autoridades cuando me sentí ofendido?', sinOn: 'no', sinText: 'No he perdonado a miembros o autoridades de la Iglesia' }
+          ]
+        },
+        {
+          section: 'Responsabilidades con mi cónyuge',
+          items: [
+            { id: 'c_e1', q: '¿He cuidado con esmero de mi cónyuge?', sinOn: 'no', sinText: 'No he cuidado con esmero de mi cónyuge' },
+            { id: 'c_e2', q: '¿He sido generoso con el tiempo que comparto con mi cónyuge?', sinOn: 'no', sinText: 'No he dedicado tiempo generoso a mi cónyuge' },
+            { id: 'c_e3', q: '¿He sido afectuoso, paciente y atento con mi cónyuge?', sinOn: 'no', sinText: 'No he sido afectuoso, paciente y atento con mi cónyuge' },
+            { id: 'c_e4', q: '¿Le he expresado a mi cónyuge que lo/la amo?', sinOn: 'no', sinText: 'No le he expresado mi amor a mi cónyuge' },
+            { id: 'c_e5', q: '¿Me he preocupado por el bienestar espiritual de mi cónyuge?', sinOn: 'no', sinText: 'No me he preocupado por el bienestar espiritual de mi cónyuge' },
+            { id: 'c_e6', q: '¿He sabido escuchar con atención a mi cónyuge?', sinOn: 'no', sinText: 'No he escuchado con atención a mi cónyuge' },
+            { id: 'c_e7', q: '¿He prestado interés a las preocupaciones y problemas de mi cónyuge?', sinOn: 'no', sinText: 'No he atendido las preocupaciones y problemas de mi cónyuge' },
+            { id: 'c_e8', q: '¿He dejado que el resentimiento y la amargura hacia mi cónyuge echen raíces en mi mente?', sinOn: 'yes', sinText: 'He alimentado resentimiento y amargura hacia mi cónyuge' },
+            { id: 'c_e9', q: '¿He perdonado las faltas de mi cónyuge y evitado discusiones por orgullo?', sinOn: 'no', sinText: 'No he perdonado las faltas de mi cónyuge y he discutido por orgullo' },
+            { id: 'c_e10', q: '¿He provocado malentendidos o desconfianza por falta de comunicación o descuido?', sinOn: 'yes', sinText: 'He causado malentendidos, enojo y desconfianza con mi cónyuge' },
+            { id: 'c_e11', q: '¿He alimentado pensamientos críticos y negativos sobre mi cónyuge?', sinOn: 'yes', sinText: 'He alimentado pensamientos críticos y negativos sobre mi cónyuge' },
+            { id: 'c_e12', q: '¿He manipulado a mi cónyuge para salirme con la mía?', sinOn: 'yes', sinText: 'He manipulado a mi cónyuge para imponer mi voluntad' },
+            { id: 'c_e13', q: '¿He intimidado o tratado de dominar por la fuerza a mi cónyuge?', sinOn: 'yes', sinText: 'He intimidado o tratado de dominar a mi cónyuge' },
+            { id: 'c_e14', q: '¿Le he hablado de manera brusca, hiriente o sarcástica a mi cónyuge?', sinOn: 'yes', sinText: 'Le he hablado de manera brusca y sarcástica a mi cónyuge' },
+            { id: 'c_e15', q: '¿Le he hablado de forma humillante o despectiva a mi cónyuge?', sinOn: 'yes', sinText: 'Le he hablado de forma humillante y despectiva a mi cónyuge' },
+            { id: 'c_e16', q: '¿He herido a mi cónyuge con burlas o bromas pesadas?', sinOn: 'yes', sinText: 'He herido a mi cónyuge con burlas y bromas pesadas' },
+            { id: 'c_e17', q: '¿He insultado a mi cónyuge o usado un lenguaje irrespetuoso?', sinOn: 'yes', sinText: 'He insultado a mi cónyuge con lenguaje irrespetuoso' },
+            { id: 'c_e18', q: '¿He agredido físicamente a mi cónyuge?', sinOn: 'yes', sinText: 'He agredido físicamente a mi cónyuge' },
+            { id: 'c_e19', q: '¿He hablado mal o chismeado sobre mi cónyuge con otras personas?', sinOn: 'yes', sinText: 'He hablado mal y chismeado sobre mi cónyuge' },
+            { id: 'c_e20', q: '¿He socavado la dignidad y autoridad de mi cónyuge con faltas de respeto?', sinOn: 'yes', sinText: 'He socavado la dignidad y autoridad de mi cónyuge con faltas de respeto' },
+            { id: 'c_e21', q: '¿He estado malhumorado, huraño o indiferente en casa?', sinOn: 'yes', sinText: 'He estado malhumorado y huraño con mi cónyuge' },
+            { id: 'c_e22', q: '¿He peleado con mi cónyuge por terquedad y egoísmo?', sinOn: 'yes', sinText: 'He peleado con mi cónyuge por terquedad y egoísmo' },
+            { id: 'c_e23', q: '¿He mentido o engañado a mi cónyuge?', sinOn: 'yes', sinText: 'He mentido o engañado a mi cónyuge' },
+            { id: 'c_e24', q: '¿He hecho mal uso de la sexualidad dentro del matrimonio?', sinOn: 'yes', sinText: 'He hecho mal uso de la sexualidad en el matrimonio' },
+            { id: 'c_e25', q: '¿He buscado las relaciones íntimas únicamente por placer egoísta?', sinOn: 'yes', sinText: 'He buscado las relaciones conyugales solo por placer egoísta' },
+            { id: 'c_e26', q: '¿He sido demasiado exigente o impaciente en mis deseos sexuales?', sinOn: 'yes', sinText: 'He sido exigente e inconsiderado en la intimidad conyugal' },
+            { id: 'c_e27', q: '¿He sido cariñoso y tierno en mi relación íntima con mi cónyuge?', sinOn: 'no', sinText: 'No he sido cariñoso ni tierno en la relación íntima con mi cónyuge' },
+            { id: 'c_e28', q: '¿He tratado a mi cónyuge de forma degradante o irrespetuosa en la intimidad?', sinOn: 'yes', sinText: 'He tratado a mi cónyuge de forma irrespetuosa en la intimidad' },
+            { id: 'c_e29', q: '¿He rechazado el deber conyugal por pereza, venganza o manipulación?', sinOn: 'yes', sinText: 'He rechazado el deber conyugal por pereza, venganza o manipulación' },
+            { id: 'c_e30', q: '¿He rechazado tener hijos por egoísmo o ambición material?', sinOn: 'yes', sinText: 'He cerrado el matrimonio a los hijos por egoísmo o ambición material' },
+            { id: 'c_e31', q: '¿He utilizado métodos anticonceptivos artificiales?', sinOn: 'yes', sinText: 'He utilizado métodos anticonceptivos artificiales' },
+            { id: 'c_e32', q: '¿He provocado un aborto, participado en él o animado a otros a hacerlo?', sinOn: 'yes', sinText: 'He participado o animado a provocar un aborto' },
+            { id: 'c_e33', q: '¿Me he masturbado?', sinOn: 'yes', sinText: 'He practicado la masturbación' },
+            { id: 'c_e34', q: '¿He coqueteado o alimentado relaciones impropias con otra persona en pensamientos, palabras o actos?', sinOn: 'yes', sinText: 'He coqueteado o mantenido relaciones impropias fuera de mi matrimonio' },
+            { id: 'c_e35', q: '¿He consumido pornografía (libros, revistas, internet o películas)?', sinOn: 'yes', sinText: 'He consumido pornografía' },
+            { id: 'c_e36', q: '¿He cometido adulterio siendo infiel a mi cónyuge?', sinOn: 'yes', sinText: 'He cometido adulterio' },
+            { id: 'c_e37', q: '¿He abusado del alcohol o consumido drogas?', sinOn: 'yes', sinText: 'He abusado del alcohol o consumido drogas' },
+            { id: 'c_e38', q: '¿He sido responsable con la economía y el sustento del hogar?', sinOn: 'no', sinText: 'No he sido responsable con la economía del hogar' }
+          ]
+        },
+        {
+          section: 'Responsabilidades con mis hijos',
+          items: [
+            { id: 'c_h1', q: '¿He cuidado las necesidades espirituales de mis hijos?', sinOn: 'no', sinText: 'No he atendido las necesidades espirituales de mis hijos' },
+            { id: 'c_h2', q: '¿He sido un buen pastor y guardián para mis hijos como Dios me ha confiado?', sinOn: 'no', sinText: 'No he cumplido fielmente mi deber de guiar y proteger a mis hijos' },
+            { id: 'c_h3', q: '¿He procurado formar un hogar cristiano donde Jesús sea el Señor?', sinOn: 'no', sinText: 'No me he esforzado por construir un hogar cristiano centrado en Jesús' },
+            { id: 'c_h4', q: '¿Les he enseñado a mis hijos el Evangelio y los mandamientos de Dios?', sinOn: 'no', sinText: 'No he enseñado a mis hijos el Evangelio y los mandamientos de Dios' },
+            { id: 'c_h5', q: '¿He rezado con mis hijos y dado buen ejemplo cristiano a mis hijos y nietos?', sinOn: 'no', sinText: 'No he rezado con mis hijos ni dado buen ejemplo cristiano a mi familia' },
+            { id: 'c_h6', q: '¿He sido constante y valiente en la educación y formación moral de mis hijos?', sinOn: 'no', sinText: 'No he sido constante ni valiente en la formación moral de mis hijos' },
+            { id: 'c_h7', q: '¿He corregido y disciplinado a mis hijos cuando ha sido necesario?', sinOn: 'no', sinText: 'No he corregido ni disciplinado a mis hijos cuando era necesario' },
+            { id: 'c_h8', q: '¿He sido perezoso o apático en la crianza de mis hijos?', sinOn: 'yes', sinText: 'He sido perezoso y apático en la crianza de mis hijos' },
+            { id: 'c_h9', q: '¿He conversado con mis hijos para conocer sus problemas, inquietudes y temores?', sinOn: 'no', sinText: 'No he dialogado con mis hijos para conocer sus inquietudes y temores' },
+            { id: 'c_h10', q: '¿He sido cariñoso con mis hijos?', sinOn: 'no', sinText: 'No he sido cariñoso con mis hijos' },
+            { id: 'c_h11', q: '¿He abrazado a mis hijos y les he dicho que los amo?', sinOn: 'no', sinText: 'No he expresado mi cariño abrazando y diciendo a mis hijos que los amo' },
+            { id: 'c_h12', q: '¿He jugado y compartido momentos de recreación con mis hijos?', sinOn: 'no', sinText: 'No he dedicado tiempo para jugar y compartir con mis hijos' },
+            { id: 'c_h13', q: '¿He sido impaciente y me he frustrado con ira ante mis hijos?', sinOn: 'yes', sinText: 'He perdido la paciencia con ira ante mis hijos' },
+            { id: 'c_h14', q: '¿He corregido a mis hijos por amor para enseñarles lo que es bueno y recto?', sinOn: 'no', sinText: 'No he corregido a mis hijos con amor sino con enojo' },
+            { id: 'c_h15', q: '¿He tratado a mis hijos con respeto?', sinOn: 'no', sinText: 'No he tratado a mis hijos con el respeto debido' },
+            { id: 'c_h16', q: '¿Les he hablado a mis hijos con sarcasmo o de manera humillante?', sinOn: 'yes', sinText: 'Les he hablado a mis hijos con sarcasmo y palabras humillantes' },
+            { id: 'c_h17', q: '¿He guardado resentimiento contra mis hijos?', sinOn: 'yes', sinText: 'He guardado resentimiento contra mis hijos' },
+            { id: 'c_h18', q: '¿He perdonado a mis hijos?', sinOn: 'no', sinText: 'No he perdonado de corazón a mis hijos' },
+            { id: 'c_h19', q: '¿He estado unido de corazón y criterio con mi cónyuge en la educación de los hijos?', sinOn: 'no', sinText: 'No he buscado la unidad de criterio con mi cónyuge al educar a nuestros hijos' },
+            { id: 'c_h20', q: '¿He permitido que nuestras discusiones afecten la formación y disciplina de los hijos?', sinOn: 'yes', sinText: 'He permitido que las discusiones matrimoniales perjudiquen la formación de los hijos' },
+            { id: 'c_h21', q: '¿He debilitado la autoridad ante mis hijos hablando mal de Dios, de la Iglesia, de mi cónyuge o de sus maestros?', sinOn: 'yes', sinText: 'He hablado mal de Dios, la Iglesia, mi cónyuge o autoridades delante de mis hijos' },
+            { id: 'c_h22', q: '¿He sido un buen testimonio cristiano para mis hijos en lo que digo y hago?', sinOn: 'no', sinText: 'No he dado un testimonio coherente de fe a mis hijos' },
+            { id: 'c_h23', q: '¿Les he exigido a mis hijos una conducta que yo mismo no cumplo?', sinOn: 'yes', sinText: 'He exigido a mis hijos un estándar moral que yo mismo no cumplo' },
+            { id: 'c_h24', q: '¿He sido generoso con mis hijos en sus necesidades materiales y bienestar?', sinOn: 'no', sinText: 'No he atendido generosamente las necesidades materiales de mis hijos' },
+            { id: 'c_h25', q: '¿He sido tacaño con mi familia?', sinOn: 'yes', sinText: 'He sido tacaño con mi familia' },
+            { id: 'c_h26', q: '¿He malcriado a mis hijos con caprichos y gastos excesivos?', sinOn: 'yes', sinText: 'He malcriado a mis hijos con caprichos y excesos materiales' }
+          ]
+        },
+        {
+          section: 'Responsabilidades con la sociedad',
+          items: [
+            { id: 'c_soc1', q: '¿He dado testimonio cristiano entre mis compañeros de trabajo y conocidos?', sinOn: 'no', sinText: 'No he dado testimonio cristiano en mi entorno laboral y social' },
+            { id: 'c_soc2', q: '¿He hablado a otros del Evangelio y de la importancia de creer en Jesús?', sinOn: 'no', sinText: 'No he compartido el Evangelio con los demás' },
+            { id: 'c_soc3', q: '¿He guardado rencor o ira contra compañeros de trabajo, familiares o amigos?', sinOn: 'yes', sinText: 'He guardado rencor e ira contra familiares, amigos o compañeros' },
+            { id: 'c_soc4', q: '¿He perdonado a quienes me han ofendido?', sinOn: 'no', sinText: 'No he perdonado a quienes me han ofendido' },
+            { id: 'c_soc5', q: '¿He actuado sin ética o deshonestamente en mis negocios o trabajo?', sinOn: 'yes', sinText: 'He actuado sin ética en mis negocios o trabajo' },
+            { id: 'c_soc6', q: '¿He robado o dicho mentiras?', sinOn: 'yes', sinText: 'He robado y dicho mentiras' },
+            { id: 'c_soc7', q: '¿He dejado que el Evangelio guíe mis opiniones sociales y políticas?', sinOn: 'no', sinText: 'No he permitido que el Evangelio oriente mis criterios sociales y cívicos' },
+            { id: 'c_soc8', q: '¿He tenido verdadera caridad cristiana hacia los pobres y necesitados?', sinOn: 'no', sinText: 'No he mostrado verdadera caridad hacia los pobres y necesitados' },
+            { id: 'c_soc9', q: '¿He pagado justamente mis impuestos?', sinOn: 'no', sinText: 'No he pagado justamente mis impuestos' },
+            { id: 'c_soc10', q: '¿He alimentado odio hacia adversarios políticos locales, nacionales o internacionales?', sinOn: 'yes', sinText: 'He alimentado odio hacia adversarios políticos' },
+            { id: 'c_soc11', q: '¿He tenido prejuicios hacia otros por raza, color, religión o condición social?', sinOn: 'yes', sinText: 'He tenido prejuicios y discriminado a otros por su raza, color, religión o condición social' }
+          ]
+        }
+      ]
+    };
+
+    const CONTRITION_PRAYERS = {
+      acto: 'Oh Dios mío, me arrepiento de todo corazón de haberte ofendido.\nDetesto todos mis pecados porque temo la pérdida del cielo y las penas del infierno, pero sobre todo porque te ofenden a Ti, Dios mío, que eres todo bondad y digno de todo mi amor.\nPropongo firmemente, con la ayuda de tu gracia, no volver a pecar y evitar las ocasiones próximas de pecado. Amén.',
+      revisado: 'Dios mío, me arrepiento de todo corazón de mis pecados.\nAl elegir hacer el mal y dejar de hacer el bien, he pecado contra Ti, a quien debo amar sobre todas las cosas.\nPropongo firmemente, con tu ayuda, cumplir la penitencia, no volver a pecar y evitar todo lo que me lleva al pecado. Amén.',
+      breve: 'Señor Dios, confío en tu bondad y misericordia.\nMe arrepiento de todo lo malo que he hecho y de todo lo bueno que he dejado de hacer.\nQuiero amarte con todo mi corazón. Amén.'
+    };
+
+    const PSALM_51_TEXT =
+      '1. Ten piedad de mí, oh Dios, conforme a tu misericordia; conforme a la multitud de tus piedades borra mis rebeliones.\n' +
+      '2. Lávame más y más de mi maldad, y límpiame de mi pecado.\n' +
+      '3. Porque yo reconozco mis rebeliones, y mi pecado está siempre delante de mí.\n' +
+      '4. Contra ti, contra ti solo he pecado, y he hecho lo malo delante de tus ojos; para que seas reconocido justo en tu palabra, y tenido por puro en tu juicio.\n' +
+      '5. He aquí, en maldad he sido formado, y en pecado me concibió mi madre.\n' +
+      '6. He aquí, tú amas la verdad en lo íntimo, y en lo secreto me has hecho comprender sabiduría.\n' +
+      '7. Purifícame con hisopo, y seré limpio; lávame, y seré más blanco que la nieve.\n' +
+      '8. Hazme oír gozo y alegría, y se recrearán los huesos que has abatido.\n' +
+      '9. Esconde tu rostro de mis pecados, y borra todas mis maldades.\n' +
+      '10. Crea en mí, oh Dios, un corazón limpio, y renueva un espíritu recto dentro de mí.\n' +
+      '11. No me eches de delante de ti, y no quites de mí tu santo Espíritu.\n' +
+      '12. Vuélveme el gozo de tu salvación, y espíritu noble me sustente.\n' +
+      '13. Entonces enseñaré a los transgresores tus caminos, y los pecadores se convertirán a ti.\n' +
+      '14. Líbrame de homicidios, oh Dios, Dios de mi salvación; cantará mi lengua tu justicia.\n' +
+      '15. Señor, abre mis labios, y publicará mi boca tu alabanza.\n' +
+      '16. Porque no quieres sacrificio, que yo lo daría; no quieres holocausto.\n' +
+      '17. Los sacrificios de Dios son el espíritu quebrantado; al corazón contrito y humillado no despreciarás tú, oh Dios.\n' +
+      '18. Haz bien con tu benevolencia a Sion; edifica los muros de Jerusalén.\n' +
+      '19. Entonces te agradarán los sacrificios de justicia, el holocausto u ofrenda del todo quemada; entonces ofrecerán becerros sobre tu altar.';
+
+    let currentConfCat = localStorage.getItem('conf_cat') || 'todos';
+    let currentConfFilter = 'all';
+    let confessionAnswers = JSON.parse(localStorage.getItem('conf_answers_v2') || '{}');
+
+    /* Wheel Picker State (Punto 7: opciones tipo rueda sin escribir) */
+    let lastConfState = JSON.parse(localStorage.getItem('conf_last_wheel') || 'null') || {
+      mode: 'relative',
+      relPrefix: 'Hace',
+      relNum: '1',
+      relUnit: 'mes',
+      day: '8',
+      month: 'Diciembre',
+      year: '2026'
+    };
+
+    const WHEEL_REL_PREFIX = ['Hace', 'Primera confesión', 'No recuerdo'];
+    const WHEEL_REL_NUMS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '15', '20', 'Más de'];
+    const WHEEL_REL_UNITS = ['día(s)', 'semana(s)', 'mes(es)', 'año(s)'];
+
+    const WHEEL_DAYS = Array.from({ length: 31 }, (_, i) => String(i + 1));
+    const WHEEL_MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    const WHEEL_YEARS = ['----', ...Array.from({ length: 47 }, (_, i) => String(2026 - i))];
+
+    function formatUnitSpanish(numStr, unitStr) {
+      const isSingular = numStr === '1';
+      if (unitStr === 'día(s)') return isSingular ? 'día' : 'días';
+      if (unitStr === 'semana(s)') return isSingular ? 'semana' : 'semanas';
+      if (unitStr === 'mes(es)') return isSingular ? 'mes' : 'meses';
+      if (unitStr === 'año(s)') return isSingular ? 'año' : 'años';
+      return unitStr;
+    }
+
+    function getLastConfessionPhrase() {
+      if (lastConfState.mode === 'relative') {
+        if (lastConfState.relPrefix === 'Primera confesión') {
+          return 'Esta es mi primera confesión.';
+        }
+        if (lastConfState.relPrefix === 'No recuerdo') {
+          return 'No recuerdo exactamente cuándo fue mi última confesión, pero hace bastante tiempo.';
+        }
+        const unitFormatted = formatUnitSpanish(lastConfState.relNum, lastConfState.relUnit);
+        if (lastConfState.relNum === 'Más de') {
+          return `Mi última confesión fue hace más de 1 ${formatUnitSpanish('1', lastConfState.relUnit)}.`;
+        }
+        return `Mi última confesión fue hace ${lastConfState.relNum} ${unitFormatted}.`;
+      } else {
+        const yPart = lastConfState.year === '----' ? '' : ` de ${lastConfState.year}`;
+        return `Mi última confesión fue el ${lastConfState.day} de ${lastConfState.month.toLowerCase()}${yPart}.`;
+      }
+    }
+
+    function setLastConfMode(mode) {
+      lastConfState.mode = mode;
+      document.getElementById('modeRelBtn').classList.toggle('active', mode === 'relative');
+      document.getElementById('modeDateBtn').classList.toggle('active', mode === 'date');
+      renderWheelColumns();
+      saveAndSyncLastConf();
+    }
+
+    function populateWheelColumn(colEl, items, selectedValue, onSelect) {
+      colEl.innerHTML = items.map(val => {
+        const sel = val === selectedValue ? 'selected' : '';
+        return `<div class="wheel-item ${sel}" data-val="${val}">${val}</div>`;
+      }).join('');
+
+      const itemEls = Array.from(colEl.querySelectorAll('.wheel-item'));
+      const selIdx = Math.max(0, items.indexOf(selectedValue));
+      colEl.scrollTop = selIdx * 38;
+
+      itemEls.forEach((el, idx) => {
+        el.onclick = () => {
+          colEl.scrollTo({ top: idx * 38, behavior: 'smooth' });
+          onSelect(items[idx]);
+          itemEls.forEach(x => x.classList.remove('selected'));
+          el.classList.add('selected');
+          saveAndSyncLastConf();
+        };
+      });
+
+      let scrollTimer = null;
+      colEl.onscroll = () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const idx = Math.min(items.length - 1, Math.max(0, Math.round(colEl.scrollTop / 38)));
+          onSelect(items[idx]);
+          itemEls.forEach((x, i) => x.classList.toggle('selected', i === idx));
+          saveAndSyncLastConf();
+        }, 70);
+      };
+    }
+
+    function renderWheelColumns() {
+      const c1 = document.getElementById('wheelCol1');
+      const c2 = document.getElementById('wheelCol2');
+      const c3 = document.getElementById('wheelCol3');
+
+      if (lastConfState.mode === 'relative') {
+        populateWheelColumn(c1, WHEEL_REL_PREFIX, lastConfState.relPrefix, v => { lastConfState.relPrefix = v; });
+        populateWheelColumn(c2, WHEEL_REL_NUMS, lastConfState.relNum, v => { lastConfState.relNum = v; });
+        populateWheelColumn(c3, WHEEL_REL_UNITS, lastConfState.relUnit, v => { lastConfState.relUnit = v; });
+      } else {
+        populateWheelColumn(c1, WHEEL_DAYS, lastConfState.day, v => { lastConfState.day = v; });
+        populateWheelColumn(c2, WHEEL_MONTHS, lastConfState.month, v => { lastConfState.month = v; });
+        populateWheelColumn(c3, WHEEL_YEARS, lastConfState.year, v => { lastConfState.year = v; });
+      }
+    }
+
+    function saveAndSyncLastConf() {
+      localStorage.setItem('conf_last_wheel', JSON.stringify(lastConfState));
+      const phrase = getLastConfessionPhrase();
+      document.getElementById('lastConfPreview').innerHTML = `Frase en tu confesión: <strong>"${phrase}"</strong>`;
+      const riteEl = document.getElementById('riteLastConfSentence');
+      if (riteEl) riteEl.textContent = phrase;
+    }
+
+    function selectConfessionCat(cat) {
+      currentConfCat = cat;
+      localStorage.setItem('conf_cat', cat);
+      document.querySelectorAll('#confessionCatBar .pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderConfessionQuestions();
+    }
+
+    function selectConfessionTab(tabName) {
+      stopSpeech();
+      ['examen', 'rito', 'salmo'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
+        document.getElementById('conf-panel-' + t).style.display = t === tabName ? 'block' : 'none';
+      });
+      if (tabName === 'rito') {
+        renderRiteSinsList();
+        renderContritionPrayer();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setQuestionFilter(flt) {
+      currentConfFilter = flt;
+      document.querySelectorAll('.mini-filter[data-flt]').forEach(b => {
+        b.classList.toggle('active', b.dataset.flt === flt);
+      });
+      renderConfessionQuestions();
+    }
+
+    function answerQuestion(qId, ans) {
+      if (confessionAnswers[qId] === ans) {
+        delete confessionAnswers[qId];
+      } else {
+        confessionAnswers[qId] = ans;
+      }
+      localStorage.setItem('conf_answers_v2', JSON.stringify(confessionAnswers));
+      renderConfessionQuestions();
+      updateSinCounters();
+    }
+
+    function clearAllConfessionAnswers() {
+      if (Object.keys(confessionAnswers).length === 0) return;
+      if (confirm('¿Deseas borrar todas tus respuestas marcadas en el examen de conciencia?')) {
+        confessionAnswers = {};
+        localStorage.setItem('conf_answers_v2', JSON.stringify(confessionAnswers));
+        renderConfessionQuestions();
+        updateSinCounters();
+      }
+    }
+
+    function getDetectedSinsForCategory(catKey) {
+      const sections = CONFESSION_DATA[catKey] || [];
+      const sins = [];
+      sections.forEach(sec => {
+        sec.items.forEach(item => {
+          const ans = confessionAnswers[item.id];
+          if (ans && ans === item.sinOn) {
+            sins.push(item.sinText);
+          }
+        });
+      });
+      return sins;
+    }
+
+    function updateSinCounters() {
+      const sins = getDetectedSinsForCategory(currentConfCat);
+      const badge = document.getElementById('sinCountBadge');
+      if (badge) badge.textContent = String(sins.length);
+
+      const homeTag = document.getElementById('homeConfessionCountTag');
+      if (homeTag) {
+        homeTag.textContent = sins.length > 0
+          ? `${sins.length} pecado(s) listo(s) para confesar →`
+          : 'Preparar mi confesión →';
+      }
+    }
+
+    function renderConfessionQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const sections = CONFESSION_DATA[currentConfCat] || [];
+      let html = '';
+
+      sections.forEach(sec => {
+        const filteredItems = sec.items.filter(item => {
+          const ans = confessionAnswers[item.id];
+          const isSin = ans && ans === item.sinOn;
+          if (currentConfFilter === 'sins') return isSin;
+          if (currentConfFilter === 'unanswered') return !ans;
+          return true;
+        });
+
+        if (filteredItems.length === 0) return;
+
+        html += `<div class="section-heading">${sec.section}</div>`;
+        filteredItems.forEach(item => {
+          const ans = confessionAnswers[item.id]; // 'yes' | 'no' | undefined
+          const isSin = ans && ans === item.sinOn;
+          const isOk = ans && ans !== item.sinOn;
+
+          const cardCls = isSin ? 'q-card is-sin' : (isOk ? 'q-card is-ok' : 'q-card');
+          const yesCls = ans === 'yes' ? (item.sinOn === 'yes' ? 'yn-btn selected-sin' : 'yn-btn selected-ok') : 'yn-btn';
+          const noCls = ans === 'no' ? (item.sinOn === 'no' ? 'yn-btn selected-sin' : 'yn-btn selected-ok') : 'yn-btn';
+
+          let statusHtml = '';
+          if (isSin) {
+            statusHtml = `<div class="q-status-note sin">✚ Añadido a tu confesión: "${item.sinText}"</div>`;
+          } else if (isOk) {
+            statusHtml = `<div class="q-status-note ok">✓ Sin falta en este punto (no se añade a la lista)</div>`;
+          }
+
+          html += `
+            <div class="${cardCls}">
+              <p class="q-text">${item.q}</p>
+              <div class="yn-row">
+                <button type="button" class="${yesCls}" onclick="answerQuestion('${item.id}', 'yes')">Sí</button>
+                <button type="button" class="${noCls}" onclick="answerQuestion('${item.id}', 'no')">No</button>
+              </div>
+              ${statusHtml}
+            </div>
+          `;
+        });
+      });
+
+      if (!html) {
+        html = `
+          <div class="card" style="text-align:center; padding:1.2rem;">
+            <p style="margin:0; color:var(--text-muted);">No hay preguntas en este filtro actualmente.</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      updateSinCounters();
+    }
+
+    function renderRiteSinsList() {
+      const listEl = document.getElementById('riteSinsList');
+      const sins = getDetectedSinsForCategory(currentConfCat);
+      document.getElementById('riteLastConfSentence').textContent = getLastConfessionPhrase();
+
+      if (sins.length === 0) {
+        listEl.innerHTML = `<li style="color:var(--text-muted); font-weight:500;">(Aún no has marcado pecados en la pestaña "1. Examen". Ve al examen y responde Sí o No en cada pregunta.)</li>`;
+      } else {
+        listEl.innerHTML = sins.map(s => `<li>${s}.</li>`).join('');
+      }
+    }
+
+    function renderContritionPrayer() {
+      const sel = document.getElementById('contritionSelect').value;
+      document.getElementById('contritionText').textContent = CONTRITION_PRAYERS[sel] || CONTRITION_PRAYERS.acto;
+    }
+
+    /* =========================================================================
+       7. INICIALIZACIÓN DE LA APLICACIÓN
+       ========================================================================= */
+    (function initApp() {
+      applyLiturgicalTheme(autoSeasonInfo.themeId, false);
+
+      // Seleccionar día actual de la semana para el Santo Rosario
+      const todayOption = DAY_TO_OPTION[new Date().getDay()];
+      const daySel = document.getElementById('mysteryDaySelect');
+      daySel.value = todayOption;
+      currentSetKey = todayOption.split('_')[0];
+      rosarySteps = buildRosarySteps(currentSetKey);
+      renderRosaryStep();
+
+      document.getElementById('homeTodayMysteryTag').textContent =
+        `Hoy: ${MYSTERY_SETS[currentSetKey].shortName} →`;
+
+      // Inicializar Confesión
+      document.getElementById('psalm51Text').textContent = PSALM_51_TEXT;
+      document.getElementById('modeRelBtn').classList.toggle('active', lastConfState.mode === 'relative');
+      document.getElementById('modeDateBtn').classList.toggle('active', lastConfState.mode === 'date');
+      renderWheelColumns();
+      saveAndSyncLastConf();
+      selectConfessionCat(currentConfCat);
+      renderContritionPrayer();
+    })();
+  </script>
 </body>
 </html>
