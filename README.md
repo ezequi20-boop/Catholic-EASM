@@ -18,6 +18,10 @@ Aplicación web bilingüe (Español / Inglés) del Santo Rosario y Guía de Conf
 - Letra mínima de unos 14 px y escalado de hasta 160 % con `A+`.
 - Etiquetas para lectores de pantalla en los botones de idioma, tamaño de letra, color y pestañas.
 
+## Seguridad
+
+El HTML no contiene JavaScript: cada botón indica su acción con `data-action` (y `data-arg`), y `app.js` las atiende en un solo lugar (`UI_ACTIONS`). Esto permite una política de seguridad de contenido (CSP) que solo ejecuta scripts del propio sitio. Para añadir un botón nuevo, agrega su función a `UI_ACTIONS`.
+
 ## Privacidad
 
 Las respuestas del Examen de Conciencia se guardan solo en el dispositivo (`localStorage`). Al final del Rito Guiado, el botón **"Terminé mi confesión: borrar mis respuestas"** las elimina.

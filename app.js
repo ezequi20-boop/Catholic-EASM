@@ -2012,6 +2012,46 @@ function navigateTo(viewName) {
   }
 })();
 
+// =========================================================================
+// EVENTOS DE LA INTERFAZ (sin onclick en el HTML)
+// Cada botón indica su acción con data-action y, si hace falta, data-arg.
+// =========================================================================
+const UI_ACTIONS = {
+  navigateTo: (arg) => navigateTo(arg),
+  startRosary: (arg) => startRosary(arg),
+  setLanguage: (arg) => setLanguage(arg),
+  setTheme: (arg) => setTheme(arg),
+  changeFontSize: (arg) => changeFontSize(parseFloat(arg)),
+  toggleThemePopover: () => toggleThemePopover(),
+  toggleMysteryPanel: () => toggleMysteryPanel(),
+  toggleSpeak: (_arg, el) => toggleSpeak(el),
+  nextBead: () => nextBead(),
+  prevBead: () => prevBead(),
+  resetRosary: () => resetRosary(),
+  switchConfessionTab: (arg) => switchConfessionTab(arg),
+  clearExamAnswers: () => clearExamAnswers(),
+  finishConfession: () => finishConfession()
+};
+
+const UI_CHANGE_ACTIONS = {
+  changeMysterySet: (value) => changeMysterySet(value),
+  changeShortMysteryNum: (value) => changeShortMysteryNum(value)
+};
+
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-action]");
+  if (!el) return;
+  const action = UI_ACTIONS[el.getAttribute("data-action")];
+  if (action) action(el.getAttribute("data-arg"), el);
+});
+
+document.addEventListener("change", (e) => {
+  const el = e.target.closest("[data-change]");
+  if (!el) return;
+  const action = UI_CHANGE_ACTIONS[el.getAttribute("data-change")];
+  if (action) action(el.value, el);
+});
+
 // Funcionamiento sin conexión (solo cuando se sirve por http/https)
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => {

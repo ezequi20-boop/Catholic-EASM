@@ -1,6 +1,6 @@
 // Service worker: permite usar la app sin conexión.
 // Cambia CACHE_VERSION cada vez que publiques cambios en los archivos.
-const CACHE_VERSION = "ceasm-v2";
+const CACHE_VERSION = "ceasm-v3";
 const ASSETS = [
   "./",
   "./index.html",

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <title>Catholic EASM — Santo Rosario y Guía de Confesión</title>
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
@@ -17,7 +18,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-group">
-        <button class="brand-btn" onclick="navigateTo('home')" aria-label="Catholic EASM Inicio">
+        <button class="brand-btn" data-action="navigateTo" data-arg="home" aria-label="Catholic EASM Inicio">
           <span class="brand-icon">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <path d="M12 3v18M7 8h10"/>
@@ -36,39 +37,39 @@
       <div class="controls-group">
         <!-- SELECTOR DE IDIOMA SIEMPRE DISPONIBLE -->
         <div class="lang-toggle" role="group" aria-label="Idioma / Language">
-          <button class="lang-btn active" id="btn-lang-es" onclick="setLanguage('es')" aria-pressed="true" aria-label="Español">ES</button>
-          <button class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')" aria-pressed="false" aria-label="English">EN</button>
+          <button class="lang-btn active" id="btn-lang-es" data-action="setLanguage" data-arg="es" aria-pressed="true" aria-label="Español">ES</button>
+          <button class="lang-btn" id="btn-lang-en" data-action="setLanguage" data-arg="en" aria-pressed="false" aria-label="English">EN</button>
         </div>
 
-        <button class="tool-btn" onclick="changeFontSize(-0.08)" title="Reducir texto" aria-label="Reducir texto" data-i18n-aria="fontSmaller">A−</button>
-        <button class="tool-btn" onclick="changeFontSize(0.08)" title="Aumentar texto" aria-label="Aumentar texto" data-i18n-aria="fontLarger">A+</button>
+        <button class="tool-btn" data-action="changeFontSize" data-arg="-0.08" title="Reducir texto" aria-label="Reducir texto" data-i18n-aria="fontSmaller">A−</button>
+        <button class="tool-btn" data-action="changeFontSize" data-arg="0.08" title="Aumentar texto" aria-label="Aumentar texto" data-i18n-aria="fontLarger">A+</button>
 
         <!-- SELECTOR DE COLOR LITURGICO -->
         <div class="theme-wrapper">
-          <button class="tool-btn" onclick="toggleThemePopover()" id="theme-trigger-btn" aria-haspopup="true" aria-expanded="false" aria-controls="theme-popover">
+          <button class="tool-btn" data-action="toggleThemePopover" id="theme-trigger-btn" aria-haspopup="true" aria-expanded="false" aria-controls="theme-popover">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2.5-1 2.5-2.3 0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5 0-1.3 1-2.2 2.3-2.2H18a3 3 0 0 0 3-3c0-4.7-4-8.5-9-8.5z"/>
             </svg>
             <span id="theme-btn-label">Color</span>
           </button>
           <div class="theme-popover" id="theme-popover">
-            <button class="theme-option active" data-theme-val="auto" onclick="setTheme('auto')">
+            <button class="theme-option active" data-theme-val="auto" data-action="setTheme" data-arg="auto">
               <span class="swatch" style="background: linear-gradient(135deg, #FAF8F3 50%, #A3781B 50%);"></span>
               <span data-i18n="themeAuto">Automático (Calendario)</span>
             </button>
-            <button class="theme-option" data-theme-val="white" onclick="setTheme('white')">
+            <button class="theme-option" data-theme-val="white" data-action="setTheme" data-arg="white">
               <span class="swatch" style="background: #FAF8F3; border-color: #A3781B;"></span>
               <span data-i18n="themeWhite">Blanco / Dorado Litúrgico</span>
             </button>
-            <button class="theme-option" data-theme-val="purple" onclick="setTheme('purple')">
+            <button class="theme-option" data-theme-val="purple" data-action="setTheme" data-arg="purple">
               <span class="swatch" style="background: #241638;"></span>
               <span data-i18n="themePurple">Morado Litúrgico</span>
             </button>
-            <button class="theme-option" data-theme-val="green" onclick="setTheme('green')">
+            <button class="theme-option" data-theme-val="green" data-action="setTheme" data-arg="green">
               <span class="swatch" style="background: #163024;"></span>
               <span data-i18n="themeGreen">Verde Litúrgico</span>
             </button>
-            <button class="theme-option" data-theme-val="red" onclick="setTheme('red')">
+            <button class="theme-option" data-theme-val="red" data-action="setTheme" data-arg="red">
               <span class="swatch" style="background: #331219;"></span>
               <span data-i18n="themeRed">Rojo Litúrgico</span>
             </button>
@@ -125,7 +126,7 @@
         <div class="saint-prayer-box">
           <div class="saint-prayer-head">
             <div class="saint-prayer-label" data-i18n="saintPrayerLabel">Oración del Día</div>
-            <button class="speak-btn" type="button" data-speak="saint-name-text saint-prayer-text" onclick="toggleSpeak(this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="speak-label" data-i18n="speak">Escuchar</span></button>
+            <button class="speak-btn" type="button" data-speak="saint-name-text saint-prayer-text" data-action="toggleSpeak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="speak-label" data-i18n="speak">Escuchar</span></button>
           </div>
           <p class="saint-prayer-text" id="saint-prayer-text"></p>
         </div>
@@ -133,7 +134,7 @@
 
       <!-- 4 OPCIONES PRINCIPALES -->
       <div class="menu-grid">
-        <button class="menu-card" onclick="startRosary('full')">
+        <button class="menu-card" data-action="startRosary" data-arg="full">
           <div class="menu-icon-box">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="9" r="6"/><path d="M12 15v6M9.5 18h5"/>
@@ -146,7 +147,7 @@
           </div>
         </button>
 
-        <button class="menu-card" onclick="startRosary('short')">
+        <button class="menu-card" data-action="startRosary" data-arg="short">
           <div class="menu-icon-box">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
@@ -159,7 +160,7 @@
           </div>
         </button>
 
-        <button class="menu-card" onclick="navigateTo('confession')">
+        <button class="menu-card" data-action="navigateTo" data-arg="confession">
           <div class="menu-icon-box">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 7v6M9.5 10h5"/>
@@ -172,7 +173,7 @@
           </div>
         </button>
 
-        <button class="menu-card" onclick="navigateTo('tutorial')">
+        <button class="menu-card" data-action="navigateTo" data-arg="tutorial">
           <div class="menu-icon-box">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>
@@ -192,7 +193,7 @@
          ========================================== -->
     <section id="view-rosary" class="view">
       <div class="subview-bar">
-        <button class="back-btn" onclick="navigateTo('home')">
+        <button class="back-btn" data-action="navigateTo" data-arg="home">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 12H5M12 19l-7-7 7-7"/>
           </svg>
@@ -200,7 +201,7 @@
         </button>
 
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
-          <select class="mystery-set-select" id="mystery-set-selector" onchange="changeMysterySet(this.value)" aria-label="Seleccionar Misterios">
+          <select class="mystery-set-select" id="mystery-set-selector" data-change="changeMysterySet" aria-label="Seleccionar Misterios">
             <option value="auto" data-i18n="optAutoMystery">Automático (Misterios del día)</option>
             <option value="joyful" data-i18n="optJoyful">Misterios Gozosos (Lun / Sáb)</option>
             <option value="sorrowful" data-i18n="optSorrowful">Misterios Dolorosos (Mar / Vie)</option>
@@ -208,7 +209,7 @@
             <option value="luminous" data-i18n="optLuminous">Misterios Luminosos (Jue)</option>
           </select>
 
-          <select class="mystery-set-select" id="short-mystery-number" style="display:none;" onchange="changeShortMysteryNum(this.value)" aria-label="Elegir misterio">
+          <select class="mystery-set-select" id="short-mystery-number" style="display:none;" data-change="changeShortMysteryNum" aria-label="Elegir misterio">
             <option value="0" data-i18n="m1Label">1er Misterio</option>
             <option value="1" data-i18n="m2Label">2do Misterio</option>
             <option value="2" data-i18n="m3Label">3er Misterio</option>
@@ -236,7 +237,7 @@
                 <span class="mystery-set-tag" id="rosary-set-title">MISTERIOS GLORIOSOS</span>
                 <span class="mystery-count-pill" id="rosary-mystery-badge">Misterio 1 de 5</span>
               </div>
-              <button class="toggle-mystery-btn" id="toggle-mystery-btn" onclick="toggleMysteryPanel()">
+              <button class="toggle-mystery-btn" id="toggle-mystery-btn" data-action="toggleMysteryPanel">
                 <span id="toggle-mystery-label">Ver misterio</span>
                 <svg id="toggle-mystery-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M6 9l6 6 6-6"/>
@@ -266,16 +267,16 @@
             </div>
             <h3 class="prayer-title serif-heading" id="current-prayer-title">Avemaría (1 / 10)</h3>
             <div class="prayer-body" id="current-prayer-body"></div>
-            <div class="speak-row"><button class="speak-btn" type="button" data-speak="current-prayer-title current-prayer-body" onclick="toggleSpeak(this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="speak-label" data-i18n="speak">Escuchar</span></button></div>
+            <div class="speak-row"><button class="speak-btn" type="button" data-speak="current-prayer-title current-prayer-body" data-action="toggleSpeak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="speak-label" data-i18n="speak">Escuchar</span></button></div>
 
             <div class="desktop-prayer-actions">
-              <button class="btn-secondary" id="desktop-prev-btn" onclick="prevBead()">
+              <button class="btn-secondary" id="desktop-prev-btn" data-action="prevBead">
                 ← <span data-i18n="prevBead">Anterior</span>
               </button>
-              <button class="btn-secondary" onclick="resetRosary()">
+              <button class="btn-secondary" data-action="resetRosary">
                 <span data-i18n="restartRosary">Reiniciar</span>
               </button>
-              <button class="btn-primary" id="desktop-next-btn" onclick="nextBead()">
+              <button class="btn-primary" id="desktop-next-btn" data-action="nextBead">
                 <span data-i18n="nextBead">Siguiente cuenta</span> →
               </button>
             </div>
@@ -292,14 +293,14 @@
           <div id="mobile-beads-layer"></div>
         </div>
         <div class="dock-controls-row">
-          <button class="dock-side-btn" id="mobile-prev-btn" onclick="prevBead()" data-i18n="prevShort">← Atrás</button>
-          <button class="dock-center-circle" onclick="nextBead()" aria-label="Avanzar cuenta">
+          <button class="dock-side-btn" id="mobile-prev-btn" data-action="prevBead" data-i18n="prevShort">← Atrás</button>
+          <button class="dock-center-circle" data-action="nextBead" aria-label="Avanzar cuenta">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6"/>
             </svg>
             <span id="mobile-circle-counter">1/10</span>
           </button>
-          <button class="dock-side-btn" onclick="resetRosary()" data-i18n="resetShort">Reiniciar</button>
+          <button class="dock-side-btn" data-action="resetRosary" data-i18n="resetShort">Reiniciar</button>
         </div>
       </div>
     </section>
@@ -309,7 +310,7 @@
          ========================================== -->
     <section id="view-confession" class="view">
       <div class="subview-bar">
-        <button class="back-btn" onclick="navigateTo('home')">
+        <button class="back-btn" data-action="navigateTo" data-arg="home">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 12H5M12 19l-7-7 7-7"/>
           </svg>
@@ -318,9 +319,9 @@
       </div>
 
       <div class="confession-tabs" role="tablist">
-        <button class="tab-pill active" role="tab" aria-selected="true" id="tab-exam" onclick="switchConfessionTab('exam')" data-i18n="tabExam">1. Examen de Conciencia</button>
-        <button class="tab-pill" role="tab" aria-selected="false" id="tab-rite" onclick="switchConfessionTab('rite')" data-i18n="tabRite">2. Rito Guiado (Sacerdote / Yo)</button>
-        <button class="tab-pill" role="tab" aria-selected="false" id="tab-psalm" onclick="switchConfessionTab('psalm')" data-i18n="tabPsalm">3. Acto de Contrición y Salmo 51</button>
+        <button class="tab-pill active" role="tab" aria-selected="true" id="tab-exam" data-action="switchConfessionTab" data-arg="exam" data-i18n="tabExam">1. Examen de Conciencia</button>
+        <button class="tab-pill" role="tab" aria-selected="false" id="tab-rite" data-action="switchConfessionTab" data-arg="rite" data-i18n="tabRite">2. Rito Guiado (Sacerdote / Yo)</button>
+        <button class="tab-pill" role="tab" aria-selected="false" id="tab-psalm" data-action="switchConfessionTab" data-arg="psalm" data-i18n="tabPsalm">3. Acto de Contrición y Salmo 51</button>
       </div>
 
       <!-- SUB-VISTA A: EXAMEN DE CONCIENCIA SIN CONTRADICCIONES -->
@@ -332,8 +333,8 @@
         <div class="exam-stats-bar">
           <span id="exam-selected-count" style="font-weight:700; font-size:0.9rem;">Faltas marcadas para confesar: 0</span>
           <div style="display:flex; gap:0.5rem;">
-            <button class="btn-secondary" style="padding:0.4rem 0.85rem; font-size:0.9rem;" onclick="clearExamAnswers()" data-i18n="clearExam">Limpiar respuestas</button>
-            <button class="btn-primary" style="padding:0.4rem 0.95rem; font-size:0.9rem;" onclick="switchConfessionTab('rite')" data-i18n="goToRite">Ir al Rito →</button>
+            <button class="btn-secondary" style="padding:0.4rem 0.85rem; font-size:0.9rem;" data-action="clearExamAnswers" data-i18n="clearExam">Limpiar respuestas</button>
+            <button class="btn-primary" style="padding:0.4rem 0.95rem; font-size:0.9rem;" data-action="switchConfessionTab" data-arg="rite" data-i18n="goToRite">Ir al Rito →</button>
           </div>
         </div>
 
@@ -349,7 +350,7 @@
         <div id="rite-dialogue-container"></div>
         <div class="commandment-group finish-confession-box">
           <p data-i18n="finishConfessionNote" style="margin:0 0 0.75rem;">Tus respuestas del examen se guardan solo en este dispositivo. Cuando termines tu confesión, puedes borrarlas.</p>
-          <button class="btn-primary" type="button" onclick="finishConfession()" data-i18n="finishConfession">Terminé mi confesión: borrar mis respuestas</button>
+          <button class="btn-primary" type="button" data-action="finishConfession" data-i18n="finishConfession">Terminé mi confesión: borrar mis respuestas</button>
           <p id="finish-confession-status" role="status" aria-live="polite" style="margin:0.6rem 0 0;"></p>
         </div>
       </div>
@@ -358,12 +359,12 @@
       <div id="conf-panel-psalm" style="display:none;">
         <div class="commandment-group">
           <div class="commandment-title" data-i18n="actContritionTitle">Acto de Contrición</div>
-          <div class="speak-row"><button class="speak-btn" type="button" data-speak="act-contrition-text" onclick="toggleSpeak(this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="speak-label" data-i18n="speak">Escuchar</span></button></div>
+          <div class="speak-row"><button class="speak-btn" type="button" data-speak="act-contrition-text" data-action="toggleSpeak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="speak-label" data-i18n="speak">Escuchar</span></button></div>
           <p class="prayer-body" id="act-contrition-text" style="margin-bottom:0;"></p>
         </div>
         <div class="commandment-group">
           <div class="commandment-title" data-i18n="psalm51Title">Oración Penitencial inspirada en el Salmo 51 (50)</div>
-          <div class="speak-row"><button class="speak-btn" type="button" data-speak="psalm-51-text" onclick="toggleSpeak(this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="speak-label" data-i18n="speak">Escuchar</span></button></div>
+          <div class="speak-row"><button class="speak-btn" type="button" data-speak="psalm-51-text" data-action="toggleSpeak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="speak-label" data-i18n="speak">Escuchar</span></button></div>
           <p class="prayer-body" id="psalm-51-text" style="margin-bottom:0;"></p>
         </div>
       </div>
@@ -374,7 +375,7 @@
          ========================================== -->
     <section id="view-tutorial" class="view">
       <div class="subview-bar">
-        <button class="back-btn" onclick="navigateTo('home')">
+        <button class="back-btn" data-action="navigateTo" data-arg="home">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 12H5M12 19l-7-7 7-7"/>
           </svg>
