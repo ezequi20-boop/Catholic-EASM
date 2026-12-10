@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Catholic EASM — Santo Rosario y Guía de Confesión</title>
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#FAF8F3" />
   <style>
@@ -2523,50 +2525,253 @@
       }
     };
 
-    // Respaldo liturgico segun tiempo del ano para cualquier otro dia del calendario
+    // =========================================================================
+    // CALENDARIO LITURGICO MOVIL (Calendario Romano General)
+    // La Pascua se calcula cada año; de ella dependen Ceniza, Semana Santa,
+    // Pentecostés y demás fiestas móviles. El Adviento empieza el 4.º domingo
+    // antes de Navidad y la Navidad termina con el Bautismo del Señor.
+    // =========================================================================
+
+    // Grado de cada fecha fija: decide si su color sustituye al del tiempo litúrgico.
+    const SAINT_RANKS = {
+      "1-1": "solemnity", "1-6": "solemnity", "3-19": "solemnity", "3-25": "solemnity",
+      "6-24": "solemnity", "6-29": "solemnity", "8-15": "solemnity", "11-1": "solemnity",
+      "11-2": "solemnity", "12-8": "solemnity", "12-25": "solemnity",
+      "1-25": "feast", "2-2": "lordFeast", "5-31": "feast", "7-25": "feast", "9-29": "feast",
+      "12-12": "feast", "12-26": "feast", "12-27": "feast", "12-28": "feast",
+      "1-28": "memorial", "1-31": "memorial", "4-29": "memorial", "6-13": "memorial",
+      "8-28": "memorial", "10-4": "memorial", "10-7": "memorial", "10-15": "memorial",
+      "12-3": "memorial", "12-7": "memorial", "12-13": "memorial", "12-14": "memorial",
+      "2-11": "optional", "5-13": "optional", "7-16": "optional", "12-6": "optional",
+      "12-9": "optional", "12-10": "optional", "12-11": "optional"
+    };
+
+    const ORDINALS = {
+      es: ["", "1.er", "2.º", "3.er", "4.º", "5.º", "6.º", "7.º"],
+      en: ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh"]
+    };
+
+    // Numero de dia independiente de la hora y del horario de verano
+    function dayNumber(y, m, d) {
+      return Math.round(Date.UTC(y, m - 1, d) / 86400000);
+    }
+
+    // Domingo de Pascua (algoritmo gregoriano anónimo / Meeus)
+    function easterDayNumber(y) {
+      const a = y % 19, b = Math.floor(y / 100), c = y % 100;
+      const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4), k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const mm = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * mm + 114) / 31);
+      const day = ((h + l - 7 * mm + 114) % 31) + 1;
+      return dayNumber(y, month, day);
+    }
+
+    function weekdayOf(dn) {
+      return (((dn + 4) % 7) + 7) % 7; // 1970-01-01 fue jueves
+    }
+
+    // Primer domingo de Adviento: 4.º domingo antes del 25 de diciembre
+    function adventStartDayNumber(y) {
+      const christmas = dayNumber(y, 12, 25);
+      const w = weekdayOf(christmas);
+      return christmas - (w === 0 ? 7 : w) - 21;
+    }
+
+    // Bautismo del Señor: domingo después del 6 de enero
+    function baptismDayNumber(y) {
+      const epiphany = dayNumber(y, 1, 6);
+      return epiphany + (7 - weekdayOf(epiphany));
+    }
+
+    // Sagrada Familia: domingo dentro de la octava de Navidad, o 30 de diciembre si no lo hay
+    function holyFamilyDayNumber(y) {
+      for (let d = 26; d <= 31; d++) {
+        if (weekdayOf(dayNumber(y, 12, d)) === 0) return dayNumber(y, 12, d);
+      }
+      return dayNumber(y, 12, 30);
+    }
+
+    function celebration(color, es, en, bioEs, bioEn, prayerEs, prayerEn) {
+      return { color, name: { es, en }, bio: { es: bioEs, en: bioEn }, prayer: { es: prayerEs, en: prayerEn } };
+    }
+
+    function getMovableCelebration(dn, y) {
+      const easter = easterDayNumber(y);
+      const advent = adventStartDayNumber(y);
+      const map = {};
+      map[easter - 46] = celebration("purple",
+        "Miércoles de Ceniza", "Ash Wednesday",
+        "Comienzo de la Cuaresma: cuarenta días de oración, ayuno y limosna para prepararnos a la Pascua. Día de ayuno y abstinencia.",
+        "The beginning of Lent: forty days of prayer, fasting and almsgiving to prepare for Easter. A day of fasting and abstinence.",
+        "Señor, al recibir la ceniza reconocemos que somos polvo y que necesitamos tu misericordia. Danos un corazón convertido para vivir esta Cuaresma con fe y caridad. Por Cristo nuestro Señor. Amén.",
+        "Lord, as we receive the ashes we acknowledge that we are dust and in need of Your mercy. Give us a converted heart to live this Lent in faith and charity. Through Christ our Lord. Amen.");
+      map[easter - 7] = celebration("red",
+        "Domingo de Ramos en la Pasión del Señor", "Palm Sunday of the Passion of the Lord",
+        "Jesús entra en Jerusalén aclamado con ramos; comienza la Semana Santa y la Iglesia proclama el relato de la Pasión.",
+        "Jesus enters Jerusalem acclaimed with palms; Holy Week begins and the Church proclaims the account of the Passion.",
+        "Señor Jesús, que entraste en Jerusalén para entregar tu vida por nosotros, concédenos acompañarte con fe en esta Semana Santa y resucitar contigo a una vida nueva. Amén.",
+        "Lord Jesus, who entered Jerusalem to give Your life for us, grant that we may accompany You in faith this Holy Week and rise with You to new life. Amen.");
+      map[easter - 3] = celebration("white",
+        "Jueves Santo · Cena del Señor", "Holy Thursday · The Lord's Supper",
+        "Con la Misa vespertina de la Cena del Señor comienza el Triduo Pascual: institución de la Eucaristía y del sacerdocio, y el mandamiento del amor.",
+        "The evening Mass of the Lord's Supper opens the Easter Triduum: the institution of the Eucharist and the priesthood, and the commandment of love.",
+        "Señor Jesús, que en la última Cena nos dejaste tu Cuerpo y tu Sangre y lavaste los pies de tus discípulos, enséñanos a amar y servir como Tú. Amén.",
+        "Lord Jesus, who at the Last Supper gave us Your Body and Blood and washed the feet of Your disciples, teach us to love and serve as You did. Amen.");
+      map[easter - 2] = celebration("red",
+        "Viernes Santo de la Pasión del Señor", "Good Friday of the Lord's Passion",
+        "La Iglesia contempla a Cristo crucificado y adora la Cruz. Día de ayuno y abstinencia.",
+        "The Church contemplates Christ crucified and venerates the Cross. A day of fasting and abstinence.",
+        "Te adoramos, oh Cristo, y te bendecimos, porque por tu santa Cruz redimiste al mundo. Amén.",
+        "We adore You, O Christ, and we bless You, because by Your holy Cross You have redeemed the world. Amen.");
+      map[easter - 1] = celebration("purple",
+        "Sábado Santo", "Holy Saturday",
+        "La Iglesia permanece junto al sepulcro del Señor en silencio y oración, esperando la Vigilia Pascual.",
+        "The Church waits at the Lord's tomb in silence and prayer, awaiting the Easter Vigil.",
+        "Santa María, Madre dolorosa, que esperaste con fe la resurrección de tu Hijo, acompáñanos en el silencio de este día y prepara nuestro corazón para la alegría de la Pascua. Amén.",
+        "Holy Mary, sorrowful Mother, who awaited in faith the resurrection of your Son, stay with us in the silence of this day and prepare our hearts for the joy of Easter. Amen.");
+      map[easter] = celebration("white",
+        "Domingo de Pascua de la Resurrección del Señor", "Easter Sunday of the Resurrection of the Lord",
+        "¡Cristo ha resucitado! La mayor solemnidad del año litúrgico, que se prolonga durante cincuenta días hasta Pentecostés.",
+        "Christ is risen! The greatest solemnity of the liturgical year, extended for fifty days until Pentecost.",
+        "Señor resucitado, que venciste la muerte y nos abriste las puertas de la vida eterna, llena nuestro corazón de la alegría de tu Pascua. Aleluya. Amén.",
+        "Risen Lord, who conquered death and opened for us the gates of eternal life, fill our hearts with the joy of Your Easter. Alleluia. Amen.");
+      map[easter + 49] = celebration("red",
+        "Solemnidad de Pentecostés", "Solemnity of Pentecost",
+        "El Espíritu Santo desciende sobre los Apóstoles reunidos con María; nace la misión de la Iglesia. Concluye el Tiempo Pascual.",
+        "The Holy Spirit descends upon the Apostles gathered with Mary; the mission of the Church begins. Easter Time concludes.",
+        "Ven, Espíritu Santo, llena los corazones de tus fieles y enciende en ellos el fuego de tu amor. Amén.",
+        "Come, Holy Spirit, fill the hearts of Your faithful and kindle in them the fire of Your love. Amen.");
+      map[easter + 56] = celebration("white",
+        "Solemnidad de la Santísima Trinidad", "Solemnity of the Most Holy Trinity",
+        "La Iglesia adora el misterio de un solo Dios en tres Personas: Padre, Hijo y Espíritu Santo.",
+        "The Church adores the mystery of one God in three Persons: Father, Son and Holy Spirit.",
+        "Gloria al Padre, y al Hijo, y al Espíritu Santo, como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.",
+        "Glory be to the Father, and to the Son, and to the Holy Spirit, as it was in the beginning, is now, and ever shall be, world without end. Amen.");
+      map[advent - 7] = celebration("white",
+        "Solemnidad de Jesucristo, Rey del Universo", "Solemnity of Our Lord Jesus Christ, King of the Universe",
+        "Último domingo del año litúrgico: la Iglesia proclama a Cristo como Rey de amor, de verdad y de paz.",
+        "Last Sunday of the liturgical year: the Church proclaims Christ as King of love, truth and peace.",
+        "Señor Jesucristo, Rey del Universo, reina en nuestros corazones, en nuestras familias y en el mundo entero. Venga a nosotros tu Reino. Amén.",
+        "Lord Jesus Christ, King of the Universe, reign in our hearts, in our families and in the whole world. Thy Kingdom come. Amen.");
+      map[holyFamilyDayNumber(y)] = celebration("white",
+        "Fiesta de la Sagrada Familia de Jesús, María y José", "Feast of the Holy Family of Jesus, Mary and Joseph",
+        "La Iglesia contempla el hogar de Nazaret como modelo de amor, oración y trabajo para todas las familias.",
+        "The Church contemplates the home of Nazareth as a model of love, prayer and work for every family.",
+        "Jesús, María y José, bendecid nuestra familia; que en nuestro hogar reinen la paz, el perdón y el amor. Amén.",
+        "Jesus, Mary and Joseph, bless our family; may peace, forgiveness and love reign in our home. Amen.");
+      map[baptismDayNumber(y)] = celebration("white",
+        "Fiesta del Bautismo del Señor", "Feast of the Baptism of the Lord",
+        "Jesús es bautizado en el Jordán y el Padre lo proclama su Hijo amado. Concluye el Tiempo de Navidad.",
+        "Jesus is baptized in the Jordan and the Father proclaims Him His beloved Son. The Christmas season concludes.",
+        "Padre eterno, que en el Jordán revelaste a Jesús como tu Hijo amado, concédenos vivir fielmente las promesas de nuestro Bautismo. Por Cristo nuestro Señor. Amén.",
+        "Eternal Father, who at the Jordan revealed Jesus as Your beloved Son, grant that we may faithfully live the promises of our Baptism. Through Christ our Lord. Amen.");
+      return map[dn] || null;
+    }
+
+    // Tiempo liturgico, color propio del tiempo y datos para nombrar el dia
+    function getLiturgicalSeason(dn, y) {
+      const easter = easterDayNumber(y);
+      const advent = adventStartDayNumber(y);
+      const christmas = dayNumber(y, 12, 25);
+      const ash = easter - 46;
+      const isSunday = weekdayOf(dn) === 0;
+
+      if (dn >= advent && dn < christmas) {
+        return { key: "advent", color: "purple", es: "Tiempo de Adviento", en: "Season of Advent",
+          sundayIndex: Math.floor((dn - advent) / 7) + 1, isSunday };
+      }
+      if (dn >= christmas || dn <= baptismDayNumber(y)) {
+        return { key: "christmas", color: "white", es: "Tiempo de Navidad", en: "Christmas Season", isSunday };
+      }
+      if (dn >= ash && dn < easter - 7) {
+        return { key: "lent", color: "purple", es: "Tiempo de Cuaresma", en: "Season of Lent",
+          sundayIndex: Math.floor((dn - (ash + 4)) / 7) + 1, isSunday };
+      }
+      if (dn >= easter - 7 && dn < easter - 3) {
+        return { key: "holyWeek", color: "purple", es: "Semana Santa", en: "Holy Week", isSunday };
+      }
+      if (dn >= easter - 3 && dn < easter) {
+        return { key: "triduum", color: "purple", es: "Triduo Pascual", en: "Easter Triduum", isSunday };
+      }
+      if (dn >= easter && dn <= easter + 49) {
+        return { key: dn <= easter + 7 ? "easterOctave" : "easter", color: "white",
+          es: "Tiempo Pascual", en: "Easter Time", sundayIndex: Math.floor((dn - easter) / 7) + 1, isSunday };
+      }
+      return { key: "ordinary", color: "green", es: "Tiempo Ordinario", en: "Ordinary Time", isSunday };
+    }
+
+    // ¿Se celebra hoy la fecha fija y con qué color?
+    // Devuelve null si la impide el tiempo litúrgico (domingo, Semana Santa, Octava de Pascua).
+    function resolveFixedCelebration(entry, rank, season) {
+      const privileged = ["holyWeek", "triduum", "easterOctave"].includes(season.key);
+      const penitential = season.key === "advent" || season.key === "lent";
+      if (rank === "solemnity") {
+        if (privileged) return null;
+        return { color: entry.color };
+      }
+      if (privileged) return null;
+      if (season.isSunday && rank !== "lordFeast") return null;
+      if (rank === "feast" || rank === "lordFeast") return { color: entry.color };
+      // Memorias: en Cuaresma solo se conmemoran; en Adviento (y las libres) prevalece el color del tiempo
+      if (season.key === "lent") return { color: season.color };
+      if (rank === "optional" && penitential) return { color: season.color };
+      return { color: entry.color };
+    }
+
+    // Santo del dia y color automatico segun el calendario litúrgico real
     function getSaintAndLiturgyForDate(dateObj) {
+      const y = dateObj.getFullYear();
       const m = dateObj.getMonth() + 1;
       const d = dateObj.getDate();
       const key = `${m}-${d}`;
+      const dn = dayNumber(y, m, d);
+      const liturgical = getLiturgicalSeason(dn, y);
+      const season = { es: liturgical.es, en: liturgical.en };
+      const autoColor = liturgical.color;
 
-      // Determinar tiempo liturgico aproximado y color automatico
-      let season = { es: "Tiempo Ordinario", en: "Ordinary Time" };
-      let autoColor = "green";
-
-      if ((m === 11 && d >= 27) || (m === 12 && d <= 24)) {
-        season = { es: "Tiempo de Adviento", en: "Season of Advent" };
-        autoColor = "purple";
-      } else if ((m === 12 && d >= 25) || (m === 1 && d <= 12)) {
-        season = { es: "Tiempo de Navidad", en: "Christmas Season" };
-        autoColor = "white";
-      } else if ((m === 2 && d >= 18) || m === 3 || (m === 4 && d <= 4)) {
-        season = { es: "Tiempo de Cuaresma", en: "Season of Lent" };
-        autoColor = "purple";
-      } else if ((m === 4 && d >= 5) || (m === 5 && d <= 24)) {
-        season = { es: "Tiempo Pascual", en: "Easter Season" };
-        autoColor = "white";
+      const movable = getMovableCelebration(dn, y);
+      if (movable) {
+        return { season, autoColor: movable.color, name: movable.name, bio: movable.bio, prayer: movable.prayer };
       }
 
       if (SPECIFIC_SAINTS[key]) {
         const entry = SPECIFIC_SAINTS[key];
-        return {
-          season,
-          autoColor: entry.color || autoColor,
-          name: entry.name,
-          bio: entry.bio,
-          prayer: entry.prayer
+        const resolved = resolveFixedCelebration(entry, SAINT_RANKS[key] || "memorial", liturgical);
+        if (resolved) {
+          return { season, autoColor: resolved.color || autoColor, name: entry.name, bio: entry.bio, prayer: entry.prayer };
+        }
+      }
+
+      // Domingo o feria del tiempo litúrgico
+      let name;
+      if (liturgical.isSunday) {
+        const n = liturgical.sundayIndex;
+        if (n && ORDINALS.es[n]) {
+          const seasonEs = { advent: "de Adviento", lent: "de Cuaresma", easter: "de Pascua", easterOctave: "de Pascua" }[liturgical.key];
+          const seasonEn = { advent: "of Advent", lent: "of Lent", easter: "of Easter", easterOctave: "of Easter" }[liturgical.key];
+          name = { es: `${ORDINALS.es[n]} Domingo ${seasonEs}`, en: `${ORDINALS.en[n]} Sunday ${seasonEn}` };
+        } else {
+          name = { es: `Domingo · ${season.es}`, en: `Sunday · ${season.en}` };
+        }
+      } else {
+        name = {
+          es: `Feria · ${season.es} · Memoria de los Santos del Día (Calendario Romano)`,
+          en: `Weekday · ${season.en} · Memorial of the Saints of the Day (Roman Calendar)`
         };
       }
 
-      // Memoria ferial del Calendario Romano General
       return {
         season,
         autoColor,
-        name: {
-          es: `Feria de ${season.es} · Memoria de los Santos del Día (Calendario Romano)`,
-          en: `Weekday in ${season.en} · Memorial of the Saints of the Day (Roman Calendar)`
-        },
-        bio: {
+        name,
+        bio: liturgical.isSunday ? {
+          es: "El domingo es el Día del Señor, memoria semanal de la Resurrección de Cristo, en el que la Iglesia se reúne para celebrar la Eucaristía.",
+          en: "Sunday is the Lord's Day, the weekly memorial of Christ's Resurrection, when the Church gathers to celebrate the Eucharist."
+        } : {
           es: "La Iglesia Católica Romana celebra hoy la memoria de los santos testigos del Evangelio inscritos en el Martirologio Romano para esta jornada.",
           en: "The Roman Catholic Church celebrates today the memorial of the holy witnesses of the Gospel inscribed in the Roman Martyrology for this day."
         },
