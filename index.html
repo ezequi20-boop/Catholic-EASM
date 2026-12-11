@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <title>Catholic EASM — Santo Rosario y Guía de Confesión</title>
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#FAF8F3" />
+  <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -17,60 +18,50 @@
   <!-- BARRA SUPERIOR FIJA EN TODO MOMENTO -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-group">
-        <button class="brand-btn" data-action="navigateTo" data-arg="home" aria-label="Catholic EASM Inicio">
-          <span class="brand-icon">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <path d="M12 3v18M7 8h10"/>
-            </svg>
-          </span>
-          <span>Catholic EASM</span>
-        </button>
-        <span class="day-pill" id="header-day-pill">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
-          </svg>
-          <span id="header-day-text">Hoy: Miércoles</span>
-        </span>
-      </div>
+      <button class="brand-btn" data-action="navigateTo" data-arg="home" aria-label="Catholic EASM · Inicio">
+        <img class="brand-logo" src="icons/icon-192.png" alt="" width="34" height="34" />
+        <span class="brand-name">Catholic EASM</span>
+      </button>
 
       <div class="controls-group">
-        <!-- SELECTOR DE IDIOMA SIEMPRE DISPONIBLE -->
         <div class="lang-toggle" role="group" aria-label="Idioma / Language">
           <button class="lang-btn active" id="btn-lang-es" data-action="setLanguage" data-arg="es" aria-pressed="true" aria-label="Español">ES</button>
           <button class="lang-btn" id="btn-lang-en" data-action="setLanguage" data-arg="en" aria-pressed="false" aria-label="English">EN</button>
         </div>
 
-        <button class="tool-btn" data-action="changeFontSize" data-arg="-0.08" title="Reducir texto" aria-label="Reducir texto" data-i18n-aria="fontSmaller">A−</button>
-        <button class="tool-btn" data-action="changeFontSize" data-arg="0.08" title="Aumentar texto" aria-label="Aumentar texto" data-i18n-aria="fontLarger">A+</button>
-
-        <!-- SELECTOR DE COLOR LITURGICO -->
+        <!-- AJUSTES: TAMAÑO DE LETRA Y COLOR LITURGICO -->
         <div class="theme-wrapper">
-          <button class="tool-btn" data-action="toggleThemePopover" id="theme-trigger-btn" aria-haspopup="true" aria-expanded="false" aria-controls="theme-popover">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2.5-1 2.5-2.3 0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5 0-1.3 1-2.2 2.3-2.2H18a3 3 0 0 0 3-3c0-4.7-4-8.5-9-8.5z"/>
+          <button class="icon-btn" data-action="toggleThemePopover" id="theme-trigger-btn" aria-haspopup="true" aria-expanded="false" aria-controls="theme-popover" aria-label="Ajustes" data-i18n-aria="settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>
             </svg>
-            <span id="theme-btn-label">Color</span>
           </button>
           <div class="theme-popover" id="theme-popover">
+            <div class="popover-label" data-i18n="textSize">Tamaño de letra</div>
+            <div class="font-size-row">
+              <button class="tool-btn" data-action="changeFontSize" data-arg="-0.08" aria-label="Reducir texto" data-i18n-aria="fontSmaller">A−</button>
+              <span id="font-size-value" class="font-size-value">100%</span>
+              <button class="tool-btn" data-action="changeFontSize" data-arg="0.08" aria-label="Aumentar texto" data-i18n-aria="fontLarger">A+</button>
+            </div>
+            <div class="popover-label" data-i18n="colorLabel">Color litúrgico</div>
             <button class="theme-option active" data-theme-val="auto" data-action="setTheme" data-arg="auto">
-              <span class="swatch" style="background: linear-gradient(135deg, #FAF8F3 50%, #A3781B 50%);"></span>
+              <span class="swatch swatch-auto"></span>
               <span data-i18n="themeAuto">Automático (Calendario)</span>
             </button>
             <button class="theme-option" data-theme-val="white" data-action="setTheme" data-arg="white">
-              <span class="swatch" style="background: #FAF8F3; border-color: #A3781B;"></span>
+              <span class="swatch swatch-white"></span>
               <span data-i18n="themeWhite">Blanco / Dorado Litúrgico</span>
             </button>
             <button class="theme-option" data-theme-val="purple" data-action="setTheme" data-arg="purple">
-              <span class="swatch" style="background: #241638;"></span>
+              <span class="swatch swatch-purple"></span>
               <span data-i18n="themePurple">Morado Litúrgico</span>
             </button>
             <button class="theme-option" data-theme-val="green" data-action="setTheme" data-arg="green">
-              <span class="swatch" style="background: #163024;"></span>
+              <span class="swatch swatch-green"></span>
               <span data-i18n="themeGreen">Verde Litúrgico</span>
             </button>
             <button class="theme-option" data-theme-val="red" data-action="setTheme" data-arg="red">
-              <span class="swatch" style="background: #331219;"></span>
+              <span class="swatch swatch-red"></span>
               <span data-i18n="themeRed">Rojo Litúrgico</span>
             </button>
           </div>
@@ -84,108 +75,79 @@
          VISTA 1: INICIO (HOME)
          ========================================== -->
     <section id="view-home" class="view active">
-      <div class="hero-card">
-        <div class="hero-emblem">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="M12 2v20M6 8h12"/>
-          </svg>
-        </div>
-        <h1 class="hero-title serif-heading">Catholic EASM</h1>
-        <p class="hero-author" data-i18n="heroAuthor">POR: EZEQUIEL A. SOTO MONTAÑEZ</p>
-        <p class="hero-subtitle" data-i18n="heroSubtitle">
-          Guía católica profesional para rezar el Santo Rosario y preparar el Sacramento de la Reconciliación.
-        </p>
-
-        <div class="status-banners">
-          <div class="status-badge">
-            <span class="status-dot"></span>
-            <span id="hero-mystery-banner">Hoy corresponden los Misterios Gloriosos</span>
-          </div>
-          <div class="status-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9"/>
-            </svg>
-            <span id="hero-liturgy-banner">Blanco / Dorado Litúrgico</span>
-          </div>
+      <!-- SALUDO COMPACTO -->
+      <div class="home-hello">
+        <p class="hello-date" id="header-day-text">Hoy</p>
+        <h1 class="hello-title serif-heading" data-i18n="helloTitle">¿Qué quieres hacer hoy?</h1>
+        <div class="hello-chips">
+          <span class="chip chip-season"><span class="season-dot"></span><span id="hero-liturgy-banner">Tiempo de Adviento</span></span>
+          <span class="chip"><span id="hero-mystery-banner">Misterios Gloriosos</span></span>
         </div>
       </div>
 
-      <!-- ANUNCIO DEL SANTO DEL DIA Y SU ORACION (IGLESIA CATOLICA ROMANA) -->
-      <article class="saint-card" aria-label="Santo del Día">
-        <div class="saint-header">
-          <span class="saint-eyebrow">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M12 2v2"/>
-            </svg>
-            <span data-i18n="saintEyebrow">Santo del Día · Iglesia Católica Romana</span>
+      <!-- ACCIONES PRINCIPALES -->
+      <div class="action-grid">
+        <button class="action-card action-primary" data-action="startRosary" data-arg="full">
+          <span class="action-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="6.5" stroke-width="2.6" stroke-dasharray="0.01 3.4"/><path d="M12 15v7M9.3 18h5.4" stroke-width="2"/></svg>
           </span>
-          <span class="saint-date-tag" id="saint-date-label">9 de diciembre</span>
+          <span class="action-text">
+            <span class="action-title" data-i18n="menuFullTitle">Rosario Completo</span>
+            <span class="action-sub" id="menu-full-cta">Misterios del día</span>
+          </span>
+          <span class="action-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button class="action-card" data-action="startRosary" data-arg="short">
+          <span class="action-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <span class="action-text">
+            <span class="action-title" data-i18n="menuShortTitle">Rosario Corto</span>
+            <span class="action-sub" data-i18n="menuShortSub">Un misterio · 5 min</span>
+          </span>
+        </button>
+
+        <button class="action-card" data-action="navigateTo" data-arg="confession">
+          <span class="action-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          </span>
+          <span class="action-text">
+            <span class="action-title" data-i18n="menuConfTitle">Confesión</span>
+            <span class="action-sub" data-i18n="menuConfSub">Prepárate paso a paso</span>
+          </span>
+        </button>
+
+        <button class="action-card action-slim" data-action="navigateTo" data-arg="tutorial">
+          <span class="action-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+          </span>
+          <span class="action-text">
+            <span class="action-title" data-i18n="menuTutTitle">Cómo usarla</span>
+            <span class="action-sub" data-i18n="menuTutSub">Guía rápida</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- SANTO DEL DIA -->
+      <article class="saint-card" aria-labelledby="saint-name-text">
+        <div class="saint-header">
+          <span class="saint-eyebrow" data-i18n="saintEyebrow">Santo del día</span>
+          <span class="saint-date-tag" id="saint-date-label">10 de diciembre</span>
         </div>
-        <h2 class="saint-name serif-heading" id="saint-name-text">San Juan Diego Cuauhtlatoatzin</h2>
+        <h2 class="saint-name serif-heading" id="saint-name-text">Nuestra Señora de Loreto</h2>
         <p class="saint-bio" id="saint-bio-text"></p>
-        <div class="saint-prayer-box">
-          <div class="saint-prayer-head">
-            <div class="saint-prayer-label" data-i18n="saintPrayerLabel">Oración del Día</div>
-            <button class="speak-btn" type="button" data-speak="saint-name-text saint-prayer-text" data-action="toggleSpeak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="speak-label" data-i18n="speak">Escuchar</span></button>
-          </div>
+        <details class="saint-prayer-box">
+          <summary class="saint-prayer-summary">
+            <span data-i18n="saintPrayerLabel">Oración del día</span>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
           <p class="saint-prayer-text" id="saint-prayer-text"></p>
-        </div>
+          <div class="speak-row"><button class="speak-btn" type="button" data-speak="saint-name-text saint-prayer-text" data-action="toggleSpeak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="speak-label" data-i18n="speak">Escuchar</span></button></div>
+        </details>
       </article>
 
-      <!-- 4 OPCIONES PRINCIPALES -->
-      <div class="menu-grid">
-        <button class="menu-card" data-action="startRosary" data-arg="full">
-          <div class="menu-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="9" r="6"/><path d="M12 15v6M9.5 18h5"/>
-            </svg>
-          </div>
-          <div class="menu-content">
-            <div class="menu-title" data-i18n="menuFullTitle">Rosario Completo</div>
-            <div class="menu-desc" data-i18n="menuFullDesc">Los 5 misterios del día con inicio tradicional, cuentas interactivas fijas, Salve y Letanías.</div>
-            <div class="menu-cta" id="menu-full-cta">Comenzar los 5 misterios →</div>
-          </div>
-        </button>
-
-        <button class="menu-card" data-action="startRosary" data-arg="short">
-          <div class="menu-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
-            </svg>
-          </div>
-          <div class="menu-content">
-            <div class="menu-title" data-i18n="menuShortTitle">Rosario Corto</div>
-            <div class="menu-desc" data-i18n="menuShortDesc">Un misterio (10 Avemarías) para momentos breves, con selección libre o misterio del día.</div>
-            <div class="menu-cta" data-i18n="menuShortCta">Rezar un misterio →</div>
-          </div>
-        </button>
-
-        <button class="menu-card" data-action="navigateTo" data-arg="confession">
-          <div class="menu-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 7v6M9.5 10h5"/>
-            </svg>
-          </div>
-          <div class="menu-content">
-            <div class="menu-title" data-i18n="menuConfTitle">Guía de Confesión</div>
-            <div class="menu-desc" data-i18n="menuConfDesc">Examen de conciencia claro (Sí/No), Salmo 51, Acto de Contrición y rito Sacerdote / Yo.</div>
-            <div class="menu-cta" data-i18n="menuConfCta">Preparar mi confesión →</div>
-          </div>
-        </button>
-
-        <button class="menu-card" data-action="navigateTo" data-arg="tutorial">
-          <div class="menu-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>
-            </svg>
-          </div>
-          <div class="menu-content">
-            <div class="menu-title" data-i18n="menuTutTitle">Tutorial de Uso</div>
-            <div class="menu-desc" data-i18n="menuTutDesc">Aprende cómo navegar la línea fija de cuentas, los misterios automáticos y las funciones.</div>
-            <div class="menu-cta" data-i18n="menuTutCta">Ver guía paso a paso →</div>
-          </div>
-        </button>
-      </div>
+      <p class="home-author" data-i18n="heroAuthor">Por Ezequiel A. Soto Montañez</p>
     </section>
 
     <!-- ==========================================
@@ -197,7 +159,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 12H5M12 19l-7-7 7-7"/>
           </svg>
-          <span data-i18n="backHome">Volver al Inicio</span>
+          <span data-i18n="backHome">Inicio</span>
         </button>
 
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
@@ -287,8 +249,8 @@
       <!-- BOCETO 2: LINEA CURVA FIJA ABAJO CON BOTON CIRCULAR CENTRAL (MOVIL / VERTICAL) -->
       <div class="rosary-dock-mobile" aria-label="Cuentas interactivas fijas">
         <div class="arch-beads-wrap" id="mobile-arch-container">
-          <svg class="arch-svg" viewBox="0 0 400 46" preserveAspectRatio="none">
-            <path d="M 16 40 Q 200 4 384 40" fill="none" stroke="var(--cord-color)" stroke-width="2.5" stroke-linecap="round"/>
+          <svg class="arch-svg" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 16 80 Q 200 -36 384 80" fill="none" stroke="var(--cord-color)" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
           </svg>
           <div id="mobile-beads-layer"></div>
         </div>
@@ -311,61 +273,88 @@
     <section id="view-confession" class="view">
       <div class="subview-bar">
         <button class="back-btn" data-action="navigateTo" data-arg="home">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 12H5M12 19l-7-7 7-7"/>
           </svg>
-          <span data-i18n="backHome">Volver al Inicio</span>
+          <span data-i18n="backHome">Inicio</span>
         </button>
       </div>
 
-      <div class="confession-tabs" role="tablist">
-        <button class="tab-pill active" role="tab" aria-selected="true" id="tab-exam" data-action="switchConfessionTab" data-arg="exam" data-i18n="tabExam">1. Examen de Conciencia</button>
-        <button class="tab-pill" role="tab" aria-selected="false" id="tab-rite" data-action="switchConfessionTab" data-arg="rite" data-i18n="tabRite">2. Rito Guiado (Sacerdote / Yo)</button>
-        <button class="tab-pill" role="tab" aria-selected="false" id="tab-psalm" data-action="switchConfessionTab" data-arg="psalm" data-i18n="tabPsalm">3. Acto de Contrición y Salmo 51</button>
-      </div>
+      <!-- PASOS DE LA CONFESION -->
+      <nav class="conf-stepper" aria-label="Pasos" data-i18n-aria="stepsLabel">
+        <button class="conf-step-btn" id="conf-step-btn-prepare" data-action="confGoStep" data-arg="prepare"><span class="step-num">1</span><span data-i18n="stepPrepare">Prepárate</span></button>
+        <button class="conf-step-btn" id="conf-step-btn-exam" data-action="confGoStep" data-arg="exam"><span class="step-num">2</span><span data-i18n="stepExam">Examen</span></button>
+        <button class="conf-step-btn" id="conf-step-btn-rite" data-action="confGoStep" data-arg="rite"><span class="step-num">3</span><span data-i18n="stepRite">Confesarme</span></button>
+        <button class="conf-step-btn" id="conf-step-btn-after" data-action="confGoStep" data-arg="after"><span class="step-num">4</span><span data-i18n="stepAfter">Después</span></button>
+      </nav>
 
-      <!-- SUB-VISTA A: EXAMEN DE CONCIENCIA SIN CONTRADICCIONES -->
-      <div id="conf-panel-exam">
-        <div class="guide-notice" data-i18n="examNotice">
-          <strong>Instrucción clara:</strong> Todas las preguntas están formuladas sobre faltas u omisiones concretas. Responde <strong>"Sí"</strong> únicamente si reconoces haber cometido esa falta (se guardará de forma privada en tu dispositivo para ayudarte en la confesión), o <strong>"No"</strong> si no aplica.
+      <!-- PASO 1: PREPARATE -->
+      <div class="conf-panel" id="conf-panel-prepare">
+        <div class="card conf-intro">
+          <h2 class="serif-heading" data-i18n="prepTitle">Jesús te espera con los brazos abiertos</h2>
+          <p data-i18n="prepIntro">En la Confesión, Jesús te perdona por medio del sacerdote y te devuelve la paz. No tengas miedo: el sacerdote nunca puede contar lo que le digas (Catecismo 1467).</p>
+          <div class="five-steps-label" data-i18n="fiveStepsLabel">Una buena confesión tiene 5 pasos:</div>
+          <ol class="five-steps" id="conf-five-steps"></ol>
         </div>
 
-        <div class="exam-stats-bar">
-          <span id="exam-selected-count" style="font-weight:700; font-size:0.9rem;">Faltas marcadas para confesar: 0</span>
-          <div style="display:flex; gap:0.5rem;">
-            <button class="btn-secondary" style="padding:0.4rem 0.85rem; font-size:0.9rem;" data-action="clearExamAnswers" data-i18n="clearExam">Limpiar respuestas</button>
-            <button class="btn-primary" style="padding:0.4rem 0.95rem; font-size:0.9rem;" data-action="switchConfessionTab" data-arg="rite" data-i18n="goToRite">Ir al Rito →</button>
+        <h3 class="section-heading" data-i18n="whoTitle">¿Para quién es este examen?</h3>
+        <div class="profile-grid" id="conf-profile-grid" role="radiogroup"></div>
+
+        <h3 class="section-heading" data-i18n="genderTitle">Adaptar las preguntas (opcional)</h3>
+        <p class="section-hint" data-i18n="genderHint">Así las preguntas hablan de ti en masculino o femenino.</p>
+        <div class="segmented" id="conf-gender-group" role="radiogroup">
+          <button class="seg-btn" data-action="confSetGender" data-arg="m" data-i18n="genderM">Hombre</button>
+          <button class="seg-btn" data-action="confSetGender" data-arg="f" data-i18n="genderF">Mujer</button>
+          <button class="seg-btn" data-action="confSetGender" data-arg="n" data-i18n="genderN">Prefiero no decir</button>
+        </div>
+
+        <div class="conf-next-row">
+          <button class="btn-primary btn-lg" data-action="confGoStep" data-arg="exam" data-i18n="startExam">Comenzar examen →</button>
+        </div>
+      </div>
+
+      <!-- PASO 2: EXAMEN DE CONCIENCIA -->
+      <div class="conf-panel" id="conf-panel-exam" hidden>
+        <div class="exam-head card">
+          <div class="exam-head-row">
+            <span class="chip" id="exam-profile-chip">Jóvenes</span>
+            <button class="link-btn" data-action="confGoStep" data-arg="prepare" data-i18n="changeProfile">Cambiar</button>
           </div>
+          <p class="exam-how" data-i18n="examHow">Responde «Sí» solo si cometiste esa falta. Se guarda solo en tu teléfono. Si es algo grave, intenta recordar cuántas veces.</p>
+          <div class="progress"><div class="progress-bar" id="exam-progress-bar"></div></div>
+          <div class="exam-progress-text" id="exam-progress-text">0 de 0</div>
         </div>
-
         <div id="exam-questions-container"></div>
-      </div>
-
-      <!-- SUB-VISTA B: RITO GUIADO SACERDOTE / YO -->
-      <div id="conf-panel-rite" style="display:none;">
-        <div class="commandment-group" id="marked-sins-summary-box">
-          <div class="commandment-title" data-i18n="myMarkedListTitle">Mi lista privada marcada en el Examen</div>
-          <div id="marked-sins-list" style="font-size:0.92rem; color:var(--text-secondary);"></div>
-        </div>
-        <div id="rite-dialogue-container"></div>
-        <div class="commandment-group finish-confession-box">
-          <p data-i18n="finishConfessionNote" style="margin:0 0 0.75rem;">Tus respuestas del examen se guardan solo en este dispositivo. Cuando termines tu confesión, puedes borrarlas.</p>
-          <button class="btn-primary" type="button" data-action="finishConfession" data-i18n="finishConfession">Terminé mi confesión: borrar mis respuestas</button>
-          <p id="finish-confession-status" role="status" aria-live="polite" style="margin:0.6rem 0 0;"></p>
+        <div class="exam-footer">
+          <button class="btn-secondary" data-action="clearExamAnswers" data-i18n="clearExam">Borrar respuestas</button>
+          <button class="btn-primary" data-action="confGoStep" data-arg="rite" id="exam-continue-btn">Continuar →</button>
         </div>
       </div>
 
-      <!-- SUB-VISTA C: ACTO DE CONTRICION Y SALMO 51 -->
-      <div id="conf-panel-psalm" style="display:none;">
-        <div class="commandment-group">
-          <div class="commandment-title" data-i18n="actContritionTitle">Acto de Contrición</div>
-          <div class="speak-row"><button class="speak-btn" type="button" data-speak="act-contrition-text" data-action="toggleSpeak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="speak-label" data-i18n="speak">Escuchar</span></button></div>
-          <p class="prayer-body" id="act-contrition-text" style="margin-bottom:0;"></p>
+      <!-- PASO 3: EN EL CONFESIONARIO -->
+      <div class="conf-panel" id="conf-panel-rite" hidden>
+        <p class="section-hint" data-i18n="riteHint">Sigue estos pasos dentro del confesionario. Puedes llevar el teléfono en silencio o memorizar tu lista.</p>
+        <ol class="rite-timeline" id="rite-dialogue-container"></ol>
+        <div class="conf-next-row">
+          <button class="btn-primary btn-lg" data-action="confGoStep" data-arg="after" data-i18n="goAfter">Ya me confesé →</button>
         </div>
-        <div class="commandment-group">
-          <div class="commandment-title" data-i18n="psalm51Title">Oración Penitencial inspirada en el Salmo 51 (50)</div>
+      </div>
+
+      <!-- PASO 4: DESPUES DE CONFESARME -->
+      <div class="conf-panel" id="conf-panel-after" hidden>
+        <div class="card conf-done">
+          <h2 class="serif-heading" data-i18n="afterTitle">¡Dios te ha perdonado!</h2>
+          <p data-i18n="afterText">Cumple tu penitencia lo antes posible y dale gracias a Dios por su misericordia. Puedes rezar este salmo de agradecimiento y arrepentimiento.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title" data-i18n="psalm51Title">Salmo 51 (50)</h3>
           <div class="speak-row"><button class="speak-btn" type="button" data-speak="psalm-51-text" data-action="toggleSpeak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="speak-label" data-i18n="speak">Escuchar</span></button></div>
-          <p class="prayer-body" id="psalm-51-text" style="margin-bottom:0;"></p>
+          <p class="prayer-body" id="psalm-51-text"></p>
+        </div>
+        <div class="card finish-confession-box">
+          <p data-i18n="finishConfessionNote">Tus respuestas del examen se guardan solo en este dispositivo. Cuando termines tu confesión, puedes borrarlas.</p>
+          <button class="btn-primary" type="button" data-action="finishConfession" data-i18n="finishConfession">Borrar mis respuestas</button>
+          <p id="finish-confession-status" class="status-text" role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -379,13 +368,13 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 12H5M12 19l-7-7 7-7"/>
           </svg>
-          <span data-i18n="backHome">Volver al Inicio</span>
+          <span data-i18n="backHome">Inicio</span>
         </button>
       </div>
 
-      <div class="hero-card" style="text-align:left; padding:1.5rem;">
-        <h2 class="serif-heading" style="font-size:1.45rem; margin-bottom:0.35rem;" data-i18n="tutMainTitle">Tutorial de Uso · Catholic EASM</h2>
-        <p style="color:var(--text-secondary); font-size:0.94rem;" data-i18n="tutMainSubtitle">
+      <div class="card tutorial-head">
+        <h2 class="serif-heading" data-i18n="tutMainTitle">Cómo usar Catholic EASM</h2>
+        <p data-i18n="tutMainSubtitle">
           Guía rápida para aprovechar todas las herramientas de oración y preparación sacramental.
         </p>
       </div>
@@ -398,6 +387,7 @@
     <strong>Catholic EASM</strong> · <span data-i18n="footerNote">Santo Rosario y Guía de Confesión Católica · Diseñado para oración personal.</span>
   </footer>
 
+  <script src="confession-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,11 +1,15 @@
 // Service worker: permite usar la app sin conexión.
 // Cambia CACHE_VERSION cada vez que publiques cambios en los archivos.
-const CACHE_VERSION = "ceasm-v3";
+const CACHE_VERSION = "ceasm-v4";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
+  "./confession-data.js",
   "./app.js",
+  "./fonts/plus-jakarta-sans.woff2",
+  "./fonts/plus-jakarta-sans-italic.woff2",
+  "./fonts/fraunces.woff2",
   "./manifest.json",
   "./apple-touch-icon.png",
   "./icons/favicon-32.png",
