@@ -23,6 +23,7 @@ Funciones:
 | `sw.js` | Service worker (red primero, caché de respaldo) con la lista `ASSETS`. |
 | `manifest.json`, `apple-touch-icon.png`, `icons/` | PWA e íconos optimizados (192/512 y *maskable*). `Logo1.png` es el original en alta resolución; la app no lo carga. |
 | `fonts/` | Plus Jakarta Sans (texto) y Fraunces (títulos), woff2, licencia OFL incluida. |
+| `LICENSE` | Licencia MIT del proyecto (© 2026 ezequi20-boop). Las fuentes conservan su propia licencia OFL. |
 
 ## Reglas obligatorias
 
@@ -67,7 +68,6 @@ Fusionado en `main` (PR #1, #2 y #3):
 
 ## Pendiente
 
-- **Licencia del proyecto:** el autor debe elegirla. No existe `LICENSE` en la raíz; solo están las licencias OFL de las fuentes.
 - **Revisión del autor** de las preguntas de Confesión en español (traducidas y adaptadas de su guía, con algunas nuevas) y de las oraciones de las 11 celebraciones móviles.
 - **Santo del día:** solo 39 fechas tienen santo propio; el resto muestra una feria genérica. Se podría completar el calendario.
 - **Fiestas trasladadas:** el calendario sigue el universal; en países donde la Epifanía, la Ascensión o el Corpus pasan a domingo puede haber diferencias.
