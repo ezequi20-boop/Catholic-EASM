@@ -54,7 +54,7 @@ Funciones:
    - modo sin conexión.
 
    Para servir la app localmente: `python3 -m http.server 8765`.
-8. **Git:** desarrolla en la rama `claude/repo-recommendations-dy96gb`, reiniciándola desde `main` después de cada merge. Mensajes de commit descriptivos en español.
+8. **Git:** desarrolla en la rama `claude/add-mit-license-j4tol6`, reiniciándola desde `main` después de cada merge. Si la sesión asigna otra rama, usa esa. Mensajes de commit descriptivos en español.
 
 ## Estado actual (diciembre de 2026)
 
