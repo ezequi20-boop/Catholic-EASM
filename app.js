@@ -3,154 +3,192 @@
 // =========================================================================
 const UI_STRINGS = {
   es: {
-    heroAuthor: "POR: EZEQUIEL A. SOTO MONTAÑEZ",
-    heroSubtitle: "Guía católica profesional para rezar el Santo Rosario y preparar el Sacramento de la Reconciliación.",
-    saintEyebrow: "Santo del Día · Iglesia Católica Romana",
-    saintPrayerLabel: "Oración del Día",
+    heroAuthor: "Por Ezequiel A. Soto Montañez",
+    helloTitle: "¿Qué quieres hacer hoy?",
+    saintEyebrow: "Santo del día",
+    saintPrayerLabel: "Oración del día",
     menuFullTitle: "Rosario Completo",
-    menuFullDesc: "Los 5 misterios del día con inicio tradicional, cuentas interactivas fijas, Salve y Letanías.",
     menuShortTitle: "Rosario Corto",
-    menuShortDesc: "Un misterio (10 Avemarías) para momentos breves, con selección libre o misterio del día.",
-    menuShortCta: "Rezar un misterio →",
-    menuConfTitle: "Guía de Confesión",
-    menuConfDesc: "Examen de conciencia claro (Sí/No), Salmo 51, Acto de Contrición y rito Sacerdote / Yo.",
-    menuConfCta: "Preparar mi confesión →",
-    menuTutTitle: "Tutorial de Uso",
-    menuTutDesc: "Aprende cómo navegar la línea fija de cuentas, los misterios automáticos y las funciones.",
-    menuTutCta: "Ver guía paso a paso →",
-    backHome: "Volver al Inicio",
-    optAutoMystery: "Automático (Misterios del día)",
-    optJoyful: "Misterios Gozosos (Lun / Sáb)",
-    optSorrowful: "Misterios Dolorosos (Mar / Vie)",
-    optGlorious: "Misterios Gloriosos (Mié / Dom)",
-    optLuminous: "Misterios Luminosos (Jue)",
-    m1Label: "1er Misterio",
-    m2Label: "2do Misterio",
-    m3Label: "3er Misterio",
-    m4Label: "4to Misterio",
-    m5Label: "5to Misterio",
+    menuShortSub: "Un misterio · 10 Avemarías",
+    menuConfTitle: "Confesión",
+    menuConfSub: "Prepárate paso a paso",
+    menuTutTitle: "Cómo usarla",
+    menuTutSub: "Guía rápida",
+    todayLabel: "hoy",
+    backHome: "Inicio",
+    settings: "Ajustes",
+    textSize: "Tamaño de letra",
+    colorLabel: "Color litúrgico",
+    optAutoMystery: "Misterios del día",
+    optJoyful: "Gozosos (lun / sáb)",
+    optSorrowful: "Dolorosos (mar / vie)",
+    optGlorious: "Gloriosos (mié / dom)",
+    optLuminous: "Luminosos (jue)",
+    m1Label: "1.er misterio",
+    m2Label: "2.º misterio",
+    m3Label: "3.er misterio",
+    m4Label: "4.º misterio",
+    m5Label: "5.º misterio",
     viewMystery: "Ver misterio",
-    hideMystery: "Ocultar misterio",
+    hideMystery: "Ocultar",
     prevBead: "Anterior",
-    nextBead: "Siguiente cuenta",
+    nextBead: "Siguiente",
     restartRosary: "Reiniciar",
     prevShort: "← Atrás",
     resetShort: "Reiniciar",
-    themeAuto: "Automático (Calendario)",
-    themeWhite: "Blanco / Dorado Litúrgico",
-    themePurple: "Morado Litúrgico",
-    themeGreen: "Verde Litúrgico",
-    themeRed: "Rojo Litúrgico",
-    tabExam: "1. Examen de Conciencia",
-    tabRite: "2. Rito Guiado (Sacerdote / Yo)",
-    tabPsalm: "3. Acto de Contrición y Salmo 51",
+    themeAuto: "Automático (calendario)",
+    themeWhite: "Blanco y dorado",
+    themePurple: "Morado",
+    themeGreen: "Verde",
+    themeRed: "Rojo",
     speak: "Escuchar",
     stopSpeak: "Detener",
     fontSmaller: "Reducir texto",
     fontLarger: "Aumentar texto",
-    finishConfessionNote: "Tus respuestas del examen se guardan solo en este dispositivo. Cuando termines tu confesión, puedes borrarlas.",
-    finishConfession: "Terminé mi confesión: borrar mis respuestas",
-    finishConfessionDone: "Listo. Tus respuestas fueron borradas de este dispositivo.",
-    examNotice: "Instrucción clara: Todas las preguntas están formuladas sobre faltas u omisiones concretas. Responde «Sí» únicamente si reconoces haber cometido esa falta (se guardará de forma privada en tu dispositivo), o «No» si no aplica.",
-    clearExam: "Limpiar respuestas",
-    goToRite: "Ir al Rito →",
-    myMarkedListTitle: "Mi lista privada marcada en el Examen",
-    actContritionTitle: "Acto de Contrición",
-    psalm51Title: "Súplica Penitencial (Salmo 51)",
-    tutMainTitle: "Tutorial de Uso · Catholic EASM",
-    tutMainSubtitle: "Guía rápida para aprovechar todas las herramientas de oración y preparación sacramental.",
-    footerNote: "Santo Rosario y Guía de Confesión Católica · Oración y preparación sacramental.",
-    yesLabel: "Sí (Cometí esta falta)",
-    noLabel: "No",
-    fruitPrefix: "Fruto espiritual: ",
-    todayPrefix: "Hoy: ",
-    todayMysteriesPrefix: "Hoy corresponden los ",
-    begin5Cta: "Comenzar los ",
-    stepOf: "Paso {0} de {1}",
+    tutMainTitle: "Cómo usar Catholic EASM",
+    tutMainSubtitle: "Todo lo que necesitas saber en un minuto.",
+    footerNote: "Santo Rosario y Guía de Confesión Católica.",
+    fruitPrefix: "Fruto: ",
+    stepOf: "{0} de {1}",
     mysteryOf5: "Misterio {0} de 5",
-    singleMysteryBadge: "Rosario Corto · 1 Misterio",
-    introStage: "Inicio del Rosario",
-    closingStage: "Oraciones Finales",
-    decadeStage: "Decena · Cuenta {0} de 10",
-    decadeIntro: "Anuncio del Misterio y Padrenuestro",
-    decadeClose: "Gloria y Jaculatoria",
-    markedCountLabel: "Faltas marcadas para confesar: {0}",
-    noMarkedItems: "Aún no has marcado ninguna falta con «Sí» en el Examen de Conciencia. Puedes volver a la pestaña 1 si deseas repasar las preguntas."
+    singleMysteryBadge: "Rosario corto",
+    introStage: "Inicio",
+    closingStage: "Oraciones finales",
+    decadeStage: "Avemaría {0} de 10",
+    decadeIntro: "Padrenuestro",
+    decadeClose: "Gloria",
+    // Confesión
+    stepsLabel: "Pasos de la confesión",
+    stepPrepare: "Prepárate",
+    stepExam: "Examen",
+    stepRite: "Confesarme",
+    stepAfter: "Después",
+    prepTitle: "Jesús te espera con los brazos abiertos",
+    prepIntro: "En la Confesión, Jesús te perdona por medio del sacerdote y te devuelve la paz. No tengas miedo: el sacerdote nunca puede contar lo que le digas (Catecismo 1467).",
+    fiveStepsLabel: "Una buena confesión tiene 5 pasos:",
+    whoTitle: "¿Para quién es este examen?",
+    genderTitle: "Adaptar las preguntas (opcional)",
+    genderHint: "Así las preguntas hablan de ti en masculino o femenino.",
+    genderM: "Hombre",
+    genderF: "Mujer",
+    genderN: "Prefiero no decir",
+    startExam: "Comenzar examen →",
+    changeProfile: "Cambiar",
+    examHow: "Responde «Sí» solo si cometiste esa falta. Tus respuestas se guardan solo en este dispositivo. Si algo es grave, intenta recordar cuántas veces.",
+    examProgress: "{0} de {1} respondidas · {2} para confesar",
+    examContinue: "Continuar con {0} →",
+    examContinueNone: "Continuar →",
+    yesLabel: "Sí",
+    noLabel: "No",
+    clearExam: "Borrar respuestas",
+    riteHint: "Sigue estos pasos dentro del confesionario. Puedes llevar el teléfono en silencio o memorizar tu lista.",
+    roleMe: "Yo",
+    rolePriest: "Sacerdote",
+    roleInfo: "Indicación",
+    noMarkedItems: "No marcaste nada en el examen. Puedes volver al paso 2, o decir con tus palabras lo que recuerdes.",
+    forgottenSins: "Si olvidas algo, di: «Y de todos los pecados que no recuerdo».",
+    chooseContrition: "Elige una oración:",
+    goAfter: "Ya me confesé →",
+    afterTitle: "¡Dios te ha perdonado!",
+    afterText: "Cumple tu penitencia lo antes posible y dale gracias a Dios por su misericordia. Puedes rezar este salmo de arrepentimiento y confianza.",
+    psalm51Title: "Salmo 51 (50)",
+    finishConfessionNote: "Tus respuestas del examen se guardan solo en este dispositivo. Cuando termines tu confesión, puedes borrarlas.",
+    finishConfession: "Borrar mis respuestas",
+    finishConfessionDone: "Listo. Tus respuestas fueron borradas de este dispositivo."
   },
   en: {
-    heroAuthor: "BY: EZEQUIEL A. SOTO MONTAÑEZ",
-    heroSubtitle: "Professional Catholic guide for praying the Holy Rosary and preparing for the Sacrament of Reconciliation.",
-    saintEyebrow: "Saint of the Day · Roman Catholic Church",
-    saintPrayerLabel: "Prayer of the Day",
+    heroAuthor: "By Ezequiel A. Soto Montañez",
+    helloTitle: "What would you like to do today?",
+    saintEyebrow: "Saint of the day",
+    saintPrayerLabel: "Prayer of the day",
     menuFullTitle: "Complete Rosary",
-    menuFullDesc: "All 5 mysteries of the day with traditional opening prayers, fixed interactive beads, Salve, and Litany.",
     menuShortTitle: "Short Rosary",
-    menuShortDesc: "One mystery (10 Hail Marys) for brief moments, with free selection or the mystery of the day.",
-    menuShortCta: "Pray one mystery →",
-    menuConfTitle: "Confession Guide",
-    menuConfDesc: "Clear Examination of Conscience (Yes/No), Psalm 51, Act of Contrition, and Priest / Penitent rite.",
-    menuConfCta: "Prepare my confession →",
-    menuTutTitle: "User Tutorial",
-    menuTutDesc: "Learn how to navigate the fixed bead line, automatic daily mysteries, and tools.",
-    menuTutCta: "View step-by-step guide →",
-    backHome: "Back to Home",
-    optAutoMystery: "Automatic (Mysteries of the Day)",
-    optJoyful: "Joyful Mysteries (Mon / Sat)",
-    optSorrowful: "Sorrowful Mysteries (Tue / Fri)",
-    optGlorious: "Glorious Mysteries (Wed / Sun)",
-    optLuminous: "Luminous Mysteries (Thu)",
-    m1Label: "1st Mystery",
-    m2Label: "2nd Mystery",
-    m3Label: "3rd Mystery",
-    m4Label: "4th Mystery",
-    m5Label: "5th Mystery",
+    menuShortSub: "One mystery · 10 Hail Marys",
+    menuConfTitle: "Confession",
+    menuConfSub: "Get ready step by step",
+    menuTutTitle: "How to use it",
+    menuTutSub: "Quick guide",
+    todayLabel: "today",
+    backHome: "Home",
+    settings: "Settings",
+    textSize: "Text size",
+    colorLabel: "Liturgical color",
+    optAutoMystery: "Today's mysteries",
+    optJoyful: "Joyful (Mon / Sat)",
+    optSorrowful: "Sorrowful (Tue / Fri)",
+    optGlorious: "Glorious (Wed / Sun)",
+    optLuminous: "Luminous (Thu)",
+    m1Label: "1st mystery",
+    m2Label: "2nd mystery",
+    m3Label: "3rd mystery",
+    m4Label: "4th mystery",
+    m5Label: "5th mystery",
     viewMystery: "View mystery",
-    hideMystery: "Hide mystery",
+    hideMystery: "Hide",
     prevBead: "Previous",
-    nextBead: "Next bead",
+    nextBead: "Next",
     restartRosary: "Restart",
     prevShort: "← Back",
-    resetShort: "Reset",
-    themeAuto: "Automatic (Calendar)",
-    themeWhite: "Liturgical White / Gold",
-    themePurple: "Liturgical Purple",
-    themeGreen: "Liturgical Green",
-    themeRed: "Liturgical Red",
-    tabExam: "1. Examination of Conscience",
-    tabRite: "2. Guided Rite (Priest / Penitent)",
-    tabPsalm: "3. Act of Contrition & Psalm 51",
+    resetShort: "Restart",
+    themeAuto: "Automatic (calendar)",
+    themeWhite: "White and gold",
+    themePurple: "Purple",
+    themeGreen: "Green",
+    themeRed: "Red",
     speak: "Listen",
     stopSpeak: "Stop",
     fontSmaller: "Smaller text",
     fontLarger: "Larger text",
-    finishConfessionNote: "Your examination answers are stored only on this device. When you finish your confession, you can delete them.",
-    finishConfession: "I finished my confession: delete my answers",
-    finishConfessionDone: "Done. Your answers were deleted from this device.",
-    examNotice: "Clear instruction: Every question asks directly about a specific fault or omission. Select \"Yes\" only if you recognize committing that fault (saved privately on your device), or \"No\" if it does not apply.",
-    clearExam: "Clear answers",
-    goToRite: "Go to Rite →",
-    myMarkedListTitle: "My private list marked in the Examination",
-    actContritionTitle: "Act of Contrition",
-    psalm51Title: "Penitential Supplication (Psalm 51)",
-    tutMainTitle: "User Tutorial · Catholic EASM",
-    tutMainSubtitle: "Quick guide to using every prayer and sacramental preparation feature.",
-    footerNote: "Catholic Holy Rosary & Confession Guide · Prayer and sacramental preparation.",
-    yesLabel: "Yes (I committed this fault)",
-    noLabel: "No",
-    fruitPrefix: "Spiritual fruit: ",
-    todayPrefix: "Today: ",
-    todayMysteriesPrefix: "Today's mysteries: ",
-    begin5Cta: "Begin ",
-    stepOf: "Step {0} of {1}",
+    tutMainTitle: "How to use Catholic EASM",
+    tutMainSubtitle: "Everything you need to know in a minute.",
+    footerNote: "Holy Rosary & Catholic Confession Guide.",
+    fruitPrefix: "Fruit: ",
+    stepOf: "{0} of {1}",
     mysteryOf5: "Mystery {0} of 5",
-    singleMysteryBadge: "Short Rosary · 1 Mystery",
-    introStage: "Opening Prayers",
-    closingStage: "Closing Prayers",
-    decadeStage: "Decade · Bead {0} of 10",
-    decadeIntro: "Mystery Announcement & Our Father",
-    decadeClose: "Glory Be & Fatima Prayer",
-    markedCountLabel: "Faults marked for confession: {0}",
-    noMarkedItems: "You have not marked any items with \"Yes\" in the Examination yet. Return to Tab 1 if you wish to review the questions."
+    singleMysteryBadge: "Short Rosary",
+    introStage: "Opening",
+    closingStage: "Closing prayers",
+    decadeStage: "Hail Mary {0} of 10",
+    decadeIntro: "Our Father",
+    decadeClose: "Glory Be",
+    // Confession
+    stepsLabel: "Confession steps",
+    stepPrepare: "Get ready",
+    stepExam: "Examine",
+    stepRite: "Confess",
+    stepAfter: "After",
+    prepTitle: "Jesus is waiting for you with open arms",
+    prepIntro: "In Confession, Jesus forgives you through the priest and gives you back your peace. Don't be afraid: the priest can never reveal what you tell him (Catechism 1467).",
+    fiveStepsLabel: "A good confession has 5 steps:",
+    whoTitle: "Who is this examination for?",
+    genderTitle: "Adapt the questions (optional)",
+    genderHint: "This lets the questions speak to you as a man or a woman.",
+    genderM: "Man",
+    genderF: "Woman",
+    genderN: "Prefer not to say",
+    startExam: "Start examination →",
+    changeProfile: "Change",
+    examHow: "Answer \"Yes\" only if you committed that fault. Your answers are stored only on this device. If something is serious, try to remember how many times.",
+    examProgress: "{0} of {1} answered · {2} to confess",
+    examContinue: "Continue with {0} →",
+    examContinueNone: "Continue →",
+    yesLabel: "Yes",
+    noLabel: "No",
+    clearExam: "Clear answers",
+    riteHint: "Follow these steps in the confessional. You can bring your phone on silent or memorize your list.",
+    roleMe: "Me",
+    rolePriest: "Priest",
+    roleInfo: "Tip",
+    noMarkedItems: "You did not mark anything in the examination. You can go back to step 2, or say in your own words what you remember.",
+    forgottenSins: "If you forget something, say: \"And for all the sins I cannot remember.\"",
+    chooseContrition: "Choose a prayer:",
+    goAfter: "I've been to confession →",
+    afterTitle: "God has forgiven you!",
+    afterText: "Do your penance as soon as you can and thank God for His mercy. You can pray this psalm of sorrow and trust.",
+    psalm51Title: "Psalm 51 (50)",
+    finishConfessionNote: "Your examination answers are stored only on this device. When you finish your confession, you can delete them.",
+    finishConfession: "Delete my answers",
+    finishConfessionDone: "Done. Your answers were deleted from this device."
   }
 };
 
@@ -1165,195 +1203,6 @@ function getSaintAndLiturgyForDate(dateObj) {
 // =========================================================================
 // EXAMEN DE CONCIENCIA SIN CONTRADICCIONES (100% FORMULADO COMO FALTA CONCRETA)
 // =========================================================================
-const EXAM_DATA = [
-  {
-    cmd: { es: "1er Mandamiento · Amarás a Dios sobre todas las cosas", en: "1st Commandment · You shall love the Lord your God above all things" },
-    questions: [
-      {
-        id: "q1_1",
-        es: "¿He descuidado mi oración diaria o he vivido alejado de Dios por pereza o indiferencia?",
-        en: "Have I neglected my daily prayer or lived far from God out of laziness or indifference?"
-      },
-      {
-        id: "q1_2",
-        es: "¿He puesto el dinero, el éxito, la aprobación ajena o los placeres por encima de Dios en mi vida?",
-        en: "Have I placed money, success, human approval, or pleasures above God in my life?"
-      },
-      {
-        id: "q1_3",
-        es: "¿He participado en supersticiones, horóscopos, adivinación o prácticas contrarias a la fe católica?",
-        en: "Have I participated in superstitions, horoscopes, fortune-telling, or practices contrary to the Catholic faith?"
-      }
-    ]
-  },
-  {
-    cmd: { es: "2do Mandamiento · No tomarás el Nombre de Dios en vano", en: "2nd Commandment · You shall not take the Name of the Lord your God in vain" },
-    questions: [
-      {
-        id: "q2_1",
-        es: "¿He pronunciado el nombre de Dios, de Jesús, de la Virgen o de los santos con falta de respeto, ira o burla?",
-        en: "Have I spoken the name of God, Jesus, the Virgin Mary, or the saints with disrespect, anger, or mockery?"
-      },
-      {
-        id: "q2_2",
-        es: "¿He hecho juramentos falsos o promesas graves a Dios sin intención de cumplirlas?",
-        en: "Have I sworn false oaths or made serious promises to God without intending to keep them?"
-      }
-    ]
-  },
-  {
-    cmd: { es: "3er Mandamiento · Santificarás las fiestas", en: "3rd Commandment · Remember to keep holy the Lord's Day" },
-    questions: [
-      {
-        id: "q3_1",
-        es: "¿He faltado voluntariamente a la Santa Misa los domingos o días de precepto sin causa grave?",
-        en: "Have I deliberately missed Holy Mass on Sundays or holy days of obligation without a serious reason?"
-      },
-      {
-        id: "q3_2",
-        es: "¿Estuve voluntariamente distraído o irreverente durante la celebración de la Eucaristía?",
-        en: "Was I voluntarily distracted or irreverent during the celebration of the Eucharist?"
-      },
-      {
-        id: "q3_3",
-        es: "¿He recibido la Sagrada Comunión sabiendo que tenía un pecado mortal sin confesar?",
-        en: "Have I received Holy Communion while aware of having an unconfessed mortal sin?"
-      }
-    ]
-  },
-  {
-    cmd: { es: "4to Mandamiento · Honrarás a tu padre y a tu madre", en: "4th Commandment · Honor your father and your mother" },
-    questions: [
-      {
-        id: "q4_1",
-        es: "¿He desobedecido, faltado al respeto o tratado con impaciencia y dureza a mis padres o mayores?",
-        en: "Have I disobeyed, disrespected, or treated my parents or elders with impatience and harshness?"
-      },
-      {
-        id: "q4_2",
-        es: "¿He descuidado mis deberes familiares, escolares o laborales por irresponsabilidad?",
-        en: "Have I neglected my family, school, or work responsibilities out of irresponsibility?"
-      }
-    ]
-  },
-  {
-    cmd: { es: "5to Mandamiento · No matarás (Cuidado de la vida y la paz)", en: "5th Commandment · You shall not kill (Respect for life and peace)" },
-    questions: [
-      {
-        id: "q5_1",
-        es: "¿He guardado odio, rencor o deseos de venganza, negándome a perdonar a quien me ofendió?",
-        en: "Have I harbored hatred, resentment, or desire for revenge, refusing to forgive someone who offended me?"
-      },
-      {
-        id: "q5_2",
-        es: "¿He herido a otras personas con insultos, humillaciones, burlas crueles o violencia?",
-        en: "Have I harmed others through insults, humiliation, cruel mockery, or violence?"
-      },
-      {
-        id: "q5_3",
-        es: "¿He descuidado mi propia salud o integridad física mediante excesos o conductas imprudentes?",
-        en: "Have I harmed my own health or bodily well-being through excesses or reckless behavior?"
-      }
-    ]
-  },
-  {
-    cmd: { es: "6to y 9no Mandamientos · Pureza de corazón y castidad", en: "6th & 9th Commandments · Purity of heart and chastity" },
-    questions: [
-      {
-        id: "q6_1",
-        es: "¿He consentido voluntariamente pensamientos, miradas o deseos impuros?",
-        en: "Have I voluntarily consented to impure thoughts, looks, or desires?"
-      },
-      {
-        id: "q6_2",
-        es: "¿He consumido pornografía o realizado actos impuros conmigo mismo o con otras personas?",
-        en: "Have I viewed pornography or committed impure acts alone or with others?"
-      }
-    ]
-  },
-  {
-    cmd: { es: "7mo y 10mo Mandamientos · Justicia y desprendimiento", en: "7th & 10th Commandments · Justice and detachment" },
-    questions: [
-      {
-        id: "q7_1",
-        es: "¿He tomado, retenido o dañado injustamente bienes que pertenecen a otra persona?",
-        en: "Have I unjustly taken, kept, or damaged property belonging to someone else?"
-      },
-      {
-        id: "q7_2",
-        es: "¿He sentido envidia por los bienes o logros de los demás, o he sido egoísta con los necesitados?",
-        en: "Have I felt envy toward the possessions or achievements of others, or been selfish toward those in need?"
-      }
-    ]
-  },
-  {
-    cmd: { es: "8vo Mandamiento · No darás falso testimonio ni mentirás", en: "8th Commandment · You shall not bear false witness or lie" },
-    questions: [
-      {
-        id: "q8_1",
-        es: "¿He dicho mentiras para engañar a otros, evitar responsabilidades o quedar bien?",
-        en: "Have I told lies to deceive others, avoid responsibility, or make myself look better?"
-      },
-      {
-        id: "q8_2",
-        es: "¿He hablado mal de otras personas a sus espaldas (murmuración) o dañado su fama con calumnias?",
-        en: "Have I spoken ill of others behind their backs (gossip) or damaged their reputation with slander?"
-      }
-    ]
-  }
-];
-
-const RITE_STEPS = [
-  {
-    role: "penitent",
-    label: { es: "Yo (Penitente)", en: "Penitent (You)" },
-    text: {
-      es: "Al entrar al confesionario, haz la Señal de la Cruz y di:\n«Ave María Purísima.» (El sacerdote responde: «Sin pecado concebida»).\n«Bendígame, Padre, porque he pecado. Hace [indica el tiempo aproximado] que no me confieso.»",
-      en: "Upon entering the confessional, make the Sign of the Cross and say:\n\"Bless me, Father, for I have sinned. It has been [state approximate time] since my last confession.\""
-    }
-  },
-  {
-    role: "priest",
-    label: { es: "Sacerdote", en: "Priest" },
-    text: {
-      es: "El sacerdote te acoge en nombre de Cristo y te invita a confiar en la misericordia de Dios.",
-      en: "The priest welcomes you in the name of Christ and invites you to trust in God's mercy."
-    }
-  },
-  {
-    role: "penitent",
-    label: { es: "Yo (Confesión de los pecados)", en: "Penitent (Confession of sins)" },
-    text: {
-      es: "Confiesa con sencillez, sinceridad y claridad los pecados que recordaste en tu examen (puedes apoyarte en tu lista marcada arriba). Al terminar, di:\n«De todos estos pecados y de los que no recuerdo, pido perdón a Dios y penitencia a usted, Padre.»",
-      en: "Confess with simplicity, sincerity, and clarity the sins you recalled in your examination (you may refer to your marked list above). When finished, say:\n\"For these and all the sins of my past life, I ask pardon of God and penance and absolution from you, Father.\""
-    }
-  },
-  {
-    role: "priest",
-    label: { es: "Sacerdote (Consejo y Penitencia)", en: "Priest (Counsel & Penance)" },
-    text: {
-      es: "El sacerdote te ofrece un breve consejo espiritual, te asigna una penitencia (una oración o buena obra) y te pide rezar el Acto de Contrición.",
-      en: "The priest offers brief spiritual counsel, assigns a penance (a prayer or good work), and invites you to pray the Act of Contrition."
-    }
-  },
-  {
-    role: "penitent",
-    label: { es: "Yo (Acto de Contrición)", en: "Penitent (Act of Contrition)" },
-    text: {
-      es: "«Señor mío Jesucristo, Dios y Hombre verdadero, Creador, Padre y Redentor mío; por ser Vos quien sois, Bondad infinita, y porque os amo sobre todas las cosas, me pesa de todo corazón de haberos ofendido; también me pesa porque podéis castigarme con las penas del infierno. Ayudado de vuestra divina gracia, propongo firmemente nunca más pecar, confesarme y cumplir la penitencia que me fuere impuesta. Amén.»",
-      en: "\"O my God, I am heartily sorry for having offended Thee, and I detest all my sins because of Thy just punishments, but most of all because they offend Thee, my God, who art all good and deserving of all my love. I firmly resolve, with the help of Thy grace, to sin no more and to avoid the near occasions of sin. Amen.\""
-    }
-  },
-  {
-    role: "priest",
-    label: { es: "Sacerdote (Absolución)", en: "Priest (Absolution)" },
-    text: {
-      es: "«Dios, Padre misericordioso, que reconcilió consigo al mundo por la muerte y la resurrección de su Hijo y derramó el Espíritu Santo para la remisión de los pecados, te conceda, por el ministerio de la Iglesia, el perdón y la paz. Y yo te absuelvo de tus pecados en el nombre del Padre, y del Hijo, y del Espíritu Santo.»\n\nResponde: «Amén.»",
-      en: "\"God, the Father of mercies, through the death and resurrection of His Son has reconciled the world to Himself and sent the Holy Spirit among us for the forgiveness of sins; through the ministry of the Church may God give you pardon and peace, and I absolve you from your sins in the name of the Father, and of the Son, and of the Holy Spirit.\"\n\nRespond: \"Amen.\""
-    }
-  }
-];
-
 const PSALM_51_TEXT = {
   es: "Misericordia, Dios mío, por tu bondad;\npor tu inmensa compasión borra mi culpa;\nlava del todo mi delito,\nlimpia mi pecado.\n\nPues yo reconozco mi culpa,\ntengo siempre presente mi pecado:\ncontra Ti, contra Ti solo pequé,\ncometí la maldad que aborreces.\n\nOh Dios, crea en mí un corazón puro,\nrenuévame por dentro con espíritu firme;\nno me arrojes lejos de tu rostro,\nno me quites tu santo espíritu.\n\nDevuélveme la alegría de tu salvación,\nafiánzame con espíritu generoso.\nSeñor, ábreme los labios,\ny mi boca proclamará tu alabanza.",
   en: "Have mercy on me, O God, in your goodness;\nin the greatness of your compassion wipe out my offense.\nThoroughly wash me from my guilt\nand of my sin cleanse me.\n\nFor I acknowledge my offense,\nand my sin is before me always:\nagainst you only have I sinned,\nand done what is evil in your sight.\n\nA clean heart create for me, O God,\nand a steadfast spirit renew within me.\nCast me not out from your presence,\nand your Holy Spirit take not from me.\n\nGive me back the joy of your salvation,\nand a willing spirit sustain in me.\nO Lord, open my lips,\nand my mouth shall proclaim your praise."
@@ -1362,50 +1211,50 @@ const PSALM_51_TEXT = {
 const TUTORIAL_CARDS = [
   {
     num: "1",
-    title: { es: "Línea fija de cuentas del Rosario", en: "Fixed Rosary Bead Line" },
+    title: { es: "Reza el Rosario cuenta por cuenta", en: "Pray the Rosary bead by bead" },
     body: {
-      es: "En pantallas anchas (iPad o computadora), la línea vertical del Rosario queda fija a la izquierda mientras lees el misterio y la oración a la derecha. En celular vertical, la línea curva queda fija en la parte inferior con un botón circular central para avanzar sin mover la vista.",
-      en: "On wide screens (iPad or desktop), the vertical Rosary line stays fixed on the left while you read the mystery and prayer on the right. On mobile portrait screens, the curved line stays fixed at the bottom with a central circular button to advance effortlessly."
+      es: "Toca el botón redondo (o «Siguiente») para avanzar. También puedes tocar cualquier cuenta para saltar a ella. En el celular las cuentas quedan abajo; en tablet o computadora, a la izquierda.",
+      en: "Tap the round button (or \"Next\") to move forward. You can also tap any bead to jump to it. On phones the beads sit at the bottom; on tablets and computers, on the left."
     }
   },
   {
     num: "2",
-    title: { es: "Misterios automáticos según el día de la semana", en: "Automatic Daily Mysteries" },
+    title: { es: "Misterios del día automáticos", en: "Today's mysteries, automatically" },
     body: {
-      es: "Catholic EASM detecta automáticamente el día de la semana en tu dispositivo y asigna los misterios correspondientes (Lunes y Sábado: Gozosos; Martes y Viernes: Dolorosos; Miércoles y Domingo: Gloriosos; Jueves: Luminosos). También puedes cambiarlos manualmente desde el menú superior.",
-      en: "Catholic EASM automatically detects the day of the week on your device and loads the corresponding mysteries (Mon & Sat: Joyful; Tue & Fri: Sorrowful; Wed & Sun: Glorious; Thu: Luminous). You can also switch them manually from the top selector."
+      es: "La app elige los misterios según el día: lunes y sábado Gozosos, martes y viernes Dolorosos, miércoles y domingo Gloriosos, jueves Luminosos. Puedes cambiarlos arriba del Rosario.",
+      en: "The app picks the mysteries for each day: Monday and Saturday Joyful, Tuesday and Friday Sorrowful, Wednesday and Sunday Glorious, Thursday Luminous. You can change them above the Rosary."
     }
   },
   {
     num: "3",
-    title: { es: "Rosario Completo vs. Rosario Corto", en: "Complete Rosary vs. Short Rosary" },
+    title: { es: "Confesión en 4 pasos", en: "Confession in 4 steps" },
     body: {
-      es: "Usa «Rosario Completo» para rezar el inicio tradicional, los 5 misterios completos, la Salve y las Letanías. Usa «Rosario Corto» cuando dispongas de pocos minutos y desees rezar una sola decena (10 Avemarías) enfocada en un misterio.",
-      en: "Use \"Complete Rosary\" to pray the traditional opening prayers, all 5 mysteries, the Salve, and the Litany. Use \"Short Rosary\" when you have only a few minutes and wish to pray a single decade (10 Hail Marys) focused on one mystery."
+      es: "1) Elige para quién es el examen (niños, jóvenes, solteros, casados o cualquier persona). 2) Responde Sí o No. 3) En el confesionario, la app te muestra qué decir y tu lista. 4) Después, reza y borra tus respuestas.",
+      en: "1) Choose who the examination is for (children, young people, singles, married, or anyone). 2) Answer Yes or No. 3) In the confessional, the app shows what to say and your list. 4) Afterwards, pray and delete your answers."
     }
   },
   {
     num: "4",
-    title: { es: "Guía de Confesión privada y sin contradicciones", en: "Private, Clear Confession Guide" },
+    title: { es: "Tu privacidad", en: "Your privacy" },
     body: {
-      es: "En el Examen de Conciencia, cada pregunta consulta una falta concreta: marca «Sí» si deseas incluirla en tu lista privada (guardada solo en tu navegador) o «No» si no aplica. Luego pasa al Rito Guiado para seguir el diálogo paso a paso.",
-      en: "In the Examination of Conscience, each question asks about a concrete fault: select \"Yes\" to include it in your private list (stored solely in your browser) or \"No\" if it does not apply. Then switch to the Guided Rite to follow the dialogue step by step."
+      es: "Tus respuestas del examen nunca salen de tu teléfono. Puedes borrarlas cuando quieras desde el paso 2 o el paso 4.",
+      en: "Your examination answers never leave your phone. You can delete them anytime from step 2 or step 4."
     }
   },
   {
     num: "5",
-    title: { es: "Idioma ES / EN y Colores Litúrgicos", en: "ES / EN Language & Liturgical Colors" },
+    title: { es: "Escucha las oraciones", en: "Listen to the prayers" },
     body: {
-      es: "En la barra superior puedes alternar en cualquier momento entre Español (ES) e Inglés (EN), ajustar el tamaño de letra (A− / A+) y elegir entre Blanco/Dorado Litúrgico, Morado, Verde, Rojo o modo Automático.",
-      en: "In the top bar you can switch anytime between Spanish (ES) and English (EN), adjust font size (A− / A+), and choose between Liturgical White/Gold, Purple, Green, Red, or Automatic mode."
+      es: "Toca «Escuchar» para que el teléfono lea la oración en voz alta. Vuelve a tocarlo para detenerla.",
+      en: "Tap \"Listen\" and your phone reads the prayer aloud. Tap it again to stop."
     }
   },
   {
     num: "6",
-    title: { es: "Santo del Día y Oración Romana en el Inicio", en: "Saint of the Day & Roman Prayer on Home" },
+    title: { es: "Idioma, letra y colores", en: "Language, text size, and colors" },
     body: {
-      es: "Cada vez que abres Catholic EASM, la pantalla principal anuncia la celebración o santo del día según el Calendario Romano junto con su oración propia.",
-      en: "Every time you open Catholic EASM, the home screen announces the feast or saint of the day according to the Roman Calendar along with its prayer."
+      es: "Arriba a la derecha cambia entre Español e Inglés. El botón de ajustes permite agrandar la letra y elegir el color litúrgico (o dejarlo automático según el calendario de la Iglesia).",
+      en: "At the top right, switch between Spanish and English. The settings button lets you enlarge the text and choose the liturgical color (or keep it automatic with the Church calendar)."
     }
   }
 ];
@@ -1424,7 +1273,10 @@ const state = {
   mysteryPanelOpen: false,
   currentStepIndex: 0,
   steps: [],
-  confTab: "exam",
+  confStep: "prepare", // "prepare" | "exam" | "rite" | "after"
+  confProfile: localStorage.getItem("ceasm_conf_profile") || "general",
+  confGender: localStorage.getItem("ceasm_conf_gender") || "n", // "m" | "f" | "n"
+  contritionId: null,
   examAnswers: JSON.parse(localStorage.getItem("ceasm_exam_answers") || "{}")
 };
 
@@ -1460,29 +1312,11 @@ function applyTheme() {
     btn.classList.toggle("active", btn.getAttribute("data-theme-val") === state.themeMode);
   });
 
-  const themeNames = {
-    es: {
-      white: "Blanco / Dorado Litúrgico",
-      purple: "Morado Litúrgico",
-      green: "Verde Litúrgico",
-      red: "Rojo Litúrgico"
-    },
-    en: {
-      white: "Liturgical White / Gold",
-      purple: "Liturgical Purple",
-      green: "Liturgical Green",
-      red: "Liturgical Red"
-    }
-  };
-
   const liturgy = getSaintAndLiturgyForDate(getTodayDate());
   const labelEl = document.getElementById("hero-liturgy-banner");
-  if (labelEl) {
-    const suffix = state.themeMode === "auto"
-      ? ` (${liturgy.season[state.lang]})`
-      : "";
-    labelEl.textContent = themeNames[state.lang][resolved] + suffix;
-  }
+  if (labelEl) labelEl.textContent = liturgy.season[state.lang];
+  const seasonColors = { white: "#E8D9A8", purple: "#8B5CC4", green: "#3F9D6B", red: "#C2414F" };
+  document.documentElement.style.setProperty("--season-color", seasonColors[liturgy.autoColor] || seasonColors.white);
 }
 
 function setTheme(mode) {
@@ -1490,6 +1324,11 @@ function setTheme(mode) {
   localStorage.setItem("ceasm_theme", mode);
   applyTheme();
   document.getElementById("theme-popover").classList.remove("open");
+}
+
+function updateFontSizeLabel() {
+  const el = document.getElementById("font-size-value");
+  if (el) el.textContent = `${Math.round(state.fontScale * 100)}%`;
 }
 
 function toggleThemePopover() {
@@ -1561,6 +1400,7 @@ function changeFontSize(delta) {
   state.fontScale = Math.min(1.6, Math.max(0.84, +(state.fontScale + delta).toFixed(2)));
   localStorage.setItem("ceasm_font_scale", String(state.fontScale));
   document.documentElement.style.setProperty("--font-scale", String(state.fontScale));
+  updateFontSizeLabel();
 }
 
 // =========================================================================
@@ -1746,50 +1586,179 @@ function renderRosary() {
     desktopContainer.appendChild(btn);
   });
 
-  // 2. Mobile Curved Arch Line (Boceto 2: Q 200 4 384 40)
-  const mobileLayer = document.getElementById("mobile-beads-layer");
-  mobileLayer.innerHTML = "";
+  // 2. Linea curva del celular: cuentas repartidas por igual sobre el arco
+  renderMobileArch(groupSteps);
+}
+
+// Curva del celular en unidades del viewBox (400 x 100) del SVG
+const ARCH_P0 = { x: 16, y: 80 }, ARCH_P1 = { x: 200, y: -36 }, ARCH_P2 = { x: 384, y: 80 };
+
+// Ajusta los extremos de la curva para que las cuentas grandes no se corten en los bordes
+function setArchEnds(padUnits) {
+  ARCH_P0.x = padUnits;
+  ARCH_P2.x = 400 - padUnits;
+  const path = document.querySelector(".arch-svg path");
+  if (path) path.setAttribute("d", `M ${ARCH_P0.x} 80 Q 200 -36 ${ARCH_P2.x} 80`);
+}
+
+function archPoint(u) {
+  const a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, c = u * u;
+  return {
+    x: a * ARCH_P0.x + b * ARCH_P1.x + c * ARCH_P2.x,
+    y: a * ARCH_P0.y + b * ARCH_P1.y + c * ARCH_P2.y
+  };
+}
+
+function renderMobileArch(groupSteps) {
+  const layer = document.getElementById("mobile-beads-layer");
+  const wrap = document.getElementById("mobile-arch-container");
+  layer.innerHTML = "";
+  const W = wrap.clientWidth || 360;
+  const H = wrap.clientHeight || 80;
+  const sx = W / 400, sy = H / 100;
   const count = groupSteps.length;
+
+  // Primera estimación del tamaño para dejar margen en los extremos
+  const roughPitch = (W * 0.95) / Math.max(1, count - 1);
+  const roughMajor = Math.min(52, Math.max(22, Math.floor(roughPitch * 0.92)) + 6);
+  setArchEnds(Math.max(16, (roughMajor / 2 + 6) / sx));
+
+  // Longitud del arco en pixeles para repartir las cuentas a la misma distancia
+  const samples = 200;
+  const pts = [], lens = [0];
+  for (let i = 0; i <= samples; i++) pts.push(archPoint(i / samples));
+  for (let i = 1; i <= samples; i++) {
+    const dx = (pts[i].x - pts[i - 1].x) * sx, dy = (pts[i].y - pts[i - 1].y) * sy;
+    lens.push(lens[i - 1] + Math.hypot(dx, dy));
+  }
+  const total = lens[samples];
+  const pitch = count > 1 ? total / (count - 1) : total;
+
+  // Cuentas tan grandes como permita el espacio (máximo 46px)
+  const size = Math.max(22, Math.min(46, Math.floor(pitch * 0.92)));
+  const majorSize = Math.min(size + 6, Math.floor(pitch * 1.02), 52);
+  wrap.style.setProperty("--m-bead-size", `${size}px`);
+  wrap.style.setProperty("--m-bead-major", `${Math.max(size, majorSize)}px`);
+
+  let j = 0;
   groupSteps.forEach((gs, i) => {
+    const target = count === 1 ? total / 2 : (i / (count - 1)) * total;
+    while (j < samples && lens[j + 1] < target) j++;
+    const pt = pts[Math.min(j + 1, samples)];
     const globalIdx = state.steps.indexOf(gs);
-    const u = count === 1 ? 0.5 : i / (count - 1);
-    // Curva cuadratica Bezier coincidente con el SVG path: P0=(16,40), P1=(200,4), P2=(384,40)
-    const x = (1 - u) * (1 - u) * 16 + 2 * (1 - u) * u * 200 + u * u * 384;
-    const y = (1 - u) * (1 - u) * 40 + 2 * (1 - u) * u * 4 + u * u * 40;
-    const leftPct = (x / 400) * 100;
-    const topPct = (y / 46) * 100;
 
     const btn = document.createElement("button");
     btn.className = "m-bead" + (gs.isMajor ? " major" : "");
     if (globalIdx < state.currentStepIndex) btn.classList.add("done");
     if (globalIdx === state.currentStepIndex) btn.classList.add("active");
-    btn.style.left = `${leftPct}%`;
-    btn.style.top = `${topPct}%`;
+    btn.style.left = `${(pt.x / 400) * 100}%`;
+    btn.style.top = `${(pt.y / 100) * 100}%`;
     btn.textContent = gs.beadLabel;
+    btn.setAttribute("aria-label", PRAYERS[gs.prayerKey].title[state.lang]);
     btn.onclick = () => jumpToGroupBead(gs.group, gs.beadIdx);
-    mobileLayer.appendChild(btn);
+    layer.appendChild(btn);
   });
 }
 
+// Recalcula las cuentas al girar el teléfono o cambiar el tamaño de la ventana
+window.addEventListener("resize", () => {
+  if (state.view === "rosary" && state.steps.length) {
+    const step = state.steps[state.currentStepIndex];
+    renderMobileArch(state.steps.filter(s => s.group === step.group));
+  }
+});
+
 // =========================================================================
-// GUIA DE CONFESION (SIN CONTRADICCIONES)
+// GUIA DE CONFESION EN 4 PASOS (datos en confession-data.js)
 // =========================================================================
-function switchConfessionTab(tab) {
-  stopSpeaking();
-  state.confTab = tab;
-  ["exam", "rite", "psalm"].forEach(tKey => {
-    const tabBtn = document.getElementById(`tab-${tKey}`);
-    tabBtn.classList.toggle("active", tKey === tab);
-    tabBtn.setAttribute("aria-selected", String(tKey === tab));
-    document.getElementById(`conf-panel-${tKey}`).style.display = tKey === tab ? "block" : "none";
+const CONF_QUESTION_MAP = {};
+CONF_QUESTIONS.forEach(([id, es, en, opts]) => {
+  CONF_QUESTION_MAP[id] = { id, es, en, opts: opts || {} };
+});
+
+// Aplica el género elegido a los textos con {masc|fem} o {masc|fem|neutro}
+function genderText(str) {
+  const g = state.confGender;
+  return str.replace(/\{([^{}|]*)\|([^{}|]*)(?:\|([^{}|]*))?\}/g, (_, m, f, n) => {
+    if (g === "m") return m;
+    if (g === "f") return f;
+    return n !== undefined ? n : `${m}/${f}`;
   });
-  if (tab === "rite") renderRiteDialogue();
+}
+
+// Convierte la pregunta en una frase para decir en la confesión
+function confessPhrase(q) {
+  let text = genderText(q[state.lang]).trim();
+  if (state.lang === "es") {
+    text = text.replace(/^¿/, "").replace(/\?$/, "");
+  } else {
+    text = text.replace(/^Have I /, "I have ").replace(/\?$/, "");
+  }
+  return text.charAt(0).toUpperCase() + text.slice(1) + ".";
+}
+
+function getConfProfile() {
+  return CONF_PROFILES.find(p => p.id === state.confProfile) || CONF_PROFILES[0];
+}
+
+// Preguntas visibles del perfil actual (según el género elegido)
+function getProfileSections() {
+  const g = state.confGender || "n";
+  return getConfProfile().sections.map(([key, ids]) => ({
+    key,
+    questions: ids.map(id => CONF_QUESTION_MAP[id])
+      .filter(q => q && (!q.opts.only || q.opts.only === g))
+  }));
+}
+
+function getMarkedQuestions() {
+  const seen = new Set();
+  const marked = [];
+  getProfileSections().forEach(sec => sec.questions.forEach(q => {
+    if (state.examAnswers[q.id] === "yes" && !seen.has(q.id)) {
+      seen.add(q.id);
+      marked.push(q);
+    }
+  }));
+  return marked;
+}
+
+function saveExamAnswers() {
+  localStorage.setItem("ceasm_exam_answers", JSON.stringify(state.examAnswers));
+}
+
+function confGoStep(step) {
+  stopSpeaking();
+  state.confStep = step;
+  renderConfession();
+  const top = document.querySelector(".conf-stepper");
+  if (top) window.scrollTo({ top: Math.max(0, top.getBoundingClientRect().top + window.scrollY - 90), behavior: "smooth" });
+}
+
+function confSetProfile(id) {
+  state.confProfile = id;
+  localStorage.setItem("ceasm_conf_profile", id);
+  renderConfPrepare();
+}
+
+function confSetGender(g) {
+  state.confGender = g;
+  localStorage.setItem("ceasm_conf_gender", g);
+  renderConfPrepare();
+}
+
+function confSetContrition(id) {
+  state.contritionId = id;
+  renderRiteDialogue();
 }
 
 function answerExamQuestion(qId, val) {
-  state.examAnswers[qId] = val;
-  localStorage.setItem("ceasm_exam_answers", JSON.stringify(state.examAnswers));
-  renderExamQuestions();
+  // Tocar otra vez la misma respuesta la quita
+  if (state.examAnswers[qId] === val) delete state.examAnswers[qId];
+  else state.examAnswers[qId] = val;
+  saveExamAnswers();
+  updateExamQuestion(qId);
+  updateExamProgress();
 }
 
 function clearExamAnswers() {
@@ -1801,111 +1770,263 @@ function clearExamAnswers() {
 // Borra las respuestas del examen al terminar la confesión
 function finishConfession() {
   clearExamAnswers();
-  renderRiteDialogue();
   const status = document.getElementById("finish-confession-status");
   if (status) status.textContent = UI_STRINGS[state.lang].finishConfessionDone;
 }
 
+function renderConfession() {
+  const order = ["prepare", "exam", "rite", "after"];
+  order.forEach((key, idx) => {
+    const btn = document.getElementById(`conf-step-btn-${key}`);
+    const current = key === state.confStep;
+    btn.classList.toggle("active", current);
+    btn.classList.toggle("done", idx < order.indexOf(state.confStep));
+    if (current) btn.setAttribute("aria-current", "step");
+    else btn.removeAttribute("aria-current");
+    document.getElementById(`conf-panel-${key}`).hidden = !current;
+  });
+  if (state.confStep === "prepare") renderConfPrepare();
+  if (state.confStep === "exam") renderExamQuestions();
+  if (state.confStep === "rite") renderRiteDialogue();
+  if (state.confStep === "after") renderConfAfter();
+}
+
+function renderConfPrepare() {
+  const lang = state.lang;
+  const steps = document.getElementById("conf-five-steps");
+  steps.innerHTML = "";
+  CONF_FIVE_STEPS.forEach(s => {
+    const li = document.createElement("li");
+    li.textContent = s[lang];
+    steps.appendChild(li);
+  });
+
+  const grid = document.getElementById("conf-profile-grid");
+  grid.innerHTML = "";
+  CONF_PROFILES.forEach(p => {
+    const btn = document.createElement("button");
+    const selected = p.id === getConfProfile().id;
+    btn.className = "profile-card" + (selected ? " selected" : "");
+    btn.setAttribute("role", "radio");
+    btn.setAttribute("aria-checked", String(selected));
+    btn.setAttribute("data-action", "confSetProfile");
+    btn.setAttribute("data-arg", p.id);
+    const title = document.createElement("span");
+    title.className = "profile-title";
+    title.textContent = p.title[lang];
+    const desc = document.createElement("span");
+    desc.className = "profile-desc";
+    desc.textContent = p.desc[lang];
+    btn.append(title, desc);
+    grid.appendChild(btn);
+  });
+
+  document.querySelectorAll("#conf-gender-group .seg-btn").forEach(btn => {
+    const selected = btn.getAttribute("data-arg") === (state.confGender || "n");
+    btn.classList.toggle("selected", selected);
+    btn.setAttribute("role", "radio");
+    btn.setAttribute("aria-checked", String(selected));
+  });
+}
+
 function renderExamQuestions() {
   const t = UI_STRINGS[state.lang];
+  document.getElementById("exam-profile-chip").textContent = getConfProfile().title[state.lang];
   const container = document.getElementById("exam-questions-container");
   container.innerHTML = "";
 
-  let yesCount = 0;
-  Object.values(state.examAnswers).forEach(v => { if (v === "yes") yesCount++; });
-  document.getElementById("exam-selected-count").textContent = t.markedCountLabel.replace("{0}", String(yesCount));
+  getProfileSections().forEach((sec, secIdx) => {
+    const group = document.createElement("details");
+    group.className = "exam-section";
+    if (secIdx === 0) group.open = true;
 
-  EXAM_DATA.forEach(group => {
-    const card = document.createElement("div");
-    card.className = "commandment-group";
+    const summary = document.createElement("summary");
+    const title = document.createElement("span");
+    title.className = "exam-section-title";
+    title.textContent = genderText(CONF_SECTIONS[sec.key][state.lang]);
+    const count = document.createElement("span");
+    count.className = "exam-section-count";
+    count.setAttribute("data-section", sec.key);
+    summary.append(title, count);
+    group.appendChild(summary);
 
-    const title = document.createElement("div");
-    title.className = "commandment-title";
-    title.textContent = group.cmd[state.lang];
-    card.appendChild(title);
-
-    group.questions.forEach(q => {
+    sec.questions.forEach(q => {
       const item = document.createElement("div");
       item.className = "exam-item";
+      item.id = `exam-item-${q.id}`;
 
-      const qText = document.createElement("div");
+      const qText = document.createElement("p");
       qText.className = "exam-q";
-      qText.textContent = q[state.lang];
+      qText.textContent = genderText(q[state.lang]);
       item.appendChild(qText);
+
+      if (q.opts.note) {
+        const note = document.createElement("p");
+        note.className = "exam-note";
+        note.textContent = genderText(q.opts.note[state.lang]);
+        item.appendChild(note);
+      }
 
       const row = document.createElement("div");
       row.className = "yn-row";
-
-      const yesBtn = document.createElement("button");
-      yesBtn.className = "yn-btn" + (state.examAnswers[q.id] === "yes" ? " selected-yes" : "");
-      yesBtn.textContent = t.yesLabel;
-      yesBtn.onclick = () => answerExamQuestion(q.id, "yes");
-
-      const noBtn = document.createElement("button");
-      noBtn.className = "yn-btn" + (state.examAnswers[q.id] === "no" ? " selected-no" : "");
-      noBtn.textContent = t.noLabel;
-      noBtn.onclick = () => answerExamQuestion(q.id, "no");
-
-      row.appendChild(yesBtn);
-      row.appendChild(noBtn);
+      [["yes", t.yesLabel], ["no", t.noLabel]].forEach(([val, label]) => {
+        const b = document.createElement("button");
+        b.className = `yn-btn yn-${val}`;
+        b.textContent = label;
+        b.setAttribute("data-action", "answerExamQuestion");
+        b.setAttribute("data-arg", `${q.id}:${val}`);
+        row.appendChild(b);
+      });
       item.appendChild(row);
-      card.appendChild(item);
+      group.appendChild(item);
+      updateExamQuestion(q.id, item);
     });
 
-    container.appendChild(card);
+    container.appendChild(group);
   });
+  updateExamProgress();
+}
+
+function updateExamQuestion(qId, itemEl) {
+  const item = itemEl || document.getElementById(`exam-item-${qId}`);
+  if (!item) return;
+  const val = state.examAnswers[qId];
+  item.classList.toggle("answered-yes", val === "yes");
+  item.classList.toggle("answered-no", val === "no");
+  item.querySelectorAll(".yn-btn").forEach(b => {
+    const isYes = b.classList.contains("yn-yes");
+    const pressed = (isYes && val === "yes") || (!isYes && val === "no");
+    b.classList.toggle("selected", pressed);
+    b.setAttribute("aria-pressed", String(pressed));
+  });
+}
+
+function updateExamProgress() {
+  const t = UI_STRINGS[state.lang];
+  const sections = getProfileSections();
+  let total = 0, answered = 0;
+  sections.forEach(sec => {
+    let secYes = 0;
+    sec.questions.forEach(q => {
+      total++;
+      if (state.examAnswers[q.id]) answered++;
+      if (state.examAnswers[q.id] === "yes") secYes++;
+    });
+    const badge = document.querySelector(`.exam-section-count[data-section="${sec.key}"]`);
+    if (badge) {
+      badge.textContent = secYes > 0 ? String(secYes) : `${sec.questions.length}`;
+      badge.classList.toggle("has-yes", secYes > 0);
+    }
+  });
+  const marked = getMarkedQuestions().length;
+  document.getElementById("exam-progress-text").textContent = t.examProgress
+    .replace("{0}", String(answered)).replace("{1}", String(total)).replace("{2}", String(marked));
+  document.getElementById("exam-progress-bar").style.width = total ? `${Math.round(answered / total * 100)}%` : "0";
+  document.getElementById("exam-continue-btn").textContent = marked
+    ? t.examContinue.replace("{0}", String(marked))
+    : t.examContinueNone;
 }
 
 function renderRiteDialogue() {
   const t = UI_STRINGS[state.lang];
-  const markedList = document.getElementById("marked-sins-list");
-  const markedQuestions = [];
+  const container = document.getElementById("rite-dialogue-container");
+  container.innerHTML = "";
+  const roleLabel = { me: t.roleMe, priest: t.rolePriest, info: t.roleInfo };
 
-  EXAM_DATA.forEach(g => {
-    g.questions.forEach(q => {
-      if (state.examAnswers[q.id] === "yes") {
-        markedQuestions.push(q[state.lang]);
-      }
-    });
-  });
+  CONF_RITE.forEach(step => {
+    const li = document.createElement("li");
+    li.className = `rite-step rite-${step.role}`;
 
-  if (markedQuestions.length === 0) {
-    markedList.textContent = t.noMarkedItems;
-  } else {
-    const ul = document.createElement("ul");
-    ul.style.paddingLeft = "1.2rem";
-    markedQuestions.forEach(txt => {
-      const li = document.createElement("li");
-      li.style.marginBottom = "0.35rem";
-      li.textContent = txt;
-      ul.appendChild(li);
-    });
-    markedList.innerHTML = "";
-    markedList.appendChild(ul);
-  }
-
-  const riteContainer = document.getElementById("rite-dialogue-container");
-  riteContainer.innerHTML = "";
-  RITE_STEPS.forEach(step => {
-    const box = document.createElement("div");
-    box.className = "dialogue-step";
-
-    const badge = document.createElement("span");
-    badge.className = "speaker-tag " + (step.role === "priest" ? "speaker-priest" : "speaker-penitent");
-    badge.textContent = step.label[state.lang];
-    box.appendChild(badge);
+    const tag = document.createElement("span");
+    tag.className = "rite-role";
+    tag.textContent = roleLabel[step.role];
+    li.appendChild(tag);
 
     const body = document.createElement("p");
-    body.style.whiteSpace = "pre-line";
-    body.style.fontSize = "0.95rem";
-    body.textContent = step.text[state.lang];
-    box.appendChild(body);
+    body.className = "rite-text";
+    body.textContent = genderText(step.text[state.lang]);
+    li.appendChild(body);
 
-    riteContainer.appendChild(box);
+    if (step.special === "sins") {
+      const marked = getMarkedQuestions();
+      const box = document.createElement("div");
+      box.className = "sins-box";
+      if (marked.length === 0) {
+        const p = document.createElement("p");
+        p.className = "sins-empty";
+        p.textContent = t.noMarkedItems;
+        box.appendChild(p);
+      } else {
+        const ul = document.createElement("ul");
+        marked.forEach(q => {
+          const liSin = document.createElement("li");
+          liSin.textContent = confessPhrase(q);
+          ul.appendChild(liSin);
+        });
+        box.appendChild(ul);
+      }
+      const tip = document.createElement("p");
+      tip.className = "sins-tip";
+      tip.textContent = t.forgottenSins;
+      box.appendChild(tip);
+      li.appendChild(box);
+    }
+
+    if (step.special === "contrition") {
+      const prayers = CONTRITION_PRAYERS[state.lang];
+      const current = prayers.find(p => p.id === state.contritionId) || prayers[0];
+      const label = document.createElement("p");
+      label.className = "choose-label";
+      label.textContent = t.chooseContrition;
+      li.appendChild(label);
+      const chips = document.createElement("div");
+      chips.className = "chip-row";
+      prayers.forEach(p => {
+        const c = document.createElement("button");
+        c.className = "chip-btn" + (p.id === current.id ? " selected" : "");
+        c.textContent = p.title;
+        c.setAttribute("aria-pressed", String(p.id === current.id));
+        c.setAttribute("data-action", "confSetContrition");
+        c.setAttribute("data-arg", p.id);
+        chips.appendChild(c);
+      });
+      li.appendChild(chips);
+      const prayer = document.createElement("p");
+      prayer.className = "prayer-body contrition-text";
+      prayer.id = "contrition-text";
+      prayer.textContent = genderText(current.text);
+      li.appendChild(prayer);
+      const speakRow = document.createElement("div");
+      speakRow.className = "speak-row";
+      speakRow.appendChild(makeSpeakButton("contrition-text"));
+      li.appendChild(speakRow);
+    }
+
+    if (step.after) {
+      const after = document.createElement("p");
+      after.className = "rite-text";
+      after.textContent = genderText(step.after[state.lang]);
+      li.appendChild(after);
+    }
+
+    container.appendChild(li);
   });
+}
 
-  document.getElementById("act-contrition-text").textContent = RITE_STEPS[4].text[state.lang];
+function renderConfAfter() {
   document.getElementById("psalm-51-text").textContent = PSALM_51_TEXT[state.lang];
+}
+
+// Crea un botón "Escuchar" igual al del HTML
+function makeSpeakButton(targetIds) {
+  const tpl = document.querySelector(".speak-btn");
+  const btn = tpl.cloneNode(true);
+  btn.classList.remove("speaking");
+  btn.setAttribute("data-speak", targetIds);
+  btn.setAttribute("aria-pressed", "false");
+  btn.hidden = !("speechSynthesis" in window);
+  btn.querySelector(".speak-label").textContent = UI_STRINGS[state.lang].speak;
+  return btn;
 }
 
 // =========================================================================
@@ -1955,12 +2076,14 @@ function updateAllTexts() {
   const dayNum = now.getDate();
 
   // Dia de la semana y Misterios del dia
-  document.getElementById("header-day-text").textContent = t.todayPrefix + dayName;
+  document.getElementById("header-day-text").textContent = state.lang === "es"
+    ? `${dayName}, ${dayNum} de ${monthName.toLowerCase()}`
+    : `${dayName}, ${monthName} ${dayNum}`;
 
   const autoMKey = getAutoMysteryKey();
   const autoMName = MYSTERIES[autoMKey].name[state.lang];
-  document.getElementById("hero-mystery-banner").textContent = t.todayMysteriesPrefix + autoMName;
-  document.getElementById("menu-full-cta").textContent = `${t.begin5Cta}${autoMName} →`;
+  document.getElementById("hero-mystery-banner").textContent = autoMName;
+  document.getElementById("menu-full-cta").textContent = `${autoMName} · ${t.todayLabel}`;
 
   // Santo del dia y su oracion
   const saintInfo = getSaintAndLiturgyForDate(now);
@@ -1986,8 +2109,7 @@ function updateAllTexts() {
 
   applyTheme();
   renderRosary();
-  renderExamQuestions();
-  renderRiteDialogue();
+  renderConfession();
   renderTutorial();
 }
 
@@ -2003,6 +2125,14 @@ function navigateTo(viewName) {
 // Inicializacion
 (function init() {
   document.documentElement.style.setProperty("--font-scale", String(state.fontScale));
+  updateFontSizeLabel();
+
+  // Quita respuestas guardadas de versiones anteriores del examen
+  Object.keys(state.examAnswers).forEach(id => {
+    if (!CONF_QUESTION_MAP[id]) delete state.examAnswers[id];
+  });
+  saveExamAnswers();
+
   buildRosarySteps();
   setLanguage(state.lang);
 
@@ -2011,6 +2141,53 @@ function navigateTo(viewName) {
     document.querySelectorAll(".speak-btn").forEach(b => { b.hidden = true; });
   }
 })();
+
+// =========================================================================
+// EVENTOS DE LA INTERFAZ (sin onclick en el HTML)
+// Cada botón indica su acción con data-action y, si hace falta, data-arg.
+// =========================================================================
+const UI_ACTIONS = {
+  navigateTo: (arg) => navigateTo(arg),
+  startRosary: (arg) => startRosary(arg),
+  setLanguage: (arg) => setLanguage(arg),
+  setTheme: (arg) => setTheme(arg),
+  changeFontSize: (arg) => changeFontSize(parseFloat(arg)),
+  toggleThemePopover: () => toggleThemePopover(),
+  toggleMysteryPanel: () => toggleMysteryPanel(),
+  toggleSpeak: (_arg, el) => toggleSpeak(el),
+  nextBead: () => nextBead(),
+  prevBead: () => prevBead(),
+  resetRosary: () => resetRosary(),
+  confGoStep: (arg) => confGoStep(arg),
+  confSetProfile: (arg) => confSetProfile(arg),
+  confSetGender: (arg) => confSetGender(arg),
+  confSetContrition: (arg) => confSetContrition(arg),
+  answerExamQuestion: (arg) => {
+    const [id, val] = arg.split(":");
+    answerExamQuestion(id, val);
+  },
+  clearExamAnswers: () => clearExamAnswers(),
+  finishConfession: () => finishConfession()
+};
+
+const UI_CHANGE_ACTIONS = {
+  changeMysterySet: (value) => changeMysterySet(value),
+  changeShortMysteryNum: (value) => changeShortMysteryNum(value)
+};
+
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-action]");
+  if (!el) return;
+  const action = UI_ACTIONS[el.getAttribute("data-action")];
+  if (action) action(el.getAttribute("data-arg"), el);
+});
+
+document.addEventListener("change", (e) => {
+  const el = e.target.closest("[data-change]");
+  if (!el) return;
+  const action = UI_CHANGE_ACTIONS[el.getAttribute("data-change")];
+  if (action) action(el.value, el);
+});
 
 // Funcionamiento sin conexión (solo cuando se sirve por http/https)
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
