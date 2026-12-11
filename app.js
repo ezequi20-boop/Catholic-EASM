@@ -47,7 +47,7 @@ const UI_STRINGS = {
     fontLarger: "Aumentar texto",
     tutMainTitle: "Cómo usar Catholic EASM",
     tutMainSubtitle: "Todo lo que necesitas saber en un minuto.",
-    footerNote: "Santo Rosario y Guía de Confesión Católica.",
+    footerNote: "Santo Rosario y Guía de Confesión Católica",
     fruitPrefix: "Fruto: ",
     stepOf: "{0} de {1}",
     mysteryOf5: "Misterio {0} de 5",
@@ -94,7 +94,72 @@ const UI_STRINGS = {
     psalm51Title: "Salmo 51 (50)",
     finishConfessionNote: "Tus respuestas del examen se guardan solo en este dispositivo. Cuando termines tu confesión, puedes borrarlas.",
     finishConfession: "Borrar mis respuestas",
-    finishConfessionDone: "Listo. Tus respuestas fueron borradas de este dispositivo."
+    finishConfessionDone: "Listo. Tus respuestas fueron borradas de este dispositivo.",
+    // Apariencia y accesibilidad
+    appearanceLabel: "Apariencia",
+    appearanceSystem: "Dispositivo",
+    appearanceLight: "Claro",
+    appearanceDark: "Oscuro",
+    motionLabel: "Animaciones",
+    reduceMotion: "Reducir animaciones",
+    close: "Cerrar",
+    // Inicio y pie de página
+    menuBoothTitle: "En el confesionario",
+    menuBoothSub: "Pantalla privada y ayuda",
+    privacyLink: "Privacidad",
+    legalLink: "Derechos de autor",
+    legalNav: "Información legal",
+    copyrightLine: "© 2026 Ezequiel A. Soto Montañez · Código bajo licencia MIT",
+    seasonEyebrow: "Año litúrgico",
+    seasonColorLabel: "Color litúrgico: {0}",
+    seasonCatechism: "Catecismo: {0}",
+    seasonOthers: "Los demás tiempos del año",
+    seasonTodayTag: "Ahora",
+    // Examen
+    sectionTapOpen: "Toca aquí para ver las preguntas",
+    sectionTapClose: "Toca aquí para ocultarlas",
+    // Aviso de la Confesión
+    disclaimerTitle: "Esta app no sustituye la Confesión",
+    disclaimerText: "Solo te ayuda a prepararte. El perdón de los pecados se recibe en el sacramento, confesándote en persona con un sacerdote, que te da la absolución (Catecismo 1456 y 1484). La app no envía nada a nadie: no es posible confesarse por teléfono ni por internet.",
+    // Última confesión
+    lastConfPick: "¿Cuándo fue tu última confesión? Gira las ruedas:",
+    lastConfNumber: "Cantidad",
+    lastConfUnit: "Unidad de tiempo",
+    lastConfFirst: "Es mi primera vez",
+    lastConfUnknown: "No lo recuerdo",
+    lastConfUnset: "Mi última confesión fue hace … (elige el tiempo abajo).",
+    lastConfAgo: "Mi última confesión fue hace {0}.",
+    lastConfFirstPhrase: "Esta es mi primera confesión.",
+    lastConfUnknownPhrase: "Hace mucho tiempo que no me confieso y no recuerdo cuánto.",
+    unitDay: ["un día", "días"],
+    unitWeek: ["una semana", "semanas"],
+    unitMonth: ["un mes", "meses"],
+    unitYear: ["un año", "años"],
+    unitDayLabel: "días",
+    unitWeekLabel: "semanas",
+    unitMonthLabel: "meses",
+    unitYearLabel: "años",
+    // En el confesionario
+    boothBannerTitle: "Modo confesionario",
+    boothBannerSub: "Tu lista en pantalla privada, tarjetas para el sacerdote y respuestas a tus dudas.",
+    backConfession: "Confesión",
+    boothTitle: "En el confesionario",
+    boothIntro: "Herramientas para usar en persona, junto al sacerdote. Nada se envía ni se graba: todo se queda en este dispositivo.",
+    boothTabList: "Mi lista",
+    boothTabCards: "Tarjetas",
+    boothTabFaq: "Dudas",
+    boothListHint: "Abre tu lista en una pantalla oscura, con letra grande y sin distracciones. Toca «Ocultar» si alguien se acerca.",
+    boothOpenPrivate: "Abrir pantalla privada",
+    boothCardsHint: "¿Te cuesta empezar? Elige una tarjeta y muéstrasela al sacerdote. Aparece en grande, en español y en inglés.",
+    boothFaqHint: "Respuestas cortas a las dudas más comunes, sobre todo si es tu primera vez o hace mucho que no te confiesas.",
+    boothCount: "Tienes {0} cosas anotadas para confesar.",
+    boothCountOne: "Tienes 1 cosa anotada para confesar.",
+    boothCountNone: "Todavía no marcaste nada en el examen.",
+    boothGoExam: "Hacer el examen",
+    privateTitle: "Mis pecados",
+    privateHide: "Ocultar",
+    privateClose: "Salir",
+    privateReveal: "Toca para mostrar"
   },
   en: {
     heroAuthor: "By Ezequiel A. Soto Montañez",
@@ -141,7 +206,7 @@ const UI_STRINGS = {
     fontLarger: "Larger text",
     tutMainTitle: "How to use Catholic EASM",
     tutMainSubtitle: "Everything you need to know in a minute.",
-    footerNote: "Holy Rosary & Catholic Confession Guide.",
+    footerNote: "Holy Rosary & Catholic Confession Guide",
     fruitPrefix: "Fruit: ",
     stepOf: "{0} of {1}",
     mysteryOf5: "Mystery {0} of 5",
@@ -188,7 +253,72 @@ const UI_STRINGS = {
     psalm51Title: "Psalm 51 (50)",
     finishConfessionNote: "Your examination answers are stored only on this device. When you finish your confession, you can delete them.",
     finishConfession: "Delete my answers",
-    finishConfessionDone: "Done. Your answers were deleted from this device."
+    finishConfessionDone: "Done. Your answers were deleted from this device.",
+    // Appearance and accessibility
+    appearanceLabel: "Appearance",
+    appearanceSystem: "Device",
+    appearanceLight: "Light",
+    appearanceDark: "Dark",
+    motionLabel: "Animations",
+    reduceMotion: "Reduce animations",
+    close: "Close",
+    // Home and footer
+    menuBoothTitle: "In the confessional",
+    menuBoothSub: "Private screen and help",
+    privacyLink: "Privacy",
+    legalLink: "Copyright",
+    legalNav: "Legal information",
+    copyrightLine: "© 2026 Ezequiel A. Soto Montañez · Code under the MIT License",
+    seasonEyebrow: "Liturgical year",
+    seasonColorLabel: "Liturgical color: {0}",
+    seasonCatechism: "Catechism: {0}",
+    seasonOthers: "The other seasons of the year",
+    seasonTodayTag: "Now",
+    // Examination
+    sectionTapOpen: "Tap here to see the questions",
+    sectionTapClose: "Tap here to hide them",
+    // Confession notice
+    disclaimerTitle: "This app does not replace Confession",
+    disclaimerText: "It only helps you prepare. Sins are forgiven in the sacrament, by confessing in person to a priest, who gives you absolution (Catechism 1456 and 1484). The app sends nothing to anyone: you cannot go to confession by phone or over the internet.",
+    // Last confession
+    lastConfPick: "When was your last confession? Turn the wheels:",
+    lastConfNumber: "Amount",
+    lastConfUnit: "Unit of time",
+    lastConfFirst: "This is my first time",
+    lastConfUnknown: "I don't remember",
+    lastConfUnset: "My last confession was … ago (choose the time below).",
+    lastConfAgo: "My last confession was {0} ago.",
+    lastConfFirstPhrase: "This is my first confession.",
+    lastConfUnknownPhrase: "It has been a long time since my last confession, and I don't remember how long.",
+    unitDay: ["one day", "days"],
+    unitWeek: ["one week", "weeks"],
+    unitMonth: ["one month", "months"],
+    unitYear: ["one year", "years"],
+    unitDayLabel: "days",
+    unitWeekLabel: "weeks",
+    unitMonthLabel: "months",
+    unitYearLabel: "years",
+    // In the confessional
+    boothBannerTitle: "Confessional mode",
+    boothBannerSub: "Your list on a private screen, cards for the priest, and answers to your questions.",
+    backConfession: "Confession",
+    boothTitle: "In the confessional",
+    boothIntro: "Tools to use in person, with the priest. Nothing is sent or recorded: everything stays on this device.",
+    boothTabList: "My list",
+    boothTabCards: "Cards",
+    boothTabFaq: "Questions",
+    boothListHint: "Open your list on a dark, distraction-free screen with large text. Tap \"Hide\" if someone comes near.",
+    boothOpenPrivate: "Open private screen",
+    boothCardsHint: "Finding it hard to begin? Choose a card and show it to the priest. It appears in large text, in English and Spanish.",
+    boothFaqHint: "Short answers to the most common questions, especially if it is your first time or it has been a long while.",
+    boothCount: "You have {0} things noted to confess.",
+    boothCountOne: "You have 1 thing noted to confess.",
+    boothCountNone: "You have not marked anything in the examination yet.",
+    boothGoExam: "Do the examination",
+    privateTitle: "My sins",
+    privateHide: "Hide",
+    privateClose: "Exit",
+    privateReveal: "Tap to show"
   }
 };
 
@@ -1253,8 +1383,24 @@ const TUTORIAL_CARDS = [
     num: "6",
     title: { es: "Idioma, letra y colores", en: "Language, text size, and colors" },
     body: {
-      es: "Arriba a la derecha cambia entre Español e Inglés. El botón de ajustes permite agrandar la letra y elegir el color litúrgico (o dejarlo automático según el calendario de la Iglesia).",
-      en: "At the top right, switch between Spanish and English. The settings button lets you enlarge the text and choose the liturgical color (or keep it automatic with the Church calendar)."
+      es: "Arriba a la derecha cambia entre Español e Inglés. El botón de ajustes permite agrandar la letra, elegir apariencia clara, oscura o la del dispositivo, el color litúrgico (o dejarlo automático según el calendario de la Iglesia) y reducir las animaciones.",
+      en: "At the top right, switch between Spanish and English. The settings button lets you enlarge the text, choose a light, dark or device appearance, the liturgical color (or keep it automatic with the Church calendar), and reduce animations."
+    }
+  },
+  {
+    num: "7",
+    title: { es: "En el confesionario", en: "In the confessional" },
+    body: {
+      es: "Abre tu lista en una pantalla privada y oscura, muestra al sacerdote una tarjeta si te cuesta empezar y lee respuestas a las dudas más comunes. Nada se envía: la Confesión siempre es en persona con un sacerdote.",
+      en: "Open your list on a dark private screen, show the priest a card if it is hard to begin, and read answers to common questions. Nothing is sent: Confession is always in person with a priest."
+    }
+  },
+  {
+    num: "8",
+    title: { es: "El tiempo litúrgico", en: "The liturgical season" },
+    body: {
+      es: "En el inicio, toca la etiqueta del tiempo (por ejemplo, «Tiempo de Adviento») para leer qué significa y conocer los demás tiempos del año.",
+      en: "On the home screen, tap the season label (for example, \"Season of Advent\") to read what it means and learn about the other seasons of the year."
     }
   }
 ];
@@ -1265,6 +1411,10 @@ const TUTORIAL_CARDS = [
 const state = {
   lang: localStorage.getItem("ceasm_lang") || "es",
   themeMode: localStorage.getItem("ceasm_theme") || "auto",
+  appearance: localStorage.getItem("ceasm_appearance") || "system", // "system" | "light" | "dark"
+  reduceMotion: localStorage.getItem("ceasm_reduce_motion") === null
+    ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    : localStorage.getItem("ceasm_reduce_motion") === "1",
   fontScale: parseFloat(localStorage.getItem("ceasm_font_scale") || "1"),
   view: "home",
   rosaryMode: "full", // "full" | "short"
@@ -1277,6 +1427,8 @@ const state = {
   confProfile: localStorage.getItem("ceasm_conf_profile") || "general",
   confGender: localStorage.getItem("ceasm_conf_gender") || "n", // "m" | "f" | "n"
   contritionId: null,
+  lastConf: JSON.parse(localStorage.getItem("ceasm_last_conf") || "null"), // { type: "ago", n, unit } | { type: "first" } | { type: "unknown" }
+  boothTab: "list",
   examAnswers: JSON.parse(localStorage.getItem("ceasm_exam_answers") || "{}")
 };
 
@@ -1299,14 +1451,35 @@ function resolveThemeColor() {
   return liturgy.autoColor || "white";
 }
 
+// Claro u oscuro según la elección del usuario o del dispositivo
+const DARK_QUERY = window.matchMedia("(prefers-color-scheme: dark)");
+
+function resolveMode() {
+  if (state.appearance === "light" || state.appearance === "dark") return state.appearance;
+  return DARK_QUERY.matches ? "dark" : "light";
+}
+
+// Fondo de cada combinación (barra de estado del teléfono)
+const THEME_BG = {
+  light: { white: "#FAF8F3", purple: "#F7F3FB", green: "#F2F7F3", red: "#FBF4F4" },
+  dark: { white: "#16130E", purple: "#170E24", green: "#0D1E16", red: "#220B10" }
+};
+
 function applyTheme() {
   const resolved = resolveThemeColor();
+  const mode = resolveMode();
   document.documentElement.setAttribute("data-theme", state.themeMode);
   document.documentElement.setAttribute("data-resolved-theme", resolved);
+  document.documentElement.setAttribute("data-mode", mode);
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  const bgMap = { white: "#FAF8F3", purple: "#170E24", green: "#0D1E16", red: "#220B10" };
-  if (metaTheme) metaTheme.setAttribute("content", bgMap[resolved] || "#FAF8F3");
+  if (metaTheme) metaTheme.setAttribute("content", THEME_BG[mode][resolved] || THEME_BG.light.white);
+
+  document.querySelectorAll("#appearance-group .seg-btn").forEach(btn => {
+    const selected = btn.getAttribute("data-arg") === state.appearance;
+    btn.classList.toggle("selected", selected);
+    btn.setAttribute("aria-checked", String(selected));
+  });
 
   document.querySelectorAll(".theme-option").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-theme-val") === state.themeMode);
@@ -1319,11 +1492,44 @@ function applyTheme() {
   document.documentElement.style.setProperty("--season-color", seasonColors[liturgy.autoColor] || seasonColors.white);
 }
 
+function setAppearance(mode) {
+  state.appearance = mode;
+  localStorage.setItem("ceasm_appearance", mode);
+  applyTheme();
+}
+
+// Si el dispositivo cambia entre claro y oscuro, la app lo sigue
+if (DARK_QUERY.addEventListener) DARK_QUERY.addEventListener("change", () => applyTheme());
+
+// Animaciones: siguen al sistema hasta que el usuario elige
+function applyMotion() {
+  document.documentElement.setAttribute("data-motion", state.reduceMotion ? "reduce" : "full");
+  const sw = document.getElementById("motion-switch");
+  if (sw) sw.setAttribute("aria-checked", String(state.reduceMotion));
+}
+
+function toggleReduceMotion() {
+  state.reduceMotion = !state.reduceMotion;
+  localStorage.setItem("ceasm_reduce_motion", state.reduceMotion ? "1" : "0");
+  applyMotion();
+}
+
+// Sube al inicio sin animación (los cambios de pantalla deben verse desde arriba)
+function scrollToTopNow(y = 0) {
+  const root = document.documentElement;
+  root.style.scrollBehavior = "auto";
+  try { window.scrollTo({ top: y, left: 0, behavior: "instant" }); }
+  catch (_) { window.scrollTo(0, y); }
+  requestAnimationFrame(() => { root.style.scrollBehavior = ""; });
+}
+
 function setTheme(mode) {
   state.themeMode = mode;
   localStorage.setItem("ceasm_theme", mode);
   applyTheme();
   document.getElementById("theme-popover").classList.remove("open");
+  document.getElementById("theme-trigger-btn").setAttribute("aria-expanded", "false");
+  document.querySelector(".topbar").classList.remove("popover-open");
 }
 
 function updateFontSizeLabel() {
@@ -1334,12 +1540,14 @@ function updateFontSizeLabel() {
 function toggleThemePopover() {
   const open = document.getElementById("theme-popover").classList.toggle("open");
   document.getElementById("theme-trigger-btn").setAttribute("aria-expanded", String(open));
+  document.querySelector(".topbar").classList.toggle("popover-open", open);
 }
 
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".theme-wrapper")) {
     const pop = document.getElementById("theme-popover");
     if (pop) pop.classList.remove("open");
+    document.querySelector(".topbar").classList.remove("popover-open");
     const trigger = document.getElementById("theme-trigger-btn");
     if (trigger) trigger.setAttribute("aria-expanded", "false");
   }
@@ -1401,6 +1609,7 @@ function changeFontSize(delta) {
   localStorage.setItem("ceasm_font_scale", String(state.fontScale));
   document.documentElement.style.setProperty("--font-scale", String(state.fontScale));
   updateFontSizeLabel();
+  fixPrayerCardHeight();
 }
 
 // =========================================================================
@@ -1588,6 +1797,42 @@ function renderRosary() {
 
   // 2. Linea curva del celular: cuentas repartidas por igual sobre el arco
   renderMobileArch(groupSteps);
+  fixPrayerCardHeight();
+}
+
+// En tablet y computadora, el área de la oración mide lo mismo que la oración más larga,
+// así los botones Anterior / Siguiente no cambian de altura entre una oración y otra.
+let prayerHeightKey = "";
+function fixPrayerCardHeight() {
+  const content = document.getElementById("prayer-content");
+  if (!content) return;
+  if (state.view !== "rosary" || window.innerWidth < 860 || !content.offsetWidth) {
+    if (window.innerWidth < 860) { content.style.minHeight = ""; prayerHeightKey = ""; }
+    return;
+  }
+  const key = [state.lang, state.fontScale, state.rosaryMode, content.offsetWidth].join("|");
+  if (key === prayerHeightKey) return;
+  prayerHeightKey = key;
+
+  const probe = content.cloneNode(true);
+  probe.removeAttribute("id");
+  probe.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+  probe.style.cssText = `position:absolute;visibility:hidden;left:-9999px;top:0;min-height:0;width:${content.offsetWidth}px`;
+  content.parentNode.appendChild(probe);
+  const titleEl = probe.querySelector(".prayer-title");
+  const bodyEl = probe.querySelector(".prayer-body");
+  let max = 0;
+  const seen = new Set();
+  state.steps.forEach(st => {
+    if (seen.has(st.prayerKey)) return;
+    seen.add(st.prayerKey);
+    const p = PRAYERS[st.prayerKey];
+    titleEl.textContent = st.prayerKey === "hailMary" ? `${p.title[state.lang]} (10 / 10)` : p.title[state.lang];
+    bodyEl.textContent = p.text[state.lang];
+    max = Math.max(max, probe.offsetHeight);
+  });
+  probe.remove();
+  content.style.minHeight = `${Math.ceil(max)}px`;
 }
 
 // Curva del celular en unidades del viewBox (400 x 100) del SVG
@@ -1665,6 +1910,7 @@ window.addEventListener("resize", () => {
   if (state.view === "rosary" && state.steps.length) {
     const step = state.steps[state.currentStepIndex];
     renderMobileArch(state.steps.filter(s => s.group === step.group));
+    fixPrayerCardHeight();
   }
 });
 
@@ -1731,8 +1977,7 @@ function confGoStep(step) {
   stopSpeaking();
   state.confStep = step;
   renderConfession();
-  const top = document.querySelector(".conf-stepper");
-  if (top) window.scrollTo({ top: Math.max(0, top.getBoundingClientRect().top + window.scrollY - 90), behavior: "smooth" });
+  scrollToTopNow(0);
 }
 
 function confSetProfile(id) {
@@ -1770,6 +2015,8 @@ function clearExamAnswers() {
 // Borra las respuestas del examen al terminar la confesión
 function finishConfession() {
   clearExamAnswers();
+  state.lastConf = null;
+  localStorage.removeItem("ceasm_last_conf");
   const status = document.getElementById("finish-confession-status");
   if (status) status.textContent = UI_STRINGS[state.lang].finishConfessionDone;
 }
@@ -1847,7 +2094,22 @@ function renderExamQuestions() {
     const count = document.createElement("span");
     count.className = "exam-section-count";
     count.setAttribute("data-section", sec.key);
-    summary.append(title, count);
+    const titleWrap = document.createElement("span");
+    titleWrap.className = "exam-section-head";
+    const hintOpen = document.createElement("span");
+    hintOpen.className = "exam-section-hint hint-closed";
+    hintOpen.textContent = t.sectionTapOpen;
+    const hintClose = document.createElement("span");
+    hintClose.className = "exam-section-hint hint-open";
+    hintClose.textContent = t.sectionTapClose;
+    titleWrap.append(title, hintOpen, hintClose);
+    const plus = document.createElement("span");
+    plus.className = "exam-section-plus";
+    plus.setAttribute("aria-hidden", "true");
+    const side = document.createElement("span");
+    side.className = "exam-section-side";
+    side.append(count, plus);
+    summary.append(titleWrap, side);
     group.appendChild(summary);
 
     sec.questions.forEach(q => {
@@ -1872,7 +2134,11 @@ function renderExamQuestions() {
       [["yes", t.yesLabel], ["no", t.noLabel]].forEach(([val, label]) => {
         const b = document.createElement("button");
         b.className = `yn-btn yn-${val}`;
-        b.textContent = label;
+        const icon = document.createElement("span");
+        icon.className = "yn-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = val === "yes" ? "✓" : "✕";
+        b.append(icon, document.createTextNode(label));
         b.setAttribute("data-action", "answerExamQuestion");
         b.setAttribute("data-arg", `${q.id}:${val}`);
         row.appendChild(b);
@@ -1944,8 +2210,16 @@ function renderRiteDialogue() {
 
     const body = document.createElement("p");
     body.className = "rite-text";
-    body.textContent = genderText(step.text[state.lang]);
-    li.appendChild(body);
+    if (step.special === "lastConf") {
+      body.id = "last-conf-text";
+      body.setAttribute("aria-live", "polite");
+      body.textContent = genderText(step.text[state.lang]).replace("{last}", lastConfPhrase());
+      li.appendChild(body);
+      li.appendChild(buildLastConfPicker(step));
+    } else {
+      body.textContent = genderText(step.text[state.lang]);
+      li.appendChild(body);
+    }
 
     if (step.special === "sins") {
       const marked = getMarkedQuestions();
@@ -2030,6 +2304,496 @@ function makeSpeakButton(targetIds) {
 }
 
 // =========================================================================
+// ÚLTIMA CONFESIÓN: RUEDAS PARA ELEGIR EL TIEMPO (días, semanas, meses o años)
+// =========================================================================
+const LAST_CONF_NUMBERS = Array.from({ length: 60 }, (_, i) => i + 1);
+const LAST_CONF_UNITS = ["day", "week", "month", "year"];
+const UNIT_KEYS = { day: "unitDay", week: "unitWeek", month: "unitMonth", year: "unitYear" };
+
+function lastConfPhrase() {
+  const t = UI_STRINGS[state.lang];
+  const lc = state.lastConf;
+  if (!lc) return t.lastConfUnset;
+  if (lc.type === "first") return t.lastConfFirstPhrase;
+  if (lc.type === "unknown") return t.lastConfUnknownPhrase;
+  const [one, many] = t[UNIT_KEYS[lc.unit]] || t.unitMonth;
+  return t.lastConfAgo.replace("{0}", lc.n === 1 ? one : `${lc.n} ${many}`);
+}
+
+function saveLastConf() {
+  if (state.lastConf) localStorage.setItem("ceasm_last_conf", JSON.stringify(state.lastConf));
+  else localStorage.removeItem("ceasm_last_conf");
+}
+
+// Actualiza la frase y los botones sin reconstruir las ruedas (para no cortar el giro)
+function refreshLastConfUI() {
+  const step = CONF_RITE.find(s => s.special === "lastConf");
+  const text = document.getElementById("last-conf-text");
+  if (step && text) text.textContent = genderText(step.text[state.lang]).replace("{last}", lastConfPhrase());
+  const type = state.lastConf ? state.lastConf.type : null;
+  document.querySelectorAll(".last-conf-chip").forEach(c => {
+    const on = c.getAttribute("data-arg") === type;
+    c.classList.toggle("selected", on);
+    c.setAttribute("aria-pressed", String(on));
+  });
+  const picker = document.querySelector(".wheel-picker");
+  if (picker) picker.classList.toggle("is-set", type === "ago");
+}
+
+function setLastConf(type) {
+  state.lastConf = state.lastConf && state.lastConf.type === type ? null : { type };
+  saveLastConf();
+  refreshLastConfUI();
+}
+
+function buildLastConfPicker() {
+  const t = UI_STRINGS[state.lang];
+  const wrap = document.createElement("div");
+  wrap.className = "last-conf";
+
+  const label = document.createElement("p");
+  label.className = "choose-label";
+  label.textContent = t.lastConfPick;
+  wrap.appendChild(label);
+
+  const picker = document.createElement("div");
+  picker.className = "wheel-picker";
+  const lc = state.lastConf && state.lastConf.type === "ago" ? state.lastConf : null;
+  const numIdx = lc ? Math.max(0, LAST_CONF_NUMBERS.indexOf(lc.n)) : 0;
+  const unitIdx = lc ? Math.max(0, LAST_CONF_UNITS.indexOf(lc.unit)) : 2;
+
+  const numCol = buildWheel(LAST_CONF_NUMBERS.map(String), numIdx, t.lastConfNumber);
+  const unitCol = buildWheel(LAST_CONF_UNITS.map(u => t[`${UNIT_KEYS[u]}Label`]), unitIdx, t.lastConfUnit);
+  const onWheel = () => {
+    state.lastConf = {
+      type: "ago",
+      n: LAST_CONF_NUMBERS[numCol.getIndex()],
+      unit: LAST_CONF_UNITS[unitCol.getIndex()]
+    };
+    saveLastConf();
+    refreshLastConfUI();
+  };
+  numCol.onChange = onWheel;
+  unitCol.onChange = onWheel;
+  const band = document.createElement("div");
+  band.className = "wheel-band";
+  band.setAttribute("aria-hidden", "true");
+  picker.append(band, numCol.el, unitCol.el);
+  wrap.appendChild(picker);
+
+  const chips = document.createElement("div");
+  chips.className = "chip-row";
+  [["first", t.lastConfFirst], ["unknown", t.lastConfUnknown]].forEach(([id, text]) => {
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "chip-btn last-conf-chip";
+    c.textContent = text;
+    c.setAttribute("data-action", "setLastConf");
+    c.setAttribute("data-arg", id);
+    chips.appendChild(c);
+  });
+  wrap.appendChild(chips);
+
+  // Coloca las ruedas en su valor cuando ya están en pantalla
+  requestAnimationFrame(() => { numCol.scrollToIndex(numIdx, false); unitCol.scrollToIndex(unitIdx, false); refreshLastConfUI(); });
+  return wrap;
+}
+
+// Rueda giratoria accesible: se mueve con el dedo, tocando una opción o con las flechas del teclado
+function buildWheel(values, startIdx, ariaLabel) {
+  const col = document.createElement("div");
+  col.className = "wheel-col";
+  col.tabIndex = 0;
+  col.setAttribute("role", "listbox");
+  col.setAttribute("aria-label", ariaLabel);
+  const items = values.map((v, i) => {
+    const it = document.createElement("div");
+    it.className = "wheel-item";
+    it.id = `wheel-${Math.random().toString(36).slice(2, 9)}`;
+    it.setAttribute("role", "option");
+    it.textContent = v;
+    it.addEventListener("click", () => api.scrollToIndex(i, true));
+    col.appendChild(it);
+    return it;
+  });
+
+  let current = startIdx, timer = null, ignoreScroll = true;
+  const itemH = () => (items[0] ? items[0].offsetHeight : 44) || 44;
+  const mark = (i) => {
+    items.forEach((it, j) => {
+      it.classList.toggle("selected", j === i);
+      it.setAttribute("aria-selected", String(j === i));
+    });
+    col.setAttribute("aria-activedescendant", items[i].id);
+  };
+
+  const api = {
+    el: col,
+    onChange: null,
+    getIndex: () => current,
+    scrollToIndex(i, notify) {
+      i = Math.max(0, Math.min(values.length - 1, i));
+      const smooth = notify && !state.reduceMotion;
+      ignoreScroll = !notify;
+      col.scrollTo({ top: i * itemH(), behavior: smooth ? "smooth" : "auto" });
+      current = i;
+      mark(i);
+      if (notify && api.onChange) api.onChange(i);
+      if (!notify) setTimeout(() => { ignoreScroll = false; }, 150);
+    }
+  };
+
+  col.addEventListener("scroll", () => {
+    const i = Math.max(0, Math.min(values.length - 1, Math.round(col.scrollTop / itemH())));
+    if (i !== current) mark(i);
+    if (ignoreScroll) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (i !== current || !state.lastConf || state.lastConf.type !== "ago") {
+        current = i;
+        mark(i);
+        if (api.onChange) api.onChange(i);
+      }
+    }, 140);
+  }, { passive: true });
+  col.addEventListener("pointerdown", () => { ignoreScroll = false; });
+  col.addEventListener("touchstart", () => { ignoreScroll = false; }, { passive: true });
+  col.addEventListener("wheel", () => { ignoreScroll = false; }, { passive: true });
+  col.addEventListener("keydown", (e) => {
+    const moves = { ArrowDown: 1, ArrowUp: -1, PageDown: 5, PageUp: -5 };
+    if (e.key in moves) { e.preventDefault(); api.scrollToIndex(current + moves[e.key], true); }
+    if (e.key === "Home") { e.preventDefault(); api.scrollToIndex(0, true); }
+    if (e.key === "End") { e.preventDefault(); api.scrollToIndex(values.length - 1, true); }
+  });
+  mark(startIdx);
+  return api;
+}
+
+// =========================================================================
+// TIEMPO LITÚRGICO: VENTANA CON LA EXPLICACIÓN
+// =========================================================================
+function currentSeasonKey() {
+  const d = getTodayDate();
+  const y = d.getFullYear();
+  const lit = getLiturgicalSeason(dayNumber(y, d.getMonth() + 1, d.getDate()), y);
+  return SEASON_INFO_KEY[lit.key] || "ordinary";
+}
+
+function appendParagraphs(parent, paragraphs, className) {
+  paragraphs.forEach(text => {
+    const p = document.createElement("p");
+    if (className) p.className = className;
+    p.textContent = text;
+    parent.appendChild(p);
+  });
+}
+
+function seasonBlock(info, lang, headingTag) {
+  const t = UI_STRINGS[lang];
+  const frag = document.createDocumentFragment();
+  const h = document.createElement(headingTag);
+  h.className = "serif-heading";
+  h.textContent = info.name[lang];
+  if (headingTag === "h2") h.id = "season-dialog-title";
+  frag.appendChild(h);
+  const color = document.createElement("p");
+  color.className = "season-color-tag";
+  const dot = document.createElement("span");
+  dot.className = `season-swatch swatch-${info.color}`;
+  dot.setAttribute("aria-hidden", "true");
+  color.append(dot, document.createTextNode(t.seasonColorLabel.replace("{0}", COLOR_NAMES[lang][info.color])));
+  frag.appendChild(color);
+  const box = document.createElement("div");
+  appendParagraphs(box, info.text[lang]);
+  frag.appendChild(box);
+  const refs = document.createElement("p");
+  refs.className = "season-refs";
+  refs.textContent = t.seasonCatechism.replace("{0}", info.refs);
+  frag.appendChild(refs);
+  return frag;
+}
+
+function renderSeasonInfo() {
+  const lang = state.lang;
+  const t = UI_STRINGS[lang];
+  const body = document.getElementById("season-dialog-body");
+  body.innerHTML = "";
+  const key = currentSeasonKey();
+  body.appendChild(seasonBlock(SEASON_INFO[key], lang, "h2"));
+
+  const others = document.createElement("h3");
+  others.className = "season-others-title";
+  others.textContent = t.seasonOthers;
+  body.appendChild(others);
+
+  const all = [["year", LITURGICAL_YEAR_INFO]].concat(Object.keys(SEASON_INFO).map(k => [k, SEASON_INFO[k]]));
+  all.forEach(([k, info]) => {
+    const det = document.createElement("details");
+    det.className = "season-item";
+    const sum = document.createElement("summary");
+    const name = document.createElement("span");
+    name.textContent = k === "year" ? info.title[lang] : info.name[lang];
+    sum.appendChild(name);
+    if (k === key) {
+      const tag = document.createElement("span");
+      tag.className = "season-now";
+      tag.textContent = t.seasonTodayTag;
+      sum.appendChild(tag);
+    }
+    det.appendChild(sum);
+    const inner = document.createElement("div");
+    inner.className = "season-item-body";
+    if (k === "year") {
+      appendParagraphs(inner, [info.text[lang]]);
+      const refs = document.createElement("p");
+      refs.className = "season-refs";
+      refs.textContent = t.seasonCatechism.replace("{0}", info.refs);
+      inner.appendChild(refs);
+    } else {
+      inner.appendChild(seasonBlock(info, lang, "h4"));
+    }
+    det.appendChild(inner);
+    body.appendChild(det);
+  });
+}
+
+function openSeasonInfo() {
+  const dlg = document.getElementById("season-dialog");
+  renderSeasonInfo();
+  if (typeof dlg.showModal === "function") dlg.showModal();
+  else dlg.setAttribute("open", "");
+  document.body.classList.add("no-scroll");
+}
+
+function closeDialog(id) {
+  const dlg = document.getElementById(id);
+  if (!dlg) return;
+  if (typeof dlg.close === "function") dlg.close();
+  else dlg.removeAttribute("open");
+}
+
+(function setupSeasonDialog() {
+  const dlg = document.getElementById("season-dialog");
+  if (!dlg) return;
+  dlg.addEventListener("close", () => document.body.classList.remove("no-scroll"));
+  // Tocar fuera de la ventana la cierra
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) closeDialog("season-dialog"); });
+})();
+
+// =========================================================================
+// EN EL CONFESIONARIO: LISTA PRIVADA, TARJETAS PARA EL SACERDOTE Y DUDAS
+// Todo ocurre en la pantalla; nada se envía ni se graba.
+// =========================================================================
+function setBoothTab(tab) {
+  state.boothTab = tab;
+  renderBooth();
+}
+
+function priestCardText(card, lang) {
+  return genderText((card.byLang ? card.byLang[state.lang] : card)[lang]);
+}
+
+function renderBooth() {
+  const t = UI_STRINGS[state.lang];
+  ["list", "cards", "faq"].forEach(tab => {
+    const btn = document.getElementById(`booth-tab-${tab}`);
+    const panel = document.getElementById(`booth-panel-${tab}`);
+    if (!btn || !panel) return;
+    const on = tab === state.boothTab;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-selected", String(on));
+    btn.tabIndex = on ? 0 : -1;
+    panel.hidden = !on;
+  });
+
+  // Resumen de la lista
+  const summary = document.getElementById("booth-summary");
+  if (summary) {
+    summary.innerHTML = "";
+    const n = getMarkedQuestions().length;
+    const p = document.createElement("p");
+    p.className = "booth-count";
+    p.textContent = n === 0 ? t.boothCountNone : n === 1 ? t.boothCountOne : t.boothCount.replace("{0}", String(n));
+    summary.appendChild(p);
+    const last = document.createElement("p");
+    last.className = "booth-last";
+    last.textContent = lastConfPhrase();
+    if (state.lastConf) summary.appendChild(last);
+    if (n === 0) {
+      const go = document.createElement("button");
+      go.className = "btn-secondary";
+      go.type = "button";
+      go.textContent = t.boothGoExam;
+      go.setAttribute("data-action", "boothGoExam");
+      summary.appendChild(go);
+    }
+  }
+
+  // Tarjetas
+  const grid = document.getElementById("priest-card-grid");
+  if (grid) {
+    grid.innerHTML = "";
+    PRIEST_CARDS.forEach(card => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "priest-card-btn";
+      b.setAttribute("data-action", "openPriestCard");
+      b.setAttribute("data-arg", card.id);
+      b.textContent = priestCardText(card, state.lang);
+      grid.appendChild(b);
+    });
+  }
+
+  // Dudas frecuentes
+  const faq = document.getElementById("booth-faq-list");
+  if (faq) {
+    faq.innerHTML = "";
+    BOOTH_FAQ.forEach(item => {
+      const det = document.createElement("details");
+      det.className = "faq-item";
+      const sum = document.createElement("summary");
+      const q = document.createElement("span");
+      q.textContent = genderText(item.q[state.lang]);
+      const plus = document.createElement("span");
+      plus.className = "exam-section-plus";
+      plus.setAttribute("aria-hidden", "true");
+      sum.append(q, plus);
+      const a = document.createElement("p");
+      a.textContent = genderText(item.a[state.lang]);
+      det.append(sum, a);
+      faq.appendChild(det);
+    });
+  }
+}
+
+// Mantiene la pantalla encendida mientras se lee la lista (si el navegador lo permite)
+let wakeLock = null;
+async function keepScreenOn(on) {
+  try {
+    if (on && "wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen");
+    else if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch (_) { wakeLock = null; }
+}
+
+let lastFocusBeforeOverlay = null;
+function showOverlay(el, focusEl) {
+  lastFocusBeforeOverlay = document.activeElement;
+  el.hidden = false;
+  document.body.classList.add("no-scroll");
+  (focusEl || el).focus();
+}
+
+function hideOverlay(el) {
+  el.hidden = true;
+  if (document.getElementById("private-screen").hidden && document.getElementById("priest-card-screen").hidden) {
+    document.body.classList.remove("no-scroll");
+  }
+  if (lastFocusBeforeOverlay && lastFocusBeforeOverlay.focus) lastFocusBeforeOverlay.focus();
+}
+
+function openPrivateScreen() {
+  const t = UI_STRINGS[state.lang];
+  const list = document.getElementById("private-list");
+  list.innerHTML = "";
+  const marked = getMarkedQuestions();
+  marked.forEach(q => {
+    const li = document.createElement("li");
+    li.textContent = confessPhrase(q);
+    list.appendChild(li);
+  });
+  const tip = document.getElementById("private-tip");
+  tip.textContent = marked.length ? t.forgottenSins : t.noMarkedItems;
+  document.getElementById("private-cover").hidden = true;
+  document.getElementById("private-content").hidden = false;
+  document.getElementById("private-hide-btn").textContent = t.privateHide;
+  showOverlay(document.getElementById("private-screen"), document.getElementById("private-hide-btn"));
+  keepScreenOn(true);
+}
+
+function closePrivateScreen() {
+  keepScreenOn(false);
+  hideOverlay(document.getElementById("private-screen"));
+}
+
+function togglePrivateHide() {
+  const cover = document.getElementById("private-cover");
+  const content = document.getElementById("private-content");
+  const hide = cover.hidden;
+  cover.hidden = !hide;
+  content.hidden = hide;
+  const t = UI_STRINGS[state.lang];
+  document.getElementById("private-hide-btn").textContent = hide ? t.privateReveal : t.privateHide;
+  if (hide) cover.focus();
+}
+
+function openPriestCard(id) {
+  const card = PRIEST_CARDS.find(c => c.id === id);
+  if (!card) return;
+  const other = state.lang === "es" ? "en" : "es";
+  const main = document.getElementById("priest-card-main");
+  const alt = document.getElementById("priest-card-alt");
+  main.textContent = priestCardText(card, state.lang);
+  main.setAttribute("lang", state.lang);
+  alt.textContent = priestCardText(card, other);
+  alt.setAttribute("lang", other);
+  const screen = document.getElementById("priest-card-screen");
+  showOverlay(screen, screen.querySelector(".priest-card-close"));
+  keepScreenOn(true);
+}
+
+function closePriestCard() {
+  keepScreenOn(false);
+  hideOverlay(document.getElementById("priest-card-screen"));
+}
+
+// Escape cierra la pantalla privada o la tarjeta
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (!document.getElementById("priest-card-screen").hidden) closePriestCard();
+  else if (!document.getElementById("private-screen").hidden) closePrivateScreen();
+});
+
+// Al salir de la app, la lista privada se oculta sola
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && !document.getElementById("private-screen").hidden &&
+      document.getElementById("private-cover").hidden) togglePrivateHide();
+});
+
+// =========================================================================
+// PRIVACIDAD Y DERECHOS DE AUTOR
+// =========================================================================
+function renderDoc(containerId, doc) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = "";
+  const head = document.createElement("div");
+  head.className = "card";
+  const h = document.createElement("h2");
+  h.className = "serif-heading";
+  h.textContent = doc.title;
+  const up = document.createElement("p");
+  up.className = "legal-updated";
+  up.textContent = doc.updated;
+  head.append(h, up);
+  el.appendChild(head);
+  doc.sections.forEach(([title, paragraphs]) => {
+    const sec = document.createElement("section");
+    sec.className = "card legal-section";
+    const h3 = document.createElement("h3");
+    h3.className = "card-title";
+    h3.textContent = title;
+    sec.appendChild(h3);
+    appendParagraphs(sec, paragraphs);
+    el.appendChild(sec);
+  });
+}
+
+function renderLegalDocs() {
+  renderDoc("privacy-content", PRIVACY_DOC[state.lang]);
+  renderDoc("legal-content", LEGAL_DOC[state.lang]);
+}
+
+// =========================================================================
 // TUTORIAL DE USO
 // =========================================================================
 function renderTutorial() {
@@ -2108,9 +2872,14 @@ function updateAllTexts() {
   });
 
   applyTheme();
+  applyMotion();
   renderRosary();
   renderConfession();
   renderTutorial();
+  renderLegalDocs();
+  renderBooth();
+  const dlg = document.getElementById("season-dialog");
+  if (dlg && dlg.open) renderSeasonInfo();
 }
 
 function navigateTo(viewName) {
@@ -2119,13 +2888,16 @@ function navigateTo(viewName) {
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   const target = document.getElementById(`view-${viewName}`);
   if (target) target.classList.add("active");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (viewName === "confessional") renderBooth();
+  if (viewName === "rosary") requestAnimationFrame(fixPrayerCardHeight);
+  scrollToTopNow(0);
 }
 
 // Inicializacion
 (function init() {
   document.documentElement.style.setProperty("--font-scale", String(state.fontScale));
   updateFontSizeLabel();
+  applyMotion();
 
   // Quita respuestas guardadas de versiones anteriores del examen
   Object.keys(state.examAnswers).forEach(id => {
@@ -2167,7 +2939,19 @@ const UI_ACTIONS = {
     answerExamQuestion(id, val);
   },
   clearExamAnswers: () => clearExamAnswers(),
-  finishConfession: () => finishConfession()
+  finishConfession: () => finishConfession(),
+  setAppearance: (arg) => setAppearance(arg),
+  toggleReduceMotion: () => toggleReduceMotion(),
+  openSeasonInfo: () => openSeasonInfo(),
+  closeDialog: (arg) => closeDialog(arg),
+  setLastConf: (arg) => setLastConf(arg),
+  boothTab: (arg) => setBoothTab(arg),
+  openPrivateScreen: () => openPrivateScreen(),
+  closePrivateScreen: () => closePrivateScreen(),
+  togglePrivateHide: () => togglePrivateHide(),
+  openPriestCard: (arg) => openPriestCard(arg),
+  closePriestCard: () => closePriestCard(),
+  boothGoExam: () => { navigateTo("confession"); confGoStep("exam"); }
 };
 
 const UI_CHANGE_ACTIONS = {
@@ -2181,6 +2965,31 @@ document.addEventListener("click", (e) => {
   const action = UI_ACTIONS[el.getAttribute("data-action")];
   if (action) action(el.getAttribute("data-arg"), el);
 });
+
+// iPhone / iPad: evita el zoom por doble toque en cualquier parte de la pantalla.
+// El zoom con dos dedos sigue disponible (accesibilidad). Un segundo toque rápido
+// sobre un botón cuenta como clic normal (por ejemplo, avanzar dos cuentas seguidas).
+let lastTapEnd = 0, lastMultiTouch = 0, tapStart = null;
+document.addEventListener("touchstart", (e) => {
+  if (e.touches.length > 1) lastMultiTouch = Date.now();
+  const t0 = e.touches[0];
+  tapStart = e.touches.length === 1 ? { x: t0.clientX, y: t0.clientY } : null;
+}, { passive: true });
+document.addEventListener("touchend", (e) => {
+  const now = Date.now();
+  if (e.touches.length > 0 || now - lastMultiTouch < 500) { lastMultiTouch = now; return; }
+  const t1 = e.changedTouches[0];
+  const moved = !tapStart || !t1 || Math.hypot(t1.clientX - tapStart.x, t1.clientY - tapStart.y) > 10;
+  if (moved) return;
+  if (now - lastTapEnd <= 350 && !e.target.closest("input, textarea, select, .wheel-col")) {
+    e.preventDefault();
+    const target = e.target.closest("button, summary, a, label");
+    if (target) target.click();
+    lastTapEnd = 0;
+    return;
+  }
+  lastTapEnd = now;
+}, { passive: false });
 
 document.addEventListener("change", (e) => {
   const el = e.target.closest("[data-change]");

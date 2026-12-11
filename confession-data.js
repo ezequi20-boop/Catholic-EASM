@@ -340,9 +340,10 @@ const CONF_RITE = [
   },
   {
     role: "me",
+    special: "lastConf",
     text: {
-      es: "«Ave María Purísima.» (El sacerdote responde: «Sin pecado concebida».)\n«Bendígame, Padre, porque he pecado. Mi última confesión fue hace … (di cuánto tiempo).»",
-      en: "\"Bless me, Father, for I have sinned. My last confession was … ago (say how long).\""
+      es: "«Ave María Purísima.» (El sacerdote responde: «Sin pecado concebida».)\n«Bendígame, Padre, porque he pecado. {last}»",
+      en: "\"Bless me, Father, for I have sinned. {last}\""
     }
   },
   {
@@ -391,6 +392,120 @@ const CONF_RITE = [
     text: {
       es: "Vuelve a tu lugar, cumple tu penitencia lo antes posible y da gracias a Dios: ¡estás perdonad{o|a}!",
       en: "Return to your pew, do your penance as soon as you can, and thank God: you are forgiven!"
+    }
+  }
+];
+
+// =========================================================================
+// EN EL CONFESIONARIO · TARJETAS PARA EL SACERDOTE Y DUDAS FRECUENTES
+// Todo se muestra solo en la pantalla del dispositivo: nada se envía.
+// =========================================================================
+
+// Tarjetas que el penitente puede mostrar al sacerdote (se ven en ES y EN)
+const PRIEST_CARDS = [
+  {
+    id: "first",
+    es: "Es mi primera confesión o hace mucho que no me confieso. ¿Me puede guiar, por favor?",
+    en: "This is my first confession, or it has been a long time. Could you please guide me?"
+  },
+  {
+    id: "nervous",
+    es: "Estoy nervios{o|a|o/a}. ¿Me ayuda a empezar?",
+    en: "I am nervous. Could you help me begin?"
+  },
+  {
+    id: "read",
+    es: "Me cuesta hablar. ¿Puedo leer mis pecados desde esta pantalla?",
+    en: "It is hard for me to speak. May I read my sins from this screen?"
+  },
+  {
+    id: "hearing",
+    es: "Tengo dificultad para oír. ¿Puede hablar más despacio o mostrarme la penitencia por escrito?",
+    en: "I have difficulty hearing. Could you speak more slowly or show me the penance in writing?"
+  },
+  {
+    // Pide confesarse en el idioma que usa la app
+    id: "language",
+    byLang: {
+      es: { es: "Prefiero confesarme en español. ¿Es posible?", en: "I would prefer to confess in Spanish. Is that possible?" },
+      en: { es: "Prefiero confesarme en inglés. ¿Es posible?", en: "I would prefer to confess in English. Is that possible?" }
+    }
+  },
+  {
+    id: "repeat",
+    es: "No entendí la penitencia. ¿Me la puede repetir, por favor?",
+    en: "I did not understand the penance. Could you repeat it, please?"
+  },
+  {
+    id: "contrition",
+    es: "No me sé el Acto de Contrición. ¿Puedo leerlo?",
+    en: "I do not know the Act of Contrition by heart. May I read it?"
+  }
+];
+
+// Dudas frecuentes, sobre todo para jóvenes y para quien vuelve después de mucho tiempo
+const BOOTH_FAQ = [
+  {
+    q: { es: "¿El sacerdote le contará a alguien lo que yo diga?", en: "Will the priest tell anyone what I say?" },
+    a: {
+      es: "Nunca. El sacerdote está obligado al secreto de confesión (sigilo sacramental) sin ninguna excepción, ni siquiera para salvar su propia vida (Catecismo 1467).",
+      en: "Never. The priest is bound by the seal of confession without any exception, not even to save his own life (Catechism 1467)."
+    }
+  },
+  {
+    q: { es: "Me da vergüenza. ¿Qué hago?", en: "I feel ashamed. What should I do?" },
+    a: {
+      es: "Es normal. El sacerdote ha escuchado de todo y está ahí en nombre de Jesús, que te espera con misericordia. Puedes empezar diciendo: «Me cuesta, ¿me ayuda?». También puedes leer tu lista.",
+      en: "That is normal. The priest has heard it all and is there in the name of Jesus, who waits for you with mercy. You can begin by saying: \"This is hard for me, can you help?\" You can also read your list."
+    }
+  },
+  {
+    q: { es: "¿Puedo leer mis pecados desde el teléfono?", en: "Can I read my sins from my phone?" },
+    a: {
+      es: "Sí, si lo tienes en silencio y lo usas solo como ayuda para la memoria. Usa la «Pantalla privada» y bórrala al terminar. Si prefieres, escribe tu lista en papel y luego rómpela.",
+      en: "Yes, if it is on silent and you only use it as a memory aid. Use the \"Private screen\" and delete it when you finish. If you prefer, write your list on paper and tear it up afterwards."
+    }
+  },
+  {
+    q: { es: "¿Qué pecados tengo que confesar?", en: "Which sins do I have to confess?" },
+    a: {
+      es: "Debes confesar todos los pecados graves (mortales) que recuerdes desde tu última confesión bien hecha, con su número aproximado. Confesar también los pecados veniales es muy recomendable (Catecismo 1456-1458).",
+      en: "You must confess all serious (mortal) sins you remember since your last good confession, with their approximate number. Confessing venial sins too is strongly recommended (Catechism 1456-1458)."
+    }
+  },
+  {
+    q: { es: "¿Y si se me olvida un pecado?", en: "What if I forget a sin?" },
+    a: {
+      es: "Si lo olvidaste sin querer, quedó perdonado con los demás. Si es grave, dilo en tu próxima confesión. Al final puedes decir: «Y de todos los pecados que no recuerdo».",
+      en: "If you forgot it without meaning to, it was forgiven with the others. If it is serious, mention it at your next confession. At the end you can say: \"And for all the sins I cannot remember.\""
+    }
+  },
+  {
+    q: { es: "¿Cara a cara o detrás de la rejilla?", en: "Face to face or behind the screen?" },
+    a: {
+      es: "Tú eliges. La Iglesia ofrece las dos formas para que te sientas en confianza. En muchas parroquias hay un confesionario con rejilla para confesarte sin que te vean.",
+      en: "You choose. The Church offers both so that you feel at ease. Many parishes have a confessional with a screen so you can confess without being seen."
+    }
+  },
+  {
+    q: { es: "¿Puedo confesarme por videollamada, chat o con esta app?", en: "Can I confess by video call, chat or with this app?" },
+    a: {
+      es: "No. La Confesión requiere que el penitente y el sacerdote estén presentes en persona. Esta app solo te ayuda a prepararte y a recordar qué decir.",
+      en: "No. Confession requires the penitent and the priest to be present in person. This app only helps you prepare and remember what to say."
+    }
+  },
+  {
+    q: { es: "¿Cada cuánto debo confesarme?", en: "How often should I go to confession?" },
+    a: {
+      es: "La Iglesia pide confesarse al menos una vez al año si se tienen pecados graves, y siempre antes de comulgar si se ha cometido un pecado grave. Confesarse con frecuencia (por ejemplo, cada mes) ayuda mucho a crecer (Catecismo 1457-1458).",
+      en: "The Church asks us to confess at least once a year if we have serious sins, and always before receiving Communion after a serious sin. Frequent confession (for example, monthly) helps us grow a great deal (Catechism 1457-1458)."
+    }
+  },
+  {
+    q: { es: "¿Qué es la penitencia?", en: "What is the penance?" },
+    a: {
+      es: "Es una oración o una buena obra que el sacerdote te pide para reparar el daño del pecado y ayudarte a cambiar. Cúmplela lo antes posible (Catecismo 1459-1460).",
+      en: "It is a prayer or a good deed the priest asks of you to repair the harm of sin and help you change. Do it as soon as you can (Catechism 1459-1460)."
     }
   }
 ];
